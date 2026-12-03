@@ -439,12 +439,16 @@ a:hover { text-decoration-thickness: .15em; }
 }
 
 #cytophones-demo iframe { height: 46rem; }
+#metachamber-demo iframe { height: 42rem; }
+#physa-demo iframe { height: 40rem; }
 
 @media (max-width: 36rem) {
   .demo-content { padding-inline: .35rem; }
   .demo-content > a { margin-inline: .75rem; }
   .demo-mount iframe { height: 45rem; }
   #cytophones-demo iframe { height: 55rem; }
+  #metachamber-demo iframe { height: 68rem; }
+  #physa-demo iframe { height: 66rem; }
 }
 
 /* Each entry has its collage beside its text, then its video, then its demo. */

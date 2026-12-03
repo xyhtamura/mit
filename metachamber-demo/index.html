@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Metachamber · reverb that knows the next phrase</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Averia+Sans+Libre:wght@400;700&family=Syne+Mono&display=swap">
+<link rel="stylesheet" href="demo.css?v=1">
+</head>
+<body>
+<main>
+  <header>
+    <h1>Metachamber</h1>
+    <p>A reverb that reads the whole recording first. Each phrase gets a room sized to the silence after it, so the tail ends before the next phrase starts.</p>
+  </header>
+
+  <figure>
+    <canvas id="map" aria-label="The voice, its reverb, and the silences between phrases"></canvas>
+    <figcaption><span class="key dry"></span>Voice <span class="key wet"></span>Reverb <span class="key gap"></span>Silence between phrases</figcaption>
+  </figure>
+
+  <section class="controls" aria-label="Metachamber controls">
+    <div class="transport">
+      <button id="play" type="button" aria-pressed="false" disabled>Play</button>
+      <div class="pair" role="group" aria-label="Listen to">
+        <button id="wet" type="button" aria-pressed="true">With reverb</button>
+        <button id="dry" type="button" aria-pressed="false">Voice only</button>
+      </div>
+    </div>
+    <div class="choice" role="group" aria-labelledby="arrow-label">
+      <span id="arrow-label">Reverb runs</span>
+      <button type="button" data-temporal="wake" aria-pressed="false">After each phrase</button>
+      <button type="button" data-temporal="anticipation" aria-pressed="false">Into each phrase</button>
+      <button type="button" data-temporal="symmetric" aria-pressed="true">Both ways</button>
+    </div>
+    <div class="choice" role="group" aria-labelledby="room-label">
+      <span id="room-label">Room size</span>
+      <button type="button" data-stance="fit" aria-pressed="true">Fitted to each silence</button>
+      <button type="button" data-stance="off" aria-pressed="false">One fixed room</button>
+    </div>
+    <label>Longest room <output id="rtOut">2.5 s</output><input id="rt" type="range" min="0.5" max="6" step="0.1" value="2.5"></label>
+  </section>
+  <p id="status" role="status">Loading the voice.</p>
+  <p class="source">Voice: Xyh Tamura, a lead vocal take recorded 2026-09-07. The full tool, with your own files, spill, masking, and damping, is at <a href="https://xyhtamura.github.io/hindcasts/metachamber/" target="_blank" rel="noopener">Metachamber</a>.</p>
+</main>
+<script src="demo.js?v=4"></script>
+</body>
+</html>
