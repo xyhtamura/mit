@@ -1,0 +1,891 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>cytophone: seismocyte (seismic)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@1,9..144,300..400&family=DM+Mono:wght@300;400&display=swap" rel="stylesheet">
+<link rel="icon" type="image/svg+xml" href="favicons/cytophone-seismocyte.svg">
+<style>
+  :root {
+    /* Geological Medium Mode Palette */
+    --ground-0: #a4a19b; /* Warm mid-stone / dry clay */
+    --ground-1: #b5b2ac; /* Lighter limestone */
+    --ink: #2b2927;      /* Deep basalt / volcanic rock */
+    --faint: #5e5b56;    /* Shadowed earth */
+    --void: #8e8b85;
+  }
+  
+  *{margin:0;padding:0;box-sizing:border-box}
+  html,body{height:100%;overflow:hidden;background:var(--ground-0)}
+  body{font-family:"DM Mono",monospace;color:var(--ink);-webkit-tap-highlight-color:transparent;touch-action:none;cursor:grab}
+  body:active {cursor:grabbing}
+  #stage{display:block;width:100vw;height:100vh}
+
+  #title{position:fixed;top:max(20px,env(safe-area-inset-top));left:22px;font-family:"Fraunces",serif;font-style:italic;font-weight:300;font-size:17px;letter-spacing:.01em;color:var(--faint);pointer-events:none;user-select:none;transition:opacity 2s ease}
+  #title.dim{opacity:.45} /* Slightly higher opacity for medium mode */
+
+  body.hide-ui #title, body.hide-ui #hint, body.hide-ui #fx, body.hide-ui #seismic-ui {
+    opacity: 0 !important;
+    pointer-events: none !important;
+  }
+
+  /* seismic ui — top-right container */
+  #seismic-ui{
+    position:fixed;top:max(20px,env(safe-area-inset-top));right:22px;
+    display:flex;flex-direction:column;align-items:flex-end;gap:6px;
+    z-index:20;transition:opacity 0.5s ease;
+  }
+
+  #city-input{
+    font-family:"DM Mono",monospace;font-size:10px;letter-spacing:.12em;
+    text-transform:uppercase;color:var(--ink);background:transparent;
+    border:1px solid rgba(94,91,86,0.3);border-radius:4px;padding:4px 8px;
+    outline:none;width:160px;text-align:right;opacity:0.6;
+    transition:all 0.3s ease;
+  }
+  #city-input:focus, #city-input:hover { opacity:1; border-color:var(--ink); }
+  #city-input::placeholder { color:var(--faint); }
+  
+  #seismic-tag{
+    font-family:"DM Mono",monospace;font-size:10px;letter-spacing:.12em;text-transform:uppercase;
+    color:var(--faint);pointer-events:none;user-select:none;
+    opacity:0;transition:opacity 1.5s ease, color 0.5s ease;
+    text-align:right; max-width: 250px;
+  }
+  #seismic-tag.visible{opacity:.7}
+  #seismic-tag.flash{color:var(--ink); opacity:1; font-weight: 600;}
+
+  #hint{position:fixed;left:0;right:0;bottom:max(64px,calc(env(safe-area-inset-bottom) + 44px));text-align:center;pointer-events:none;font-size:13px;letter-spacing:.02em;color:var(--faint);transition:opacity 1.6s ease;opacity:1;}
+  #hint em{font-family:"Fraunces",serif;font-style:italic;color:var(--ink);font-weight:400}
+  #hint.gone{opacity:0}
+
+  #fx{position:fixed;left:50%;bottom:max(22px,env(safe-area-inset-bottom));transform:translateX(-50%);
+      display:flex;align-items:center;gap:11px;opacity:.45;transition:opacity .5s ease;z-index:5;user-select:none}
+  #fx:hover{opacity:.95}
+  #fx .lbl{font-size:9.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--faint)}
+  
+  /* Inverted slider for medium background */
+  #wet{-webkit-appearance:none;appearance:none;width:168px;height:2px;background:#8e8b85;border-radius:2px;outline:none;cursor:pointer}
+  #wet::-webkit-slider-thumb{-webkit-appearance:none;width:13px;height:13px;border-radius:50%;background:var(--ink);box-shadow:0 0 10px rgba(0,0,0,.15);cursor:pointer}
+  #wet::-moz-range-thumb{width:13px;height:13px;border:none;border-radius:50%;background:var(--ink);box-shadow:0 0 10px rgba(0,0,0,.15);cursor:pointer}
+
+  #gate{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:radial-gradient(120% 120% at 50% 40%, var(--ground-1) 0%, var(--ground-0) 70%);z-index:10;transition:opacity .9s ease}
+  #gate.gone{opacity:0;pointer-events:none}
+  #gate .gi{text-align:center;max-width:360px;padding:0 24px;animation:rise 1.4s cubic-bezier(.2,.8,.2,1) both}
+  #gate h1{font-family:"Fraunces",serif;font-style:italic;font-weight:300;font-size:34px;color:var(--ink);margin-bottom:14px}
+  #gate p{font-size:13px;line-height:1.7;color:var(--faint)}
+
+  /* Pulse updated with the geological cell palette (sulfur, iron-oxide, oxidized-copper) */
+  #gate .pulse{margin:30px auto 0;width:60px;height:60px;border-radius:50%;
+    background:radial-gradient(circle at 38% 34%, hsl(48, 20%, 73%) 0%, hsl(20, 25%, 45%) 40%, hsl(170, 25%, 28%) 100%);
+    box-shadow:0 0 30px rgba(43,41,39,.15);animation:breathe 4.2s ease-in-out infinite}
+    
+  @keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+  @keyframes breathe{0%,100%{transform:scale(.95);opacity:.6}50%{transform:scale(1.05);opacity:1}}
+</style>
+<script src="../output.js"></script></head>
+<body>
+<canvas id="stage"></canvas>
+<div id="title">cytophone: seismocyte</div>
+
+<div id="seismic-ui">
+  <input type="text" id="city-input" placeholder="LOCATION OR LAT, LNG" autocomplete="off" spellcheck="false" />
+  <div id="seismic-tag"></div>
+</div>
+
+<div id="hint"><em>tap space</em> to disturb · <em>double-tap space</em> to seed · <em>drag</em> a body to move · <em>double-tap a body</em> to erase</div>
+<div id="fx"><span class="lbl">dry</span><input id="wet" type="range" min="0" max="100" value="35"><span class="lbl">wet</span></div>
+
+<div id="gate">
+  <div class="gi">
+    <h1>cytophone: seismocyte</h1>
+    <p>draggable motors, twitches based on seismic activity</p>
+    <div class="pulse"></div>
+    <p style="margin-top:24px;font-size:11px;letter-spacing:.06em;opacity:.7">TOUCH TO ENTER · SOUND ON</p>
+  </div>
+</div>
+
+<script>
+"use strict";
+
+const rnd=(a,b)=>a+Math.random()*(b-a);
+const clamp=(v,a,b)=>v<a?a:v>b?b:v;
+const lerp=(a,b,t)=>a+(b-a)*t;
+const TAU=Math.PI*2;
+
+/* ============================================================
+   MINERAL VOICES — composition determines timbre.
+   Each tint tag maps to a distinct friction archetype:
+     iron-oxide      — dry gritty scrape, dense crackle
+     oxidized-copper — sparse strikes ringing through modal resonators
+     sulfur-deposit  — brittle hiss, fast sparks
+     ochre-sediment  — rolling lowpassed rumble, soft surges
+     quartz-vein     — glassy detuned shimmer partials
+     basalt-core     — deep FM-wobbled sub groan
+   ============================================================ */
+const MINERAL_PROFILES = {
+  "iron-oxide": {
+    filterType:'bandpass', filterMul:1.0, q:[2.5,6.5], noiseLvl:1.0,
+    subWave:'triangle', subRatio:0.5, subGatedLvl:1.15, droneLvl:0.0,
+    crackle:[7,95], gateThresh:0.55, gateSoft:0, sweep:2.5
+  },
+  "oxidized-copper": {
+    filterType:'bandpass', filterMul:1.6, q:[3,5], noiseLvl:0.85,
+    modal:{ ratios:[1.0, 2.76, 5.40], q:26, lvl:1.7, freqMul:2.2 },
+    subWave:'sine', subRatio:0.5, subGatedLvl:0.4, droneLvl:0.0,
+    crackle:[3,30], gateThresh:0.88, gateSoft:0, sweep:1.6
+  },
+  "sulfur-deposit": {
+    filterType:'bandpass', filterMul:7.0, q:[1.2,2.8], noiseLvl:0.9,
+    subWave:'triangle', subRatio:0.5, subGatedLvl:0.3, droneLvl:0.0,
+    crackle:[16,140], gateThresh:0.78, gateSoft:0, sweep:1.9
+  },
+  "ochre-sediment": {
+    filterType:'lowpass', filterMul:2.4, q:[0.7,1.4], noiseLvl:1.0,
+    subWave:'sine', subRatio:0.5, subGatedLvl:1.0, droneLvl:0.35,
+    crackle:[2,16], gateThresh:0.3, gateSoft:1.0, sweep:2.0
+  },
+  "quartz-vein": {
+    filterType:'bandpass', filterMul:4.0, q:[7,12], noiseLvl:0.3,
+    shimmer:{ ratios:[4.0, 6.02], wave:'triangle', lvl:0.4 },
+    subWave:'sine', subRatio:1.0, subGatedLvl:0.2, droneLvl:0.25,
+    crackle:[3,22], gateThresh:0.45, gateSoft:1.0, sweep:1.5
+  },
+  "basalt-core": {
+    filterType:'lowpass', filterMul:1.2, q:[0.8,1.6], noiseLvl:0.6,
+    subWave:'sine', subRatio:0.33, subGatedLvl:0.5, droneLvl:0.9,
+    fm:{ rate:[0.4,1.6], depthMul:0.12 },
+    crackle:[2.5,18], gateThresh:0.5, gateSoft:1.0, sweep:1.8
+  }
+};
+
+/* ============================================================
+   AUDIO — Friction, Sub-harmonics & Crackle
+   ============================================================ */
+const Sound={
+  ctx:null, bus:null, dry:null, wet:null, comp:null, out:null, wetAmt:0.35,
+  noiseBuffer: null,
+
+  start(){
+    if(this.ctx) return;
+    const AC=window.AudioContext||window.webkitAudioContext; const ctx=new AC(); this.ctx=ctx;
+    
+    const comp=ctx.createDynamicsCompressor();
+    comp.threshold.value=-16; comp.knee.value=20; comp.ratio.value=8; comp.attack.value=0.01; comp.release.value=0.3;
+    
+    const out=ctx.createGain(); out.gain.value=0.0;
+    const bus=ctx.createGain(); 
+    const dry=ctx.createGain();
+    const conv=ctx.createConvolver(); conv.buffer=this._plate(2.5);
+    const wet=ctx.createGain();
+
+    bus.connect(dry).connect(comp);
+    bus.connect(conv).connect(wet).connect(comp);
+    comp.connect(out).connect(mixOutput(ctx));
+    
+    this.bus=bus; this.dry=dry; this.wet=wet; this.comp=comp; this.out=out;
+    this.setWet(this.wetAmt);
+    out.gain.linearRampToValueAtTime(0.4, ctx.currentTime+1.0);
+
+    const n = ctx.sampleRate * 3.0;
+    this.noiseBuffer = ctx.createBuffer(1, n, ctx.sampleRate);
+    const d = this.noiseBuffer.getChannelData(0);
+    for(let i=0; i<n; i++) d[i] = Math.random() * 2 - 1;
+  },
+
+  setWet(w){ this.wetAmt=w; if(!this.ctx)return;
+    this.dry.gain.value = lerp(1.0, 0.5, w);
+    this.wet.gain.value = w * 1.2;
+  },
+
+  _plate(dur){
+    const ctx=this.ctx, n=Math.floor(ctx.sampleRate*dur), b=ctx.createBuffer(2,n,ctx.sampleRate);
+    for(let c=0;c<2;c++){const d=b.getChannelData(c); let prev=0;
+      for(let i=0;i<n;i++){const t=i/n; const white=(Math.random()*2-1)*Math.pow(1-t,3.0); prev=prev*0.3+white*0.7; d[i]=prev;}}
+    return b;
+  },
+
+  createScrapeVoice(size, tint){
+    const ctx = this.ctx; if(!ctx) return null;
+
+    const P = MINERAL_PROFILES[tint && tint.tag] || MINERAL_PROFILES["iron-oxide"];
+    const baseFreq = clamp(8000 / size, 60, 250) * rnd(0.92, 1.1);
+
+    const stops = [];
+
+    // pre-gate mix: filtered noise + gated sub
+    const preMix = ctx.createGain(); preMix.gain.value = 1.0;
+
+    const noise = ctx.createBufferSource();
+    noise.buffer = this.noiseBuffer; noise.loop = true;
+
+    const filter = ctx.createBiquadFilter();
+    filter.type = P.filterType;
+    filter.frequency.value = baseFreq * P.filterMul;
+    filter.Q.value = rnd(P.q[0], P.q[1]);
+
+    const noiseGain = ctx.createGain(); noiseGain.gain.value = P.noiseLvl;
+    noise.connect(filter).connect(noiseGain).connect(preMix);
+
+    const subOsc = ctx.createOscillator();
+    subOsc.type = P.subWave; subOsc.frequency.value = baseFreq * P.subRatio;
+    const subGated = ctx.createGain(); subGated.gain.value = P.subGatedLvl;
+    subOsc.connect(subGated).connect(preMix);
+
+    // crackle gate — threshold sets density, gateSoft turns hard chops into surges
+    const gateGain = ctx.createGain(); gateGain.gain.value = 0;
+    const crackleLfo = ctx.createOscillator(); crackleLfo.type = 'sawtooth';
+    crackleLfo.frequency.value = P.crackle[0];
+
+    const curve = new Float32Array(256);
+    for(let i=0; i<256; i++){
+      const x = (i/255) * 2 - 1;
+      curve[i] = x <= P.gateThresh ? 0
+        : (P.gateSoft > 0 ? Math.pow((x - P.gateThresh) / (1 - P.gateThresh), P.gateSoft) : 1.0);
+    }
+    const shaper = ctx.createWaveShaper(); shaper.curve = curve;
+    crackleLfo.connect(shaper).connect(gateGain.gain);
+
+    preMix.connect(gateGain);
+
+    const env = ctx.createGain(); env.gain.value = 0;
+    gateGain.connect(env);
+
+    // modal resonators — gated bursts ring through detuned high-Q bandpasses
+    let modalFilters = null;
+    if(P.modal){
+      modalFilters = [];
+      const mg = ctx.createGain(); mg.gain.value = P.modal.lvl;
+      for(const r of P.modal.ratios){
+        const bp = ctx.createBiquadFilter();
+        bp.type = 'bandpass';
+        bp.frequency.value = baseFreq * P.modal.freqMul * r * rnd(0.985, 1.015);
+        bp.Q.value = P.modal.q;
+        gateGain.connect(bp); bp.connect(mg);
+        modalFilters.push({ bp, ratio: r });
+      }
+      mg.connect(env);
+    }
+
+    // ungated drone path — continuous tone underneath the crackle
+    if(P.droneLvl > 0){
+      const droneGain = ctx.createGain(); droneGain.gain.value = P.droneLvl;
+      subOsc.connect(droneGain).connect(env);
+    }
+
+    // glassy shimmer partials with slow detune drift
+    let shimmerOscs = null;
+    if(P.shimmer){
+      shimmerOscs = [];
+      const sg = ctx.createGain(); sg.gain.value = P.shimmer.lvl;
+      const detLfo = ctx.createOscillator(); detLfo.type = 'sine';
+      detLfo.frequency.value = rnd(0.07, 0.16);
+      const detDepth = ctx.createGain(); detDepth.gain.value = rnd(4, 9); // cents
+      detLfo.connect(detDepth);
+      for(const r of P.shimmer.ratios){
+        const o = ctx.createOscillator(); o.type = P.shimmer.wave;
+        o.frequency.value = baseFreq * r;
+        detDepth.connect(o.detune);
+        o.connect(sg);
+        o.start(); stops.push(o);
+        shimmerOscs.push({ o, ratio: r });
+      }
+      sg.connect(env);
+      detLfo.start(); stops.push(detLfo);
+    }
+
+    // slow FM wobble on the sub — tectonic groan
+    if(P.fm){
+      const fmLfo = ctx.createOscillator(); fmLfo.type = 'sine';
+      fmLfo.frequency.value = rnd(P.fm.rate[0], P.fm.rate[1]);
+      const fmDepth = ctx.createGain();
+      fmDepth.gain.value = baseFreq * P.subRatio * P.fm.depthMul;
+      fmLfo.connect(fmDepth).connect(subOsc.frequency);
+      fmLfo.start(); stops.push(fmLfo);
+    }
+
+    // stereo placement follows the cell across the field
+    const panner = ctx.createStereoPanner ? ctx.createStereoPanner() : null;
+    if(panner){ env.connect(panner); panner.connect(this.bus); }
+    else { env.connect(this.bus); }
+
+    noise.start(0, rnd(0, 2.5)); // decorrelate noise between cells
+    subOsc.start(); crackleLfo.start();
+    stops.push(noise, subOsc, crackleLfo);
+
+    return {
+        env, filter, subOsc, crackleLfo, baseFreq,
+        update: (speed, pressure, depthShift = 1.0, pan = 0) => {
+            const now = ctx.currentTime;
+            const drive = clamp(speed + pressure*0.5, 0, 1);
+            crackleLfo.frequency.setTargetAtTime(lerp(P.crackle[0], P.crackle[1], drive), now, 0.15);
+
+            const shifted = baseFreq * depthShift;
+            filter.frequency.setTargetAtTime(
+              lerp(shifted * P.filterMul, shifted * P.filterMul * P.sweep, pressure), now, 0.15);
+            subOsc.frequency.setTargetAtTime(shifted * P.subRatio, now, 0.15);
+
+            if(modalFilters) for(const m of modalFilters)
+              m.bp.frequency.setTargetAtTime(shifted * P.modal.freqMul * m.ratio, now, 0.25);
+            if(shimmerOscs) for(const s of shimmerOscs)
+              s.o.frequency.setTargetAtTime(shifted * s.ratio, now, 0.25);
+
+            const activity = clamp(speed * 2.0 + pressure * 0.8, 0, 0.9);
+            env.gain.setTargetAtTime(activity, now, 0.1);
+
+            if(panner) panner.pan.setTargetAtTime(clamp(pan, -1, 1) * 0.7, now, 0.3);
+        },
+        destroy: () => {
+            const now = ctx.currentTime;
+            env.gain.cancelScheduledValues(now);
+            env.gain.setTargetAtTime(0.0001, now, 0.12);
+            setTimeout(() => {
+              for(const s of stops){ try{ s.stop(); }catch(e){} try{ s.disconnect(); }catch(e){} }
+            }, 600);
+        }
+    };
+  }
+};
+
+/* ============================================================
+   FIELD
+   ============================================================ */
+const cv=document.getElementById('stage'); const g=cv.getContext('2d',{alpha: duetOverlay});
+let W=0,H=0,DPR=1;
+function resize(){DPR=Math.min(2,window.devicePixelRatio||1);W=innerWidth;H=innerHeight;cv.width=W*DPR;cv.height=H*DPR;cv.style.width=W+'px';cv.style.height=H+'px';g.setTransform(DPR,0,0,DPR,0,0);}
+addEventListener('resize',resize); resize();
+
+const cells=[]; const MAX_CELLS=7; 
+let NEXT_CELL_ID = 1;
+
+/* ============================================================
+   GEOLOGICAL PALETTE
+   ============================================================ */
+const CELL_TINTS = [
+  { h:20,  s:55, l:45, tag:"iron-oxide" },
+  { h:170, s:45, l:38, tag:"oxidized-copper" },
+  { h:48,  s:50, l:48, tag:"sulfur-deposit" },
+  { h:35,  s:35, l:45, tag:"ochre-sediment" },
+  { h:200, s:15, l:70, tag:"quartz-vein" },
+  { h:20,  s:10, l:30, tag:"basalt-core" }
+];
+
+function pickTint(){
+  const base = CELL_TINTS[(Math.random()*CELL_TINTS.length)|0];
+  return { 
+    h: (base.h + rnd(-8, 8) + 360) % 360, 
+    s: clamp(base.s * rnd(0.8, 1.2), 0, 70),
+    l: base.l,
+    tag: base.tag 
+  };
+}
+
+const contacts = new Map();
+function contactKey(a,b){ return a.id < b.id ? `${a.id}:${b.id}` : `${b.id}:${a.id}`; }
+function contactEnvelope(age){
+  const fadeStart = 0.55; const fadeEnd = 2.15;
+  if(age <= fadeStart) return 1; if(age >= fadeEnd) return 0;
+  const u = (age - fadeStart) / (fadeEnd - fadeStart); return 1 - (u*u*(3 - 2*u));
+}
+
+class Cell{
+  constructor(x,y){
+    this.id = NEXT_CELL_ID++; this.x=x;this.y=y;this.vx=0;this.vy=0;
+    this.size=rnd(45, 95); this.tint = pickTint();
+    this.lobes=Array.from({length:5},()=>({k:2+(Math.random()*4|0),ph:rnd(0,TAU),sp:rnd(-0.04,0.04),amp:rnd(0.06,0.18)}));
+    this.voice = Sound.createScrapeVoice(this.size, this.tint);
+    this.dragSpeed = 0; this.pressure = 0; this.nudgeFlash = 0; this.depthShift = 1.0;
+    this.isDragged = false;
+  }
+  
+  outline(a){let m=1;for(const l of this.lobes)m+=l.amp*Math.sin(l.k*a+l.ph);return m;}
+
+  nudge(angle, strength, pressureBoost=0.18, depthModifier=1.0){
+    this.vx += Math.cos(angle) * strength;
+    this.vy += Math.sin(angle) * strength;
+    this.pressure = Math.min(1.0, this.pressure + pressureBoost);
+    this.nudgeFlash = Math.min(1.0, this.nudgeFlash + 0.9);
+    this.depthShift = depthModifier;
+
+    for(const l of this.lobes){
+      l.ph += rnd(-0.18, 0.18);
+      l.sp = clamp(l.sp + rnd(-0.012, 0.012), -0.08, 0.08);
+    }
+  }
+  
+  step(dt, t){
+    for(const l of this.lobes) l.ph+=l.sp*dt;
+    this.nudgeFlash *= Math.pow(0.88, dt * 60.0);
+    this.depthShift = lerp(this.depthShift, 1.0, dt * 0.5);
+    
+    const R = this.size;
+    if(!this.isDragged){
+      const fx = Math.sin(this.y * 0.003 + t * 0.08) + Math.cos(this.x * 0.002 - t * 0.05);
+      const fy = Math.cos(this.x * 0.003 - t * 0.06) + Math.sin(this.y * 0.002 + t * 0.07);
+      this.vx += fx * 4.0 * dt;  this.vy += fy * 4.0 * dt;
+
+      this.vx *= 0.82; this.vy *= 0.82;
+      this.x += this.vx * dt; this.y += this.vy * dt;
+
+      if(this.x<R){this.x=R; this.vx*=-0.2; this.pressure += 0.1;}
+      if(this.x>W-R){this.x=W-R; this.vx*=-0.2; this.pressure += 0.1;}
+      if(this.y<R){this.y=R; this.vy*=-0.2; this.pressure += 0.1;}
+      if(this.y>H-R){this.y=H-R; this.vy*=-0.2; this.pressure += 0.1;}
+    } else {
+      this.vx *= 0.92; this.vy *= 0.92;
+      this.x=clamp(this.x,R,W-R); this.y=clamp(this.y,R,H-R);
+    }
+
+    this.dragSpeed = Math.hypot(this.vx, this.vy) / 250.0;
+    this.pressure *= 0.92; 
+    
+    if(this.voice) this.voice.update(this.dragSpeed, this.pressure, this.depthShift, (this.x / W) * 2 - 1);
+  }
+
+  draw(){
+    const R=this.size; 
+    const h=this.tint.h, s=this.tint.s, l=this.tint.l;
+    g.save(); g.translate(this.x,this.y);
+
+    const steps=64; const pathPts=[];
+    g.beginPath();
+    for(let i=0;i<=steps;i++){
+        const a=i/steps*TAU;
+        const defX = 1 + (Math.abs(this.vx)/800); const defY = 1 + (Math.abs(this.vy)/800);
+        const rad=R*this.outline(a);
+        const px=Math.cos(a)*rad*defX, py=Math.sin(a)*rad*defY;
+        pathPts.push([px,py]);
+        i?g.lineTo(px,py):g.moveTo(px,py);
+    }
+    g.closePath(); g.save(); g.clip();
+    
+    // Solid mineral base
+    const core=g.createRadialGradient(-R*0.2,-R*0.2,R*0.05,0,0,R*1.1);
+    core.addColorStop(0, `hsla(${h}, ${s}%, ${Math.min(l+25, 95)}%, 0.85)`);
+    core.addColorStop(0.5, `hsla(${h}, ${s}%, ${l}%, 0.6)`);
+    core.addColorStop(1, `hsla(${h}, ${Math.max(5, s-10)}%, ${Math.max(10, l-15)}%, 0.1)`);
+    g.fillStyle=core; g.fillRect(-R*2,-R*2,R*4,R*4);
+
+    // Topographic contour lines
+    g.globalCompositeOperation = 'source-over'; 
+    g.lineWidth = 1.0; 
+    // Darker, ink-like lines mapping the elevation
+    g.strokeStyle = `hsla(${h}, ${s}%, ${Math.max(15, l-25)}%, 0.45)`; 
+    
+    for(let j=1; j<6; j++) { // 5 concentric contour rings
+        g.beginPath();
+        for(let i=0;i<=steps;i++) {
+            const a=i/steps*TAU;
+            // Shifting the phase slightly per ring creates "steep" and "shallow" terrain
+            const px=Math.cos(a)*R*(0.16*j)*this.outline(a+(j*0.4));
+            const py=Math.sin(a)*R*(0.16*j)*this.outline(a+(j*0.4));
+            i?g.lineTo(px,py):g.moveTo(px,py);
+        }
+        g.closePath(); g.stroke();
+    }
+    
+    // Tectonic Friction Glow (Replaces pressure glow)
+    if(this.pressure > 0.05) {
+        g.globalCompositeOperation = 'lighter';
+        const pGlow = g.createRadialGradient(0,0,0,0,0,R);
+        pGlow.addColorStop(0, `hsla(20, 80%, 70%, ${clamp(this.pressure*0.6, 0, 0.6)})`); // Magma heat
+        pGlow.addColorStop(1, `hsla(20, 80%, 60%, 0)`);
+        g.fillStyle = pGlow; g.fillRect(-R,-R,R*2,R*2);
+    }
+
+    // Seismic Shockwave Flash (Replaces nudge flash)
+    if(this.nudgeFlash > 0.01) {
+        g.globalCompositeOperation = 'screen';
+        const nGlow = g.createRadialGradient(0,0,R*0.1,0,0,R*1.15);
+        nGlow.addColorStop(0, `hsla(40, 60%, 80%, ${0.25 * this.nudgeFlash})`);
+        nGlow.addColorStop(0.7, `hsla(40, 50%, 60%, ${0.15 * this.nudgeFlash})`);
+        nGlow.addColorStop(1, `hsla(40, 50%, 60%, 0)`);
+        g.fillStyle = nGlow; g.fillRect(-R*1.3,-R*1.3,R*2.6,R*2.6);
+    }
+    g.restore(); 
+
+    // Outer Crust Rim
+    g.globalCompositeOperation='source-over'; g.lineWidth=2.0; 
+    g.strokeStyle=`hsla(${h}, ${s}%, ${Math.max(10, l-15)}%, 0.8)`;
+    g.beginPath(); pathPts.forEach((p,i)=>i?g.lineTo(p[0],p[1]):g.moveTo(p[0],p[1])); g.closePath(); g.stroke();
+    g.restore(); 
+  }
+}
+
+function seed(x,y){ 
+    if(cells.length>=MAX_CELLS) { const old = cells.shift(); if(old.voice) old.voice.destroy(); }
+    cells.push(new Cell(x,y)); 
+}
+
+function collide(dt){
+  const seen = new Set();
+  for(let i=0;i<cells.length;i++)for(let j=i+1;j<cells.length;j++){
+    const a=cells[i],b=cells[j],dx=b.x-a.x,dy=b.y-a.y,d=Math.hypot(dx,dy)||0.001,min=a.size+b.size;
+    if(d<min){
+      const key = contactKey(a,b); seen.add(key);
+      let st = contacts.get(key); if(!st){ st = { age:0, released:false }; contacts.set(key, st); }
+      st.age += dt;
+
+      const nx=dx/d,ny=dy/d,ov=min-d;
+      a.x-=nx*ov*0.5; a.y-=ny*ov*0.5; b.x+=nx*ov*0.5; b.y+=ny*ov*0.5;
+      
+      const vdx = b.vx - a.vx; const vdy = b.vy - a.vy; const life = contactEnvelope(st.age);
+      const lock = lerp(0.025, 0.15, life);
+      a.vx += vdx * lock; a.vy += vdy * lock; b.vx -= vdx * lock; b.vy -= vdy * lock;
+
+      if(life > 0){
+        const scrapeForce = clamp(Math.hypot(vdx, vdy) * 0.05 + 0.1, 0.08, 0.8) * life;
+        a.pressure = Math.min(1.0, a.pressure + scrapeForce); b.pressure = Math.min(1.0, b.pressure + scrapeForce);
+      }
+
+      if(st.age > 2.2 && !st.released){
+        const peel = clamp(ov * 1.1 + 36, 36, 130); const tang = Math.random() < 0.5 ? -1 : 1;
+        a.vx -= nx*peel + (-ny)*peel*0.22*tang; a.vy -= ny*peel + ( nx)*peel*0.22*tang;
+        b.vx += nx*peel + (-ny)*peel*0.22*tang; b.vy += ny*peel + ( nx)*peel*0.22*tang;
+        a.nudgeFlash = Math.max(a.nudgeFlash, 0.32); b.nudgeFlash = Math.max(b.nudgeFlash, 0.32);
+        st.released = true;
+      }
+    }
+  }
+  for(const key of contacts.keys()){ if(!seen.has(key)) contacts.delete(key); }
+}
+
+/* ============================================================
+   AUTONOMY — USGS Seismic Data Feed & Procedural Fallback
+   ============================================================ */
+const Seismic = {
+  enabled: true,
+  locationName: 'Manila',
+  data: [],
+  currentIndex: 0,
+  nextNudge: 0,
+  isOffline: false, // Tracks whether we are using real or synthesized data
+  tagEl: document.getElementById('seismic-tag'),
+
+  async fetch(){
+    this.tagEl.classList.add('visible');
+    this.tagEl.classList.remove('flash');
+
+    try {
+      let latitude, longitude, displayName;
+      const input = this.locationName.trim();
+
+      const coordMatch = input.match(/^([-+]?\d{1,2}(?:\.\d+)?)\s*,\s*([-+]?\d{1,3}(?:\.\d+)?)$/);
+
+      if (coordMatch) {
+        latitude = parseFloat(coordMatch[1]);
+        longitude = parseFloat(coordMatch[2]);
+
+        if (Math.abs(latitude) > 90 || Math.abs(longitude) > 180) {
+          this.tagEl.textContent = 'INVALID COORDINATES';
+          return;
+        }
+        displayName = `${latitude.toFixed(2)}°, ${longitude.toFixed(2)}°`;
+      } else {
+        const geoRes = await fetch(`https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(input)}&count=1`);
+        const geoData = await geoRes.json();
+        if(!geoData.results || geoData.results.length === 0) {
+          this.tagEl.textContent = 'LOCATION UNKNOWN';
+          return;
+        }
+        latitude = geoData.results[0].latitude;
+        longitude = geoData.results[0].longitude;
+        displayName = geoData.results[0].name.toUpperCase();
+      }
+
+      this.tagEl.textContent = `SCANNING ${displayName}...`;
+      this.isOffline = false;
+
+      const controller = new AbortController();
+      const timeoutId = setTimeout(() => controller.abort(), 5000);
+
+      const res = await fetch(`https://earthquake.usgs.gov/fdsnws/event/1/query?format=geojson&latitude=${latitude}&longitude=${longitude}&maxradiuskm=2500&minmagnitude=4.0&limit=40&orderby=time`, { signal: controller.signal });
+      clearTimeout(timeoutId);
+
+      if(!res.ok) throw new Error('API response error');
+      const json = await res.json();
+      
+      if(json.features.length === 0) {
+         this.tagEl.textContent = `${displayName} · NO RECENT ACTIVITY. SYNTHESIZING DATA.`;
+         this.isOffline = true;
+         return;
+      }
+
+      this.data = json.features.reverse();
+      this.currentIndex = 0;
+      this.tagEl.textContent = `${displayName} · ${json.features.length} FAULT EVENTS`;
+      
+    } catch(e) {
+      this.tagEl.textContent = 'SEISMIC FEED OFFLINE. SYNTHESIZING DATA.';
+      this.isOffline = true;
+    }
+  },
+
+  schedule(t){
+    this.nextNudge = t + rnd(4.5, 12.0);
+  },
+
+  randomCell(exclude=null){
+    if(!cells.length) return null;
+    if(cells.length === 1) return cells[0];
+    for(let tries=0; tries<12; tries++){
+      const c = cells[(Math.random()*cells.length)|0];
+      if(c !== exclude) return c;
+    }
+    return cells[(Math.random()*cells.length)|0];
+  },
+
+  triggerQuake(){
+    if(!this.enabled || !cells.length) return;
+    
+    let mag, depth, place;
+
+    if (this.isOffline) {
+      // Procedural Fallback: Generate fake tectonic data
+      mag = rnd(4.0, 6.8); // Occasional big spikes, mostly low rumbles
+      depth = rnd(10, 600); // Ranging from shallow surface to deep crust
+      place = "SYNTHETIC FAULT LINE";
+    } else {
+      // Real API Data
+      if (!this.data.length) return;
+      const quake = this.data[this.currentIndex];
+      this.currentIndex = (this.currentIndex + 1) % this.data.length; 
+      
+      mag = quake.properties.mag;
+      depth = quake.geometry.coordinates[2]; 
+      place = quake.properties.place.toUpperCase();
+    }
+    
+    // UI Update
+    this.tagEl.textContent = `M ${mag.toFixed(1)} · ${place} · ↓${Math.round(depth)}KM`;
+    this.tagEl.classList.add('flash');
+    setTimeout(() => this.tagEl.classList.remove('flash'), 1000);
+
+    // Audio/Physics Mappings
+    const boost = clamp((mag - 4.0) / 3.0, 0, 1.2);
+    const depthModifier = clamp(1.0 - (depth / 600.0) * 0.5, 0.5, 1.0);
+
+    const mode = Math.random();
+    if(mode < 0.62 || cells.length < 2){
+      const c = this.randomCell(activeCell); if(!c) return;
+      c.nudge(rnd(0, TAU), rnd(90, 320) * (1 + boost*1.2), rnd(0.16, 0.4), depthModifier);
+    } else if(mode < 0.88){
+      const a = this.randomCell(activeCell); const b = this.randomCell(a); if(!a || !b) return;
+      const angle = Math.atan2(b.y-a.y, b.x-a.x) + rnd(-0.75, 0.75);
+      const strength = rnd(75, 240) * (1 + boost*1.4);
+      a.nudge(angle, strength, rnd(0.18, 0.4), depthModifier);
+      b.nudge(angle + Math.PI + rnd(-0.35, 0.35), strength*rnd(0.45, 0.9), rnd(0.14, 0.3), depthModifier);
+    } else {
+      const base = rnd(0, TAU);
+      for(const c of cells){
+        if(c === activeCell) continue;
+        c.nudge(base + rnd(-1.4, 1.4), rnd(35, 130) * (1 + boost*0.8), rnd(0.06, 0.25), depthModifier);
+      }
+    }
+  },
+
+  step(dt, t){
+    if(!started || !this.enabled || !cells.length) return;
+    if(!this.nextNudge) this.schedule(t);
+    if(t >= this.nextNudge){
+      this.triggerQuake();
+      this.schedule(t);
+    }
+  }
+};
+
+const cityInput = document.getElementById('city-input');
+if(cityInput) {
+  cityInput.addEventListener('keydown', (e) => {
+    if(e.key === 'Enter' && cityInput.value.trim() !== '') {
+      Seismic.locationName = cityInput.value.trim();
+      Seismic.fetch();
+      cityInput.blur();
+    }
+  });
+}
+
+let activeCell = null;
+let gesture = null;
+const stirs = [];
+const TAP_SLOP = 8, DOUBLE_TAP_MS = 300, DOUBLE_TAP_SLOP = 46;
+let lastTap = { time: 0, x: 0, y: 0 };
+
+function hit(x,y){for(let i=cells.length-1;i>=0;i--){const c=cells[i];if(Math.hypot(x-c.x,y-c.y)<c.size*1.2)return c;}return null;}
+
+function eraseCellAt(x,y){
+  const c=hit(x,y); if(!c) return false;
+  const idx=cells.indexOf(c); if(idx===-1) return false;
+  if(c.voice) c.voice.destroy();
+  cells.splice(idx,1);
+  for(const key of contacts.keys()){
+    const [idA,idB]=key.split(':').map(Number);
+    if(idA===c.id||idB===c.id) contacts.delete(key);
+  }
+  if(activeCell===c) activeCell=null;
+  return true;
+}
+
+function isDoubleTap(x,y,now){return now-lastTap.time<DOUBLE_TAP_MS&&Math.hypot(x-lastTap.x,y-lastTap.y)<DOUBLE_TAP_SLOP;}
+function dragCellTo(gst,x,y){
+    const c = gst.cell, R = c.size, px = c.x, py = c.y;
+    gst.x = x; gst.y = y;
+    c.x = clamp(x, R, W - R); c.y = clamp(y, R, H - R);
+    gst.vx = clamp((c.x - px) * 18, -420, 420);
+    gst.vy = clamp((c.y - py) * 18, -420, 420);
+    c.vx = gst.vx; c.vy = gst.vy;
+    c.pressure = Math.min(1.0, c.pressure + Math.hypot(gst.vx, gst.vy) / 3600);
+    activeCell = c;
+}
+function syncDraggedCell(dt){
+    if(!gesture||!gesture.cell||!gesture.cell.isDragged) return;
+    const c = gesture.cell, R = c.size;
+    c.x = clamp(gesture.x, R, W - R); c.y = clamp(gesture.y, R, H - R);
+    c.vx = gesture.vx || 0; c.vy = gesture.vy || 0;
+    gesture.vx *= Math.pow(0.12, dt); gesture.vy *= Math.pow(0.12, dt);
+}
+function stir(x,y,strength=1){
+    stirs.push({x,y,r:10,a:0.9,strength});
+    if(stirs.length>36) stirs.shift();
+    const reach = 260;
+    for(const c of cells){
+        const dx = c.x - x, dy = c.y - y, d = Math.hypot(dx, dy) || 1;
+        const pull = clamp(1 - d / reach, 0, 1) * strength;
+        if(pull <= 0) continue;
+        const spin = Math.random() < 0.5 ? -1 : 1;
+        c.vx += ((dx/d)*20 + (-dy/d)*72*spin) * pull;
+        c.vy += ((dy/d)*20 + ( dx/d)*72*spin) * pull;
+        c.pressure = Math.min(1.0, c.pressure + pull * 0.28);
+        c.nudgeFlash = Math.max(c.nudgeFlash, pull * 0.5);
+    }
+}
+function drawStirs(dt){
+    if(!stirs.length) return;
+    g.save();
+    g.globalCompositeOperation = 'screen';
+    for(let i=stirs.length-1;i>=0;i--){
+        const s = stirs[i]; s.r += 155 * dt * (0.8 + s.strength * 0.45); s.a -= 1.35 * dt;
+        if(s.a <= 0){ stirs.splice(i,1); continue; }
+        const a = clamp(s.a,0,1);
+        g.globalAlpha = a * 0.28;
+        g.lineWidth = 1.4 + s.strength * 1.6;
+        g.strokeStyle = 'rgba(93, 70, 46, 0.72)';
+        g.beginPath(); g.arc(s.x,s.y,s.r,0,TAU); g.stroke();
+        g.globalAlpha = a * 0.12;
+        g.beginPath(); g.arc(s.x,s.y,s.r*0.48,0,TAU); g.stroke();
+    }
+    g.restore();
+    g.globalAlpha = 1; g.globalCompositeOperation = 'source-over';
+}
+
+cv.addEventListener('pointerdown',e=>{
+    e.preventDefault(); const x=e.clientX, y=e.clientY; const now=Date.now();
+    if(e.button===2||e.shiftKey){ eraseCellAt(x,y); return; }
+    const c = hit(x,y);
+    if(isDoubleTap(x,y,now)){
+        if(c) eraseCellAt(x,y);
+        else seed(x,y);
+        lastTap.time = 0; activeCell = null; gesture = null;
+        return;
+    }
+    gesture = { id:e.pointerId, x0:x, y0:y, lastX:x, lastY:y, x, y, vx:0, vy:0, cell:c, moved:false };
+    activeCell = c;
+    try{cv.setPointerCapture(e.pointerId);}catch(_){}
+},{passive:false});
+cv.addEventListener('contextmenu',e=>e.preventDefault());
+
+cv.addEventListener('pointermove',e=>{
+    if(!gesture||gesture.id!==e.pointerId) return;
+    e.preventDefault();
+    const x=e.clientX, y=e.clientY;
+    const dx = x - gesture.lastX; const dy = y - gesture.lastY;
+    if(Math.hypot(x-gesture.x0,y-gesture.y0)>TAP_SLOP) gesture.moved = true;
+    if(gesture.moved) {
+        if(gesture.cell) {
+            gesture.cell.isDragged = true;
+            dragCellTo(gesture, x, y);
+        }
+        else if(Math.hypot(dx,dy)>1) stir(x, y, clamp(Math.hypot(dx,dy)/30,0.35,1.5));
+    }
+    gesture.lastX = x; gesture.lastY = y;
+},{passive:false});
+
+function finishGesture(e){
+    if(!gesture||gesture.id!==e.pointerId) return;
+    const x=e.clientX, y=e.clientY;
+    if(gesture.cell&&gesture.cell.isDragged){
+        gesture.cell.isDragged = false;
+        gesture.cell.vx = gesture.vx || 0; gesture.cell.vy = gesture.vy || 0;
+    }
+    if(!gesture.moved){
+        if(!gesture.cell) stir(x,y,1);
+        lastTap = { time: Date.now(), x, y };
+    } else {
+        lastTap.time = 0;
+    }
+    try{cv.releasePointerCapture(e.pointerId);}catch(_){}
+    gesture = null; activeCell = null;
+}
+window.addEventListener('pointerup',finishGesture,{passive:false});
+window.addEventListener('pointercancel',finishGesture,{passive:false});
+
+const wetEl=document.getElementById('wet');
+wetEl.addEventListener('input',()=>Sound.setWet(wetEl.value/100));
+
+const gate=document.getElementById('gate'),hint=document.getElementById('hint'),titleEl=document.getElementById('title');
+let started=false;
+function begin(){
+    if(started)return;started=true;Sound.start();gate.classList.add('gone');
+    const cx = W*0.5, cy = H*0.5;
+    for(let i=0;i<4;i++) seed(cx + rnd(-100, 100), cy + rnd(-100, 100));
+    Seismic.fetch(); 
+    Seismic.schedule(performance.now()/1000);
+    setTimeout(()=>hint.classList.add('gone'),7000); setTimeout(()=>titleEl.classList.add('dim'),4000);
+}
+gate.addEventListener('pointerdown',e=>{e.preventDefault();begin();},{passive:false});
+
+let last=performance.now();
+function frame(now){
+  let dt=Math.min((now-last)/1000,0.05);last=now; const t = now/1000;
+  
+// Replace the old dark rgba fade with this:
+  g.globalCompositeOperation='source-over'; 
+  if (duetOverlay) {
+    g.clearRect(0,0,W,H);
+  } else {
+    g.fillStyle='rgba(164, 161, 155, 0.4)'; // Matches --ground-0 with opacity for motion blur
+    g.fillRect(0,0,W,H);
+    
+    const vg=g.createRadialGradient(W*0.5,H*0.5,0,W*0.5,H*0.5,Math.max(W,H)*0.8);
+    vg.addColorStop(0,'rgba(255,255,255,0.08)'); 
+    vg.addColorStop(1,'rgba(94,91,86,0.15)'); // Subtle vignette using --faint tones
+    g.fillStyle=vg; g.fillRect(0,0,W,H);
+  }
+  drawStirs(dt);
+
+  if(started){
+    Seismic.step(dt, t);
+    syncDraggedCell(dt);
+    for(const c of cells) c.step(dt, t);
+    collide(dt);
+    syncDraggedCell(dt);
+    for(const c of cells) c.draw();
+  }
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+
+window.addEventListener('keydown', (e) => {
+  // Ignore shortcuts if actively typing in the input field
+  if (e.target.tagName === 'INPUT') return;
+  const k=e.key.toLowerCase();
+  if(k==='h') document.body.classList.toggle('hide-ui');
+  if(k==='n') Seismic.enabled = !Seismic.enabled;
+  if(k===' ' && started){ e.preventDefault(); Seismic.triggerQuake(); }
+});
+</script>
+</body>
+</html>

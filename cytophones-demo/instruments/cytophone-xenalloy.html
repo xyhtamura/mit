@@ -1,0 +1,654 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>cytophone: xenalloy</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@1,9..144,300..400&family=DM+Mono:wght@300;400&display=swap" rel="stylesheet">
+<link rel="icon" type="image/svg+xml" href="favicons/cytophone-xenalloy.svg">
+<style>
+:root{
+    --ground:#183b36;       /* brighter, saturated teal */
+    --ink:#b8cfc9;
+    --faint:#5f7a74;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html,body{height:100%;overflow:hidden;background:var(--ground)}
+  body{font-family:"DM Mono",monospace;color:var(--ink);-webkit-tap-highlight-color:transparent;touch-action:none;cursor:crosshair}
+  #stage{display:block;width:100vw;height:100vh}
+
+  #title{position:fixed;top:max(20px,env(safe-area-inset-top));left:22px;font-family:"Fraunces",serif;font-style:italic;font-weight:300;font-size:17px;letter-spacing:.01em;color:var(--faint);pointer-events:none;user-select:none;transition:opacity 2s ease}
+  #title.dim{opacity:.35}
+
+/* UI Toggle Class */
+  body.hide-ui #title,
+  body.hide-ui #coll,
+  body.hide-ui #hint,
+  body.hide-ui #fx,
+  body.hide-ui #settings {
+    opacity: 0 !important;
+    pointer-events: none !important;
+  }
+
+  /* collection switcher — shared furniture across the three */
+  #coll{position:fixed;top:max(20px,env(safe-area-inset-top));right:20px;z-index:6;display:flex;gap:13px;
+        font-size:10px;letter-spacing:.14em;text-transform:uppercase;opacity:.36;transition:opacity .5s ease;user-select:none}
+  #coll:hover{opacity:.92}
+  #coll a{color:var(--faint);text-decoration:none;transition:color .3s ease}
+  #coll a:hover{color:var(--ink)}
+  #coll a.on{color:#9fd9c8}
+  #coll .sep{color:#26413c}
+
+  #hint{position:fixed;left:0;right:0;bottom:max(64px,calc(env(safe-area-inset-bottom) + 44px));text-align:center;pointer-events:none;font-size:13px;letter-spacing:.02em;color:var(--faint);transition:opacity 1.6s ease;opacity:1;text-shadow:0 1px 12px rgba(0,0,0,.6)}
+  #hint em{font-family:"Fraunces",serif;font-style:italic;color:var(--ink);font-weight:400}
+  #hint.gone{opacity:0}
+
+  /* wet/dry send — minimal, the one control. dry = raw source, wet = a built-in plate */
+  #fx{position:fixed;left:50%;bottom:max(22px,env(safe-area-inset-bottom));transform:translateX(-50%);
+      display:flex;align-items:center;gap:11px;opacity:.32;transition:opacity .5s ease;z-index:5;user-select:none}
+  #fx:hover{opacity:.95}
+  #fx .lbl{font-size:9.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--faint)}
+  #wet{-webkit-appearance:none;appearance:none;width:168px;height:2px;background:#26413c;border-radius:2px;outline:none;cursor:pointer}
+  #wet::-webkit-slider-thumb{-webkit-appearance:none;width:13px;height:13px;border-radius:50%;background:#9fd9c8;box-shadow:0 0 10px rgba(150,220,200,.5);cursor:pointer}
+  #wet::-moz-range-thumb{width:13px;height:13px;border:none;border-radius:50%;background:#9fd9c8;box-shadow:0 0 10px rgba(150,220,200,.5);cursor:pointer}
+
+  #settings{position:fixed;right:20px;bottom:max(20px,env(safe-area-inset-bottom));z-index:8;
+    display:flex;flex-direction:column;align-items:flex-end;gap:8px;transition:opacity .5s ease;touch-action:manipulation}
+  #settings-toggle{width:34px;height:34px;border:1px solid rgba(95,122,116,.42);border-radius:50%;
+    display:grid;place-items:center;color:var(--faint);background:rgba(18,45,41,.82);cursor:pointer;opacity:.62;
+    transition:opacity .25s ease,color .25s ease,border-color .25s ease}
+  #settings-toggle:hover,#settings-toggle[aria-expanded="true"]{opacity:1;color:var(--ink);border-color:rgba(159,217,200,.52)}
+  #settings-toggle svg{width:17px;height:17px}
+  #settings-panel{min-width:190px;padding:12px 14px;border:1px solid rgba(95,122,116,.42);border-radius:8px;
+    background:rgba(18,45,41,.94);box-shadow:0 10px 34px rgba(0,0,0,.28);color:var(--ink)}
+  #settings-panel[hidden]{display:none}
+  #settings-panel label{display:flex;align-items:center;gap:9px;padding:5px 0;font-size:11px;letter-spacing:.03em;cursor:pointer}
+  #settings-panel input{width:14px;height:14px;accent-color:#9fd9c8}
+  #settings-panel p{margin-top:7px;font-size:9px;line-height:1.45;color:var(--faint)}
+
+  #gate{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:radial-gradient(120% 120% at 50% 40%, #255952 0%, var(--ground) 70%);z-index:10;transition:opacity .9s ease}
+  #gate.gone{opacity:0;pointer-events:none}
+  #gate .gi{text-align:center;max-width:360px;padding:0 24px;animation:rise 1.4s cubic-bezier(.2,.8,.2,1) both}
+  #gate h1{font-family:"Fraunces",serif;font-style:italic;font-weight:300;font-size:34px;color:var(--ink);margin-bottom:14px}
+  #gate p{font-size:13px;line-height:1.7;color:var(--faint)}
+  
+  /* Bright, multi-color pulse that rotates hue */
+  #gate .pulse{margin:30px auto 0;width:60px;height:60px;border-radius:50%;
+    /* vibrant multi-color base representing the generated cells */
+    background:radial-gradient(circle at 38% 34%, hsl(320, 70%, 80%) 0%, hsl(260, 60%, 65%) 40%, hsl(200, 80%, 45%) 100%);
+    box-shadow:0 0 40px rgba(200,200,255,.3);
+    animation:breathe 3.2s ease-in-out infinite, shift-hue 8s linear infinite;}
+  @keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+  @keyframes breathe{0%,100%{transform:scale(.92);opacity:.8}50%{transform:scale(1.08);opacity:1}}
+  @keyframes shift-hue{from{filter:hue-rotate(0deg)}to{filter:hue-rotate(360deg)}}
+  }
+  
+  @keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+  @keyframes breathe{0%,100%{transform:scale(.92);opacity:.8}50%{transform:scale(1.08);opacity:1}}
+  @keyframes pulseHue {0% { filter: hue-rotate(0deg); } 100% { filter: hue-rotate(360deg); }}
+</style>
+<script src="../output.js"></script></head>
+<body>
+<canvas id="stage"></canvas>
+<div id="title">cytophone: xenalloy</div>
+
+<div id="hint"><em>tap space</em> to stir · <em>double-tap space</em> to seed · <em>tap a body</em> to strike · <em>drag</em> a body to move · <em>double-tap a body</em> to erase</div>
+<div id="fx"><span class="lbl">dry</span><input id="wet" type="range" min="0" max="100" value="12"><span class="lbl">wet</span></div>
+<div id="settings">
+  <div id="settings-panel" role="group" aria-label="Sound settings" hidden>
+    <label><input id="edge-sounds" type="checkbox"><span>Edge sounds</span></label>
+    <label><input id="touch-sounds" type="checkbox"><span>Touch sounds</span></label>
+    <label><input id="stone-enabled" type="checkbox"><span>Stone</span></label>
+    <p>Drag the stone to move it.</p>
+  </div>
+  <button id="settings-toggle" type="button" aria-label="Sound settings" aria-controls="settings-panel" aria-expanded="false">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 8.4a3.6 3.6 0 1 0 0 7.2 3.6 3.6 0 0 0 0-7.2Zm8.1 4.8v-2.4l-2.3-.7a7 7 0 0 0-.7-1.6l1.2-2.1-1.7-1.7-2.1 1.2a7 7 0 0 0-1.6-.7L12.2 3H9.8l-.7 2.3a7 7 0 0 0-1.6.7L5.4 4.7 3.7 6.4l1.2 2.1a7 7 0 0 0-.7 1.6l-2.3.7v2.4l2.3.7a7 7 0 0 0 .7 1.6l-1.2 2.1 1.7 1.7 2.1-1.2a7 7 0 0 0 1.6.7l.7 2.3h2.4l.7-2.3a7 7 0 0 0 1.6-.7l2.1 1.2 1.7-1.7-1.2-2.1a7 7 0 0 0 .7-1.6l2.3-.7Z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg>
+  </button>
+</div>
+
+<div id="gate">
+  <div class="gi">
+    <h1>cytophone: xenalloy</h1>
+    <p>a colony of ringing bodies.</p>
+    <div class="pulse"></div>
+    <p style="margin-top:24px;font-size:11px;letter-spacing:.06em;opacity:.7">TOUCH TO ENTER · SOUND ON</p>
+  </div>
+</div>
+
+<script>
+"use strict";
+/* ============================================================
+   cytophone — impossible materials by decoupled modal synthesis
+   lightness  -> pitch        (decoupled from size; small bodies stay tappable)
+   size       -> sustain/body (long ring, low-mode weight)
+   geometry   -> mode set     (round=sparse/near-harmonic, jagged=dense/clangorous)
+   substance(hue) -> behaviour in time (decay, hf-damping, beating, attack, glide)
+   geometry x substance = materials we never have to name.
+   Dry by default; one wet/dry send into a built-in dark plate.
+   ============================================================ */
+
+const rnd=(a,b)=>a+Math.random()*(b-a);
+const pick=a=>a[(Math.random()*a.length)|0];
+const clamp=(v,a,b)=>v<a?a:v>b?b:v;
+const lerp=(a,b,t)=>a+(b-a)*t;
+const TAU=Math.PI*2;
+const u=x=>0.5+0.5*Math.sin(x); // 0..1 wave
+
+/* lightness -> frequency (wide, log) */
+const lightToF0 = L => 78*Math.pow(2, clamp(L,0,1)*3.7);   // ~78 .. ~1020 Hz
+
+/* substance: hue (deg) -> independent temporal params via multi-sine.
+   Every hue is a unique, coherent blend. No named materials. */
+function substance(h){
+  const r=h/360*TAU;
+  return {
+    decay:  0.45 + 2.9*u(r*1.0 + 0.3),   // base ring length (s)
+    hf:     0.16 + 0.90*u(r*2.0 + 1.1),  // higher modes die faster (skin<->glass)
+    beat:   0.62*u(r*3.0 + 2.0),         // detuned-pair beating (the metal shimmer)
+    bright: 0.18 + 0.85*u(r*1.6 + 4.0),  // attack-transient amount
+    glide:  0.55*u(r*2.4 + 0.7)          // onset downward pitch-glide
+  };
+}
+/* geometry: jaggedness -> mode ratios (cell supplies fixed irregularities) */
+function modeRatios(jag, irr){
+  const N=Math.round(3 + jag*6);                 // 3..9 partials
+  const stretch=1 + 0.20*jag;                    // inharmonic stretch
+  const out=[];
+  for(let i=0;i<N;i++){
+    const base=Math.pow(i+1, stretch);
+    out.push(base*(1 + jag*0.34*irr[i]));         // clangorous detune when jagged
+  }
+  return out;
+}
+
+/* ============================================================
+   AUDIO
+   ============================================================ */
+const Sound={
+  ctx:null, bus:null, dry:null, wet:null, comp:null, out:null, clusters:0, MAX:8, wetAmt:0.12,
+  start(){
+    if(this.ctx) return;
+    const AC=window.AudioContext||window.webkitAudioContext; const ctx=new AC(); this.ctx=ctx;
+    const comp=ctx.createDynamicsCompressor();
+    comp.threshold.value=-16; comp.knee.value=22; comp.ratio.value=4; comp.attack.value=0.003; comp.release.value=0.25;
+    const out=ctx.createGain(); out.gain.value=0.0;
+    const bus=ctx.createGain();           // all strikes land here (the dry source)
+    const dry=ctx.createGain();
+    const conv=ctx.createConvolver(); conv.buffer=this._plate(3.6);
+    const wet=ctx.createGain();
+    bus.connect(dry).connect(comp);
+    bus.connect(conv).connect(wet).connect(comp);
+    comp.connect(out).connect(mixOutput(ctx));
+    this.bus=bus; this.dry=dry; this.wet=wet; this.comp=comp; this.out=out;
+    this.setWet(this.wetAmt);
+    out.gain.linearRampToValueAtTime(0.9, ctx.currentTime+1.0);
+  },
+  setWet(w){ this.wetAmt=w; if(!this.ctx)return;
+    // send-style: dry stays mostly present so the source is always usable
+    this.dry.gain.value = lerp(1.0,0.72,w);
+    this.wet.gain.value = w*0.85;
+  },
+  _plate(dur){ // big, DARK plate (one-pole lowpass darkens the tail)
+    const ctx=this.ctx,n=Math.floor(ctx.sampleRate*dur),b=ctx.createBuffer(2,n,ctx.sampleRate);
+    for(let c=0;c<2;c++){const d=b.getChannelData(c);let prev=0;
+      for(let i=0;i<n;i++){const t=i/n;const white=(Math.random()*2-1)*Math.pow(1-t,2.6);prev=prev*0.62+white*0.38;d[i]=prev;}}
+    return b;
+  },
+  strike(cell, vel, contact){
+    const ctx=this.ctx; if(!ctx||this.clusters>=this.MAX) return;
+    const now=ctx.currentTime+0.005;
+    const f0=lightToF0(cell.light);
+    const s=substance(cell.hue);
+    const ratios=modeRatios(cell.jag, cell.irr);
+    const sus=lerp(0.55,1.75,cell.sizeN);          // big body rings longer
+    const cluster=ctx.createGain(); cluster.gain.value=1; cluster.connect(this.bus);
+    this.clusters++;
+    let longest=0;
+    const N=ratios.length;
+    for(let i=0;i<N;i++){
+      const f=f0*ratios[i]; if(f>11000) continue;
+      // amplitude: falloff, size boosts lows, contact tilts center<->rim
+      let amp=1/Math.pow(i+1,0.85);
+      amp*= (i<2 ? lerp(0.9,1.5,cell.sizeN) : lerp(1.15,0.78,cell.sizeN));
+      amp*= lerp(1-i/N, i/N+0.3, contact);          // center=low modes, rim=high modes
+      amp*= (0.10 + 0.22*vel);
+      if(amp<0.0012) continue;
+      const dec=Math.max(0.05, s.decay*sus/(1 + s.hf*i*0.55));
+      const gn=ctx.createGain();
+      gn.gain.setValueAtTime(0,now);
+      gn.gain.linearRampToValueAtTime(amp,now+0.004);
+      gn.gain.exponentialRampToValueAtTime(0.0001,now+dec);
+      const o=ctx.createOscillator(); o.type='sine';
+      const gd=f*s.glide*0.05;                       // start slightly sharp, settle (struck pitch-drop)
+      o.frequency.setValueAtTime(f+gd,now);
+      o.frequency.linearRampToValueAtTime(f,now+0.02+0.10*s.glide);
+      o.connect(gn).connect(cluster); o.start(now); o.stop(now+dec+0.05);
+      longest=Math.max(longest,dec);
+      // beating partner on low modes -> shimmer of struck metal
+      if(i<4 && s.beat>0.05){
+        const det=s.beat*(2.0+i*1.4);                // a few Hz
+        const o2=ctx.createOscillator(); o2.type='sine';
+        o2.frequency.setValueAtTime(f+gd+det,now);
+        o2.frequency.linearRampToValueAtTime(f+det,now+0.02+0.10*s.glide);
+        const g2=ctx.createGain();
+        g2.gain.setValueAtTime(0,now); g2.gain.linearRampToValueAtTime(amp*0.7,now+0.004);
+        g2.gain.exponentialRampToValueAtTime(0.0001,now+dec);
+        o2.connect(g2).connect(cluster); o2.start(now); o2.stop(now+dec+0.05);
+      }
+    }
+    // bright attack transient: high partials that die fast (the initial clang)
+    const tN=2+(s.bright*2|0);
+    for(let k=0;k<tN;k++){
+      const f=f0*(6+k*3.3)*(1+0.04*k); if(f>13000) continue;
+      const dec=0.05+0.10*(1-s.hf);
+      const amp=s.bright*(0.05+0.10*vel)/(k+1);
+      const gn=ctx.createGain(); gn.gain.setValueAtTime(amp,now); gn.gain.exponentialRampToValueAtTime(0.0001,now+dec);
+      const o=ctx.createOscillator(); o.type='sine'; o.frequency.value=f;
+      o.connect(gn).connect(cluster); o.start(now); o.stop(now+dec+0.03);
+    }
+    setTimeout(()=>{try{cluster.disconnect()}catch(e){};this.clusters=Math.max(0,this.clusters-1);},(longest+0.15)*1000);
+  }
+};
+
+/* ============================================================
+   FIELD
+   ============================================================ */
+const cv=document.getElementById('stage'); const g=cv.getContext('2d',{alpha: duetOverlay});
+let W=0,H=0,DPR=1;
+function resize(){DPR=Math.min(2,window.devicePixelRatio||1);W=innerWidth;H=innerHeight;cv.width=W*DPR;cv.height=H*DPR;cv.style.width=W+'px';cv.style.height=H+'px';g.setTransform(DPR,0,0,DPR,0,0);}
+addEventListener('resize',resize); resize();
+
+const cells=[]; const MAX_CELLS=12;
+const SETTINGS_KEY='cytophone.settings.v1';
+const settings={edgeSounds:true,touchSounds:true,stone:false};
+try{Object.assign(settings,JSON.parse(localStorage.getItem(SETTINGS_KEY)||'{}'));}catch(_){}
+const stone={x:0,y:0,r:42,vx:0,vy:0,isDragged:false,positioned:false};
+
+function placeStone(){
+  if(!stone.positioned){stone.x=W*0.7;stone.y=H*0.55;stone.positioned=true;}
+  stone.x=clamp(stone.x,stone.r,W-stone.r);
+  stone.y=clamp(stone.y,stone.r,H-stone.r);
+}
+function constrainCellFromStone(c){
+  if(!settings.stone){c.stoneContact=false;return;}
+  const dx=c.x-stone.x,dy=c.y-stone.y,d=Math.hypot(dx,dy)||0.001,min=c.size+stone.r;
+  if(d<min){
+    const nx=dx/d,ny=dy/d,vn=(c.vx-stone.vx)*nx+(c.vy-stone.vy)*ny;
+    if(!c.stoneContact&&vn<0)c.strike(Math.max(0.12,clamp(Math.abs(vn)/70,0,1)),0.9);
+    c.stoneContact=true;
+    c.x=stone.x+nx*min;c.y=stone.y+ny*min;
+  }else if(d>min+0.5)c.stoneContact=false;
+}
+
+class Cell{
+  constructor(x,y){
+    this.x=x;this.y=y;this.vx=rnd(-12,12);this.vy=rnd(-12,12);
+    this.size=rnd(24,62);                 // radius + sustain (NOT pitch). stays tappable.
+    this.sizeN=(this.size-24)/(62-24);
+    this.light=rnd(0.08,0.96);            // PITCH (brightness)
+    this.jag=rnd(0,1);                    // geometry -> timbre
+    this.hue=rnd(0,360);                  // substance -> material-in-time
+    this.sat=rnd(0.16,0.42);              // chroma: free, low, varied
+    this.irr=Array.from({length:9},()=>rnd(-1,1)); // fixed mode irregularities
+    this.lobes=Array.from({length:4},()=>({k:2+(Math.random()*4|0),ph:rnd(0,TAU),sp:rnd(-0.22,0.22)}));
+    this.shimPhase=rnd(0,TAU);
+    this.exc=0;this.cool=0;this.born=0;this.rings=[];this.age=0;
+    this.isDragged=false;
+    this.stoneContact=false;
+  }
+  // geometry deforms more when jagged -> you SEE the clangor
+  outline(a){let m=1;const amp=0.05+this.jag*0.22;for(const l of this.lobes)m+=amp*Math.sin(l.k*a+l.ph)/this.lobes.length*2;return m;}
+  strike(vel,contact){
+    if(this.cool>0) return; vel=clamp(vel,0,1); if(vel<0.04) return;
+    this.cool=0.09; this.exc=Math.min(1.5,this.exc+0.5+vel*0.8);
+    this.rings.push({r:this.size*0.5,a:0.5+vel*0.4});
+    Sound.strike(this,vel,contact);
+  }
+  step(dt,t){
+    this.age+=dt; this.born=Math.min(1,this.born+dt*1.4); this.cool=Math.max(0,this.cool-dt);
+    this.exc*=Math.pow(0.05,dt);
+    for(const l of this.lobes) l.ph+=l.sp*dt;
+    this.shimPhase+=dt*0.5;
+    // material slowly transforms; PITCH (light) stays its identity
+    this.hue=(this.hue+ (this.jag-0.5)*6*dt +360)%360;
+    this.jag=clamp(this.jag + Math.sin(t*0.07+this.x*0.01)*0.04*dt, 0, 1);
+    const R=this.size;
+    if(!this.isDragged){
+      // gentle flow + damping
+      const fx=Math.sin(this.y*0.004+t*0.13)+Math.sin(this.x*0.003-t*0.09);
+      const fy=Math.cos(this.x*0.004-t*0.11)+Math.sin(this.y*0.003+t*0.07);
+      this.vx+=fx*6*dt; this.vy+=fy*6*dt; this.vx*=Math.pow(0.55,dt); this.vy*=Math.pow(0.55,dt);
+      this.x+=this.vx*dt; this.y+=this.vy*dt;
+      if(this.x<R){this.x=R;this.vx=Math.abs(this.vx);if(settings.edgeSounds)this.strike(clamp(Math.abs(this.vx)/60,0,1),1);}
+      if(this.x>W-R){this.x=W-R;this.vx=-Math.abs(this.vx);if(settings.edgeSounds)this.strike(clamp(Math.abs(this.vx)/60,0,1),1);}
+      if(this.y<R){this.y=R;this.vy=Math.abs(this.vy);if(settings.edgeSounds)this.strike(clamp(Math.abs(this.vy)/60,0,1),1);}
+      if(this.y>H-R){this.y=H-R;this.vy=-Math.abs(this.vy);if(settings.edgeSounds)this.strike(clamp(Math.abs(this.vy)/60,0,1),1);}
+    }else{
+      this.vx*=Math.pow(0.18,dt); this.vy*=Math.pow(0.18,dt);
+      this.x=clamp(this.x,R,W-R); this.y=clamp(this.y,R,H-R);
+    }
+    for(const rp of this.rings){rp.r+=120*dt;rp.a-=0.9*dt;}
+    this.rings=this.rings.filter(rp=>rp.a>0);
+  }
+  draw(){
+    const R=this.size*this.born*(1+this.exc*0.05), ex=this.exc;
+    const L=lerp(16,80,this.light);            // brightness == pitch, legible at a glance
+    const sat=Math.round(this.sat*100);
+    g.save(); g.translate(this.x,this.y);
+
+    // blob path
+    const steps=64; const pathPts=[];
+    g.beginPath();
+    for(let i=0;i<=steps;i++){const a=i/steps*TAU;const rad=R*this.outline(a)*(1+ex*0.06);const px=Math.cos(a)*rad,py=Math.sin(a)*rad;pathPts.push([px,py]);i?g.lineTo(px,py):g.moveTo(px,py);}
+    g.closePath();
+
+    g.save(); g.clip();
+    // base body (low-chroma, lightness=pitch)
+    const core=g.createRadialGradient(-R*0.3,-R*0.3,R*0.1,0,0,R*1.3);
+    core.addColorStop(0,`hsl(${this.hue},${sat}%,${clamp(L+18,4,92)}%)`);
+    core.addColorStop(0.55,`hsl(${this.hue},${sat}%,${clamp(L,4,80)}%)`);
+    core.addColorStop(1,`hsl(${(this.hue+24)%360},${sat}%,${clamp(L-12,2,60)}%)`);
+    g.fillStyle=core; g.fillRect(-R*2,-R*2,R*4,R*4);
+
+    // impossible-surface shimmer (procedural oil-slick; texture image would composite here)
+    g.globalCompositeOperation='overlay';
+    const con=g.createConicGradient?g.createConicGradient(this.shimPhase,0,0):null;
+    if(con){
+      con.addColorStop(0,    `hsla(${(this.hue+60)%360},70%,60%,.0)`);
+      con.addColorStop(0.16, `hsla(${(this.hue+60)%360},80%,66%,.55)`);
+      con.addColorStop(0.34, `hsla(${(this.hue+200)%360},75%,55%,.0)`);
+      con.addColorStop(0.58, `hsla(${(this.hue+300)%360},80%,62%,.45)`);
+      con.addColorStop(0.78, `hsla(${(this.hue+140)%360},70%,58%,.0)`);
+      con.addColorStop(1,    `hsla(${(this.hue+60)%360},70%,60%,.0)`);
+      g.fillStyle=con; g.fillRect(-R*2,-R*2,R*4,R*4);
+    }
+    // specular highlight — flares on strike (struck surface catches light)
+    g.globalCompositeOperation='lighter';
+    const sx=-R*0.34, sy=-R*0.40, sr=R*(0.5+ex*0.7);
+    const spec=g.createRadialGradient(sx,sy,0,sx,sy,sr);
+    spec.addColorStop(0,`hsla(${(this.hue+40)%360},60%,85%,${0.35+ex*0.5})`);
+    spec.addColorStop(1,`hsla(${this.hue},60%,80%,0)`);
+    g.fillStyle=spec; g.fillRect(-R*2,-R*2,R*4,R*4);
+    g.restore(); // unclip
+
+    // rim
+    g.globalCompositeOperation='lighter'; g.globalAlpha=0.5+ex*0.4; g.lineWidth=1.1;
+    g.strokeStyle=`hsla(${this.hue},${Math.min(70,sat+25)}%,${clamp(L+30,20,88)}%,.6)`;
+    g.beginPath(); pathPts.forEach((p,i)=>i?g.lineTo(p[0],p[1]):g.moveTo(p[0],p[1])); g.closePath(); g.stroke();
+    // ripples
+    for(const rp of this.rings){g.globalAlpha=clamp(rp.a,0,1)*0.55;g.lineWidth=1.3;g.strokeStyle=`hsla(${this.hue},60%,75%,1)`;g.beginPath();g.arc(0,0,rp.r,0,TAU);g.stroke();}
+    g.restore(); g.globalCompositeOperation='source-over'; g.globalAlpha=1;
+  }
+}
+
+function seed(x,y){ if(cells.length>=MAX_CELLS) cells.shift(); cells.push(new Cell(x,y)); }
+
+function collide(dt){
+  for(let i=0;i<cells.length;i++)for(let j=i+1;j<cells.length;j++){
+    const a=cells[i],b=cells[j],dx=b.x-a.x,dy=b.y-a.y,d=Math.hypot(dx,dy)||0.001,min=a.size+b.size;
+    if(d<min){const nx=dx/d,ny=dy/d,ov=min-d;
+      a.x-=nx*ov*0.5;a.y-=ny*ov*0.5;b.x+=nx*ov*0.5;b.y+=ny*ov*0.5;
+      const vn=(b.vx-a.vx)*nx+(b.vy-a.vy)*ny;
+      if(vn<0){const imp=-vn*0.9;a.vx-=nx*imp;a.vy-=ny*imp;b.vx+=nx*imp;b.vy+=ny*imp;
+        const inten=clamp(Math.abs(vn)/70,0,1); a.strike(inten,0.4); b.strike(inten,0.4);
+      }
+    }
+  }
+}
+
+/* interaction: tap/drag empty = stir; double empty = seed; tap body = strike; drag body = move. */
+let lastInteract=performance.now();
+function hit(x,y){for(let i=cells.length-1;i>=0;i--){const c=cells[i];if(Math.hypot(x-c.x,y-c.y)<Math.max(c.size,26)*1.1)return c;}return null;}
+function eraseCellAt(x,y){
+  const c=hit(x,y);
+  if(!c) return false;
+  const idx=cells.indexOf(c);
+  if(idx!==-1) cells.splice(idx,1);
+  return idx!==-1;
+}
+const stirs=[];
+const TAP_SLOP=8, DOUBLE_TAP_MS=300, DOUBLE_TAP_SLOP=46;
+let lastTap={time:0,x:0,y:0};
+let gesture=null;
+function isDoubleTap(x,y,now){return now-lastTap.time<DOUBLE_TAP_MS&&Math.hypot(x-lastTap.x,y-lastTap.y)<DOUBLE_TAP_SLOP;}
+function strikeCell(c){
+  if(settings.touchSounds){c.cool=0;c.strike(0.9,0.1);}
+  const ang=rnd(0,TAU);c.vx+=Math.cos(ang)*55;c.vy+=Math.sin(ang)*55;
+}
+function dragCellTo(gst,x,y){
+  const c=gst.cell,R=c.size,px=c.x,py=c.y;
+  gst.x=x;gst.y=y;
+  c.x=clamp(x,R,W-R);c.y=clamp(y,R,H-R);
+  gst.vx=clamp((c.x-px)*24,-360,360);gst.vy=clamp((c.y-py)*24,-360,360);
+  c.vx=gst.vx;c.vy=gst.vy;
+  constrainCellFromStone(c);
+  lastInteract=performance.now();
+}
+function syncDraggedCell(dt){
+  if(!gesture||!gesture.cell||!gesture.cell.isDragged) return;
+  const c=gesture.cell,R=c.size;
+  c.x=clamp(gesture.x,R,W-R);c.y=clamp(gesture.y,R,H-R);
+  c.vx=gesture.vx||0;c.vy=gesture.vy||0;
+  constrainCellFromStone(c);
+  gesture.vx*=Math.pow(0.08,dt);gesture.vy*=Math.pow(0.08,dt);
+}
+function stir(x,y,strength=1){
+  lastInteract=performance.now();
+  stirs.push({x,y,r:8,a:0.85,strength});
+  if(stirs.length>36) stirs.shift();
+  const reach=230;
+  for(const c of cells){
+    const dx=c.x-x,dy=c.y-y,d=Math.hypot(dx,dy)||1;
+    const pull=clamp(1-d/reach,0,1)*strength;
+    if(pull<=0) continue;
+    const spin=Math.random()<0.5?-1:1;
+    c.vx+=((dx/d)*18+(-dy/d)*48*spin)*pull;
+    c.vy+=((dy/d)*18+( dx/d)*48*spin)*pull;
+    c.exc=Math.max(c.exc,pull*0.28);
+  }
+}
+
+function collideStone(){
+  if(!settings.stone) return;
+  for(const c of cells){
+    const dx=c.x-stone.x,dy=c.y-stone.y,d=Math.hypot(dx,dy)||0.001,min=c.size+stone.r;
+    if(d>min+0.5){c.stoneContact=false;continue;}
+    if(d>=min) continue;
+    const nx=dx/d,ny=dy/d,overlap=min-d;
+    c.x+=nx*overlap;c.y+=ny*overlap;
+    const vn=(c.vx-stone.vx)*nx+(c.vy-stone.vy)*ny;
+    if(vn<0){
+      const impulse=-vn*1.85;
+      c.vx+=nx*impulse;c.vy+=ny*impulse;
+      if(!c.stoneContact)c.strike(Math.max(0.12,clamp(Math.abs(vn)/70,0,1)),0.9);
+    }
+    c.stoneContact=true;
+  }
+}
+
+function drawStone(){
+  if(!settings.stone) return;
+  g.save();g.translate(stone.x,stone.y);
+  const fill=g.createRadialGradient(-stone.r*.3,-stone.r*.35,2,0,0,stone.r*1.1);
+  fill.addColorStop(0,'rgba(132,128,118,.96)');fill.addColorStop(.48,'rgba(68,67,63,.98)');fill.addColorStop(1,'rgba(24,24,23,.99)');
+  g.fillStyle=fill;g.beginPath();g.arc(0,0,stone.r,0,TAU);g.fill();
+  g.strokeStyle='rgba(184,207,201,.26)';g.lineWidth=1.2;g.stroke();
+  g.strokeStyle='rgba(8,8,8,.38)';g.lineWidth=1;
+  g.beginPath();g.arc(-8,-5,14,.15,2.7);g.arc(12,10,8,2.7,5.8);g.stroke();
+  g.restore();
+}
+function drawStirs(dt){
+  if(!stirs.length) return;
+  g.save();
+  g.globalCompositeOperation='lighter';
+  for(let i=stirs.length-1;i>=0;i--){
+    const s=stirs[i];s.r+=170*dt*(0.8+s.strength*0.4);s.a-=1.45*dt;
+    if(s.a<=0){stirs.splice(i,1);continue;}
+    const a=clamp(s.a,0,1);
+    g.globalAlpha=a*0.34;
+    g.lineWidth=1.2+s.strength*1.4;
+    g.strokeStyle='rgba(160,235,218,0.72)';
+    g.beginPath();g.arc(s.x,s.y,s.r,0,TAU);g.stroke();
+    g.globalAlpha=a*0.14;
+    g.beginPath();g.arc(s.x,s.y,s.r*0.55,0,TAU);g.stroke();
+  }
+  g.restore();
+  g.globalAlpha=1;g.globalCompositeOperation='source-over';
+}
+function stoneHit(x,y){return settings.stone&&Math.hypot(x-stone.x,y-stone.y)<=stone.r*1.12;}
+function dragStoneTo(gst,x,y){
+  const px=stone.x,py=stone.y;
+  gst.x=x;gst.y=y;
+  stone.x=clamp(x,stone.r,W-stone.r);stone.y=clamp(y,stone.r,H-stone.r);
+  gst.vx=clamp((stone.x-px)*24,-420,420);gst.vy=clamp((stone.y-py)*24,-420,420);
+  stone.vx=gst.vx;stone.vy=gst.vy;lastInteract=performance.now();
+}
+function syncDraggedStone(dt){
+  if(!gesture||!gesture.stone||!stone.isDragged) return;
+  stone.x=clamp(gesture.x,stone.r,W-stone.r);stone.y=clamp(gesture.y,stone.r,H-stone.r);
+  stone.vx=gesture.vx||0;stone.vy=gesture.vy||0;
+  gesture.vx*=Math.pow(0.08,dt);gesture.vy*=Math.pow(0.08,dt);
+}
+cv.addEventListener('pointerdown',e=>{
+  e.preventDefault();
+  const x=e.clientX, y=e.clientY;
+  const now=Date.now();
+  const onStone=stoneHit(x,y);
+  if(e.button===2||e.shiftKey){
+    if(onStone) return;
+    eraseCellAt(x,y);
+    return;
+  }
+  const c=onStone?null:hit(x,y);
+  if(isDoubleTap(x,y,now)){
+    if(!onStone){
+      if(c) eraseCellAt(x,y);
+      else seed(x,y);
+    }
+    lastTap.time=0;
+    gesture=null;
+    return;
+  }
+  gesture={id:e.pointerId,x0:x,y0:y,lastX:x,lastY:y,x,y,vx:0,vy:0,cell:c,stone:onStone,moved:false};
+  try{cv.setPointerCapture(e.pointerId);}catch(_){}
+},{passive:false});
+cv.addEventListener('pointermove',e=>{
+  if(!gesture||gesture.id!==e.pointerId) return;
+  e.preventDefault();
+  const x=e.clientX,y=e.clientY,dx=x-gesture.lastX,dy=y-gesture.lastY;
+  const dist=Math.hypot(x-gesture.x0,y-gesture.y0);
+  if(dist>TAP_SLOP) gesture.moved=true;
+  if(gesture.moved){
+    if(gesture.stone){
+      stone.isDragged=true;
+      dragStoneTo(gesture,x,y);
+    }else if(gesture.cell){
+      gesture.cell.isDragged=true;
+      dragCellTo(gesture,x,y);
+    }
+    else if(Math.hypot(dx,dy)>1) stir(x,y,clamp(Math.hypot(dx,dy)/28,0.35,1.5));
+  }
+  gesture.lastX=x;gesture.lastY=y;
+},{passive:false});
+function finishGesture(e){
+  if(!gesture||gesture.id!==e.pointerId) return;
+  const x=e.clientX,y=e.clientY;
+  if(gesture.stone&&stone.isDragged){
+    stone.isDragged=false;stone.vx=gesture.vx||0;stone.vy=gesture.vy||0;
+  }
+  if(gesture.cell&&gesture.cell.isDragged){
+    gesture.cell.isDragged=false;
+    gesture.cell.vx=gesture.vx||0;gesture.cell.vy=gesture.vy||0;
+  }
+  if(!gesture.moved){
+    if(gesture.stone) lastTap.time=0;
+    else{
+      if(gesture.cell) strikeCell(gesture.cell);
+      else stir(x,y,1);
+      lastTap={time:Date.now(),x,y};
+    }
+  }else{
+    lastTap.time=0;
+  }
+  try{cv.releasePointerCapture(e.pointerId);}catch(_){}
+  gesture=null;
+}
+window.addEventListener('pointerup',finishGesture,{passive:false});
+window.addEventListener('pointercancel',finishGesture,{passive:false});
+cv.addEventListener('contextmenu',e=>e.preventDefault());
+
+const wetEl=document.getElementById('wet');
+wetEl.addEventListener('input',()=>Sound.setWet(wetEl.value/100));
+const settingsToggle=document.getElementById('settings-toggle');
+const settingsPanel=document.getElementById('settings-panel');
+const edgeSoundsEl=document.getElementById('edge-sounds');
+const touchSoundsEl=document.getElementById('touch-sounds');
+const stoneEnabledEl=document.getElementById('stone-enabled');
+edgeSoundsEl.checked=settings.edgeSounds;touchSoundsEl.checked=settings.touchSounds;stoneEnabledEl.checked=settings.stone;
+settingsToggle.addEventListener('click',()=>{
+  const open=settingsPanel.hidden;settingsPanel.hidden=!open;settingsToggle.setAttribute('aria-expanded',String(open));
+});
+function saveSettings(){try{localStorage.setItem(SETTINGS_KEY,JSON.stringify(settings));}catch(_){}}
+edgeSoundsEl.addEventListener('change',()=>{settings.edgeSounds=edgeSoundsEl.checked;saveSettings();});
+touchSoundsEl.addEventListener('change',()=>{settings.touchSounds=touchSoundsEl.checked;saveSettings();});
+stoneEnabledEl.addEventListener('change',()=>{
+  settings.stone=stoneEnabledEl.checked;
+  if(settings.stone)placeStone();else{stone.isDragged=false;for(const c of cells)c.stoneContact=false;}
+  saveSettings();
+});
+
+/* gate */
+const gate=document.getElementById('gate'),hint=document.getElementById('hint'),titleEl=document.getElementById('title');
+let started=false;
+function begin(){if(started)return;started=true;Sound.start();gate.classList.add('gone');
+  for(let i=0;i<3;i++) seed(rnd(W*0.25,W*0.75),rnd(H*0.3,H*0.7));
+  setTimeout(()=>hint.classList.add('gone'),7000); setTimeout(()=>titleEl.classList.add('dim'),4000);
+}
+gate.addEventListener('pointerdown',e=>{e.preventDefault();begin();},{passive:false});
+
+/* loop */
+let last=performance.now();
+function frame(now){
+  let dt=Math.min((now-last)/1000,0.05);last=now;const t=now/1000;
+  g.globalCompositeOperation='source-over';
+/* Matches the brighter #183b36 base */
+  if (duetOverlay) {
+    g.clearRect(0,0,W,H);
+  } else {
+    g.fillStyle='rgba(24,59,54,0.30)'; g.fillRect(0,0,W,H);
+    const vg=g.createRadialGradient(W*0.5,H*0.45,Math.min(W,H)*0.1,W*0.5,H*0.5,Math.max(W,H)*0.75);
+    vg.addColorStop(0,'rgba(110,25,85,0.18)'); 
+    vg.addColorStop(1,'rgba(18,45,41,0.15)');
+    g.fillStyle=vg; g.fillRect(0,0,W,H);
+  }
+  drawStirs(dt);
+  if(started){
+    if(settings.stone)placeStone();
+    stone.vx*=Math.pow(0.05,dt);stone.vy*=Math.pow(0.05,dt);
+    syncDraggedStone(dt);
+    syncDraggedCell(dt);
+    for(const c of cells)c.step(dt,t);
+    collide(dt);
+    collideStone();
+    syncDraggedStone(dt);
+    syncDraggedCell(dt);
+    for(const c of cells)c.draw();
+    drawStone();
+    if(now-lastInteract>14000) hint.classList.remove('gone');
+  }
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+
+/* ---------- UI Toggle (Press 'h' to hide/show) ---------- */
+window.addEventListener('keydown', (e) => {
+  if (e.key.toLowerCase() === 'h') {
+    document.body.classList.toggle('hide-ui');
+  }
+});
+
+</script>
+</body>
+</html>

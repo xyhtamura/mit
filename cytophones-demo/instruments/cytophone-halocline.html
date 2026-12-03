@@ -1,0 +1,851 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>cytophone: halocline</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@1,9..144,300..500&family=DM+Mono:wght@300;400&display=swap" rel="stylesheet">
+<link rel="icon" type="image/svg+xml" href="favicons/cytophone-halocline.svg">
+<style>
+  :root{
+    /* halocline ground — under-surface indigo, saline light from above */
+    --ground-0:#080a16;
+    --ground-1:#0e1430;
+    --ink:#cfe3ec;       /* pale saline aqua */
+    --faint:#7e90b8;     /* periwinkle */
+    --saline:#9fdce6;
+    --coral:#e88a86;     /* rare oil-slick intrusion */
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html,body{height:100%;overflow:hidden;background:var(--ground-0)}
+  body{font-family:"DM Mono",monospace;color:var(--ink);-webkit-tap-highlight-color:transparent;touch-action:none;cursor:crosshair}
+  #stage{display:block;width:100vw;height:100vh}
+
+  #title{position:fixed;top:max(20px,env(safe-area-inset-top));left:22px;font-family:"Fraunces",serif;font-style:italic;font-weight:300;font-size:17px;letter-spacing:.01em;color:var(--faint);pointer-events:none;user-select:none;transition:opacity 2s ease}
+  #title.dim{opacity:.35}
+
+  /* Marine UI — top-right container */
+  #marine-ui{
+    position:fixed;top:max(20px,env(safe-area-inset-top));right:22px;
+    display:flex;flex-direction:column;align-items:flex-end;gap:6px;
+    z-index:20;transition:opacity 0.5s ease;
+  }
+  
+  #city-input{
+    font-family:"DM Mono",monospace;font-size:10px;letter-spacing:.12em;
+    text-transform:uppercase;color:var(--ink);background:transparent;
+    border:1px solid rgba(126,144,184,0.3);border-radius:4px;padding:4px 8px;
+    outline:none;width:160px;text-align:right;opacity:0.5;
+    transition:all 0.3s ease;
+  }
+  #city-input:focus, #city-input:hover { opacity:1; border-color:var(--faint); }
+  #city-input::placeholder { color:var(--faint); }
+
+  #marine-tag{
+    font-family:"DM Mono",monospace;font-size:10px;letter-spacing:.12em;text-transform:uppercase;
+    color:var(--faint);pointer-events:none;user-select:none;
+    opacity:0;transition:opacity 2.5s ease;
+    text-shadow:0 1px 8px rgba(6,8,20,.8);
+  }
+  #marine-tag.visible{opacity:.6}
+
+  #hint{position:fixed;left:0;right:0;bottom:max(64px,calc(env(safe-area-inset-bottom) + 44px));text-align:center;pointer-events:none;font-size:13px;letter-spacing:.02em;color:var(--faint);transition:opacity 1.6s ease;opacity:1;text-shadow:0 1px 14px rgba(6,8,20,.72)}
+  #hint em{font-family:"Fraunces",serif;font-style:italic;color:var(--ink);font-weight:400}
+  #hint.gone{opacity:0}
+
+  /* UI Toggle Class */
+  body.hide-ui #title,
+  body.hide-ui #marine-ui,
+  body.hide-ui #coll,
+  body.hide-ui #hint,
+  body.hide-ui #fx,
+  body.hide-ui #settings {
+    opacity: 0 !important;
+    pointer-events: none !important;
+  }
+  
+  #fx{position:fixed;left:50%;bottom:max(22px,env(safe-area-inset-bottom));transform:translateX(-50%);
+      display:flex;align-items:center;gap:11px;opacity:.32;transition:opacity .5s ease;z-index:5;user-select:none}
+  #fx:hover{opacity:.95}
+  #fx .lbl{font-size:9.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--faint)}
+  #wet{-webkit-appearance:none;appearance:none;width:168px;height:2px;background:#243056;border-radius:2px;outline:none;cursor:pointer}
+  #wet::-webkit-slider-thumb{-webkit-appearance:none;width:13px;height:13px;border-radius:50%;background:#9fdce6;box-shadow:0 0 10px rgba(150,210,230,.5);cursor:pointer}
+  #wet::-moz-range-thumb{width:13px;height:13px;border:none;border-radius:50%;background:#9fdce6;box-shadow:0 0 10px rgba(150,210,230,.5);cursor:pointer}
+
+  #settings{position:fixed;right:20px;bottom:max(20px,env(safe-area-inset-bottom));z-index:8;
+    display:flex;flex-direction:column;align-items:flex-end;gap:8px;transition:opacity .5s ease;touch-action:manipulation}
+  #settings-toggle{width:34px;height:34px;border:1px solid rgba(126,144,184,.32);border-radius:50%;
+    display:grid;place-items:center;color:var(--faint);background:rgba(8,10,22,.76);cursor:pointer;opacity:.56;
+    transition:opacity .25s ease,color .25s ease,border-color .25s ease}
+  #settings-toggle:hover,#settings-toggle[aria-expanded="true"]{opacity:1;color:var(--ink);border-color:rgba(159,220,230,.5)}
+  #settings-toggle svg{width:17px;height:17px}
+  #settings-panel{min-width:190px;padding:12px 14px;border:1px solid rgba(126,144,184,.28);border-radius:8px;
+    background:rgba(8,10,22,.93);box-shadow:0 10px 34px rgba(0,0,0,.34);color:var(--ink)}
+  #settings-panel[hidden]{display:none}
+  #settings-panel label{display:flex;align-items:center;gap:9px;padding:5px 0;font-size:11px;letter-spacing:.03em;cursor:pointer}
+  #settings-panel input{width:14px;height:14px;accent-color:var(--saline)}
+  #settings-panel p{margin-top:7px;font-size:9px;line-height:1.45;color:var(--faint)}
+
+  #gate{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;
+    background:
+      radial-gradient(90% 60% at 50% 0%, rgba(120,200,230,.14) 0%, transparent 55%),
+      radial-gradient(120% 120% at 50% 42%, #121a3a 0%, #080a16 72%);
+    z-index:10;transition:opacity .9s ease}
+  #gate.gone{opacity:0;pointer-events:none}
+  #gate .gi{text-align:center;max-width:360px;padding:0 24px;animation:rise 1.4s cubic-bezier(.2,.8,.2,1) both}
+  #gate h1{font-family:"Fraunces",serif;font-style:italic;font-weight:300;font-size:34px;color:var(--ink);margin-bottom:14px}
+  #gate p{font-size:13px;line-height:1.7;color:var(--faint)}
+  #gate .pulse{margin:30px auto 0;width:60px;height:60px;border-radius:50%;
+    background:radial-gradient(circle at 38% 30%, #d6f3f6 0%, #6fb6d6 36%, #3a4f9a 74%, #0c1024 100%);
+    box-shadow:0 0 34px rgba(110,180,214,.34),0 0 72px rgba(80,90,170,.18);
+    animation:breathe 3.6s ease-in-out infinite}
+  @keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+  @keyframes breathe{0%,100%{transform:scale(.92);opacity:.8}50%{transform:scale(1.08);opacity:1}}
+</style>
+<script src="../output.js"></script></head>
+<body>
+<canvas id="stage"></canvas>
+<div id="title">cytophone: halocline</div>
+
+<div id="marine-ui">
+  <input type="text" id="city-input" placeholder="LOCATION OR LAT, LNG" autocomplete="off" spellcheck="false" />
+  <div id="marine-tag"></div>
+</div>
+
+<div id="hint"><em>tap space</em> to stir · <em>double-tap space</em> to seed · <em>tap a body</em> to bow it · <em>drag</em> a body to move · <em>double-tap a body</em> to erase</div>
+<div id="fx"><span class="lbl">dry</span><input id="wet" type="range" min="0" max="100" value="42"><span class="lbl">wet</span></div>
+<div id="settings">
+  <div id="settings-panel" role="group" aria-label="Sound settings" hidden>
+    <label><input id="edge-sounds" type="checkbox"><span>Edge sounds</span></label>
+    <label><input id="touch-sounds" type="checkbox"><span>Touch sounds</span></label>
+    <label><input id="stone-enabled" type="checkbox"><span>Stone</span></label>
+    <p>Drag the stone to move it.</p>
+  </div>
+  <button id="settings-toggle" type="button" aria-label="Sound settings" aria-controls="settings-panel" aria-expanded="false">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 8.4a3.6 3.6 0 1 0 0 7.2 3.6 3.6 0 0 0 0-7.2Zm8.1 4.8v-2.4l-2.3-.7a7 7 0 0 0-.7-1.6l1.2-2.1-1.7-1.7-2.1 1.2a7 7 0 0 0-1.6-.7L12.2 3H9.8l-.7 2.3a7 7 0 0 0-1.6.7L5.4 4.7 3.7 6.4l1.2 2.1a7 7 0 0 0-.7 1.6l-2.3.7v2.4l2.3.7a7 7 0 0 0 .7 1.6l-1.2 2.1 1.7 1.7 2.1-1.2a7 7 0 0 0 1.6.7l.7 2.3h2.4l.7-2.3a7 7 0 0 0 1.6-.7l2.1 1.2 1.7-1.7-1.2-2.1a7 7 0 0 0 .7-1.6l2.3-.7Z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg>
+  </button>
+</div>
+
+<div id="gate">
+  <div class="gi">
+    <h1>cytophone: halocline</h1>
+    <p>bowed sounds on struck bodies</p>
+    <div class="pulse"></div>
+    <p style="margin-top:24px;font-size:11px;letter-spacing:.06em;opacity:.7">TOUCH TO ENTER · SOUND ON</p>
+  </div>
+</div>
+
+<script>
+"use strict";
+
+const rnd=(a,b)=>a+Math.random()*(b-a);
+const clamp=(v,a,b)=>v<a?a:v>b?b:v;
+const lerp=(a,b,t)=>a+(b-a)*t;
+const TAU=Math.PI*2;
+const u=x=>0.5+0.5*Math.sin(x);
+
+const sizeToF0 = r => clamp(10560/r, 140, 520);
+const VOX_RATIO = [0.5, 1.0, 2.0, 3.01, 4.03, 5.06];
+const VOX_AMP   = [0.30, 1.0, 0.62, 0.78, 0.34, 0.18];
+
+/* ============================================================
+   MARINE API - Open-Meteo Geocoding -> Marine Fetch
+   ============================================================ */
+const Marine = {
+  locationName: '14.48, 120.75',
+  data: null,
+  profile: {
+    height: 1.0,  
+    period: 8.0,  
+    current: 0.2  
+  },
+  
+  async fetch() {
+    const tag = document.getElementById('marine-tag');
+    try {
+      tag.textContent = 'SOUNDING...';
+      tag.classList.add('visible');
+
+      let latitude, longitude, displayName;
+      const input = this.locationName.trim();
+      
+      // Regex checks for "lat, lng" (e.g. "14.5, 120.9" or "-8.5, 115.2")
+      const coordMatch = input.match(/^([-+]?\d{1,2}(?:\.\d+)?)\s*,\s*([-+]?\d{1,3}(?:\.\d+)?)$/);
+
+      if (coordMatch) {
+        latitude = parseFloat(coordMatch[1]);
+        longitude = parseFloat(coordMatch[2]);
+        
+        // Basic bounds validation
+        if (Math.abs(latitude) > 90 || Math.abs(longitude) > 180) {
+          tag.textContent = 'INVALID COORDINATES';
+          return;
+        }
+        displayName = input === "14.48, 120.75" ? "MANILA BAY" : input;
+      } else {
+        // Geocode location name
+        const geoRes = await fetch(`https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(input)}&count=1`);
+        const geoData = await geoRes.json();
+        if(!geoData.results || geoData.results.length === 0) {
+          tag.textContent = 'LOCATION UNKNOWN';
+          return;
+        }
+        latitude = geoData.results[0].latitude;
+        longitude = geoData.results[0].longitude;
+        displayName = geoData.results[0].name.toUpperCase();
+      }
+
+      // Fetch Marine Data with exact coordinates
+      const marRes = await fetch(`https://marine-api.open-meteo.com/v1/marine?latitude=${latitude}&longitude=${longitude}&current=wave_height,wave_period,ocean_current_velocity`);
+      const marData = await marRes.json();
+
+      if (!marData.current || marData.current.wave_height === null) {
+        tag.textContent = 'No wave reading · using default sea conditions';
+        return;
+      }
+
+      const curr = marData.current;
+      this.profile.height = curr.wave_height ?? 0.5; 
+      this.profile.period = curr.wave_period ?? 6.0; 
+      this.profile.current = curr.ocean_current_velocity ?? 0.1;
+
+      tag.textContent = `${displayName} · ${this.profile.height}m WAVES · ${this.profile.period}s PERIOD`;
+
+      Sound.applyMarineProfile(this.profile);
+    } catch(e) { 
+      tag.textContent = 'Manila Bay · marine data unavailable';
+    }
+  }
+};
+
+const cityInput = document.getElementById('city-input');
+if(cityInput) {
+  cityInput.addEventListener('keydown', (e) => {
+    if(e.key === 'Enter' && cityInput.value.trim() !== '') {
+      Marine.locationName = cityInput.value.trim();
+      Marine.fetch();
+      cityInput.blur();
+    }
+  });
+}
+Marine.fetch();
+
+
+/* ============================================================
+   AUDIO
+   ============================================================ */
+const Sound={
+  ctx:null, master:null, dry:null, wet:null, comp:null, out:null, voices:0, MAX:6, wetAmt:0.42,
+  
+  marinePeriodMod: 1.0, 
+  marineHeightMod: 1.0,
+
+  start(){
+    if(this.ctx) return;
+    const AC=window.AudioContext||window.webkitAudioContext; const ctx=new AC(); this.ctx=ctx;
+
+    const comp=ctx.createDynamicsCompressor();
+    comp.threshold.value=-20; comp.knee.value=28; comp.ratio.value=8;
+    comp.attack.value=0.006; comp.release.value=0.30;
+
+    const out=ctx.createGain(); out.gain.value=0.0;
+    const master=ctx.createGain();              
+    const dry=ctx.createGain();
+    const conv=ctx.createConvolver(); conv.buffer=this._plate(4.2);
+    const wet=ctx.createGain();
+
+    master.connect(dry).connect(comp);
+    master.connect(conv).connect(wet).connect(comp);
+    comp.connect(out).connect(mixOutput(ctx));
+
+    this.master=master; this.dry=dry; this.wet=wet; this.comp=comp; this.out=out;
+    this.setWet(this.wetAmt);
+    out.gain.linearRampToValueAtTime(0.95, ctx.currentTime+1.2);
+  },
+
+  applyMarineProfile(p) {
+    if(!this.ctx) return;
+    
+    // Period scales LFO. A 12s period means 8/12 = 0.66x (slower breath).
+    this.marinePeriodMod = clamp(8.0 / Math.max(p.period, 2.0), 0.3, 3.0);
+    // Height scales beating amplitude/speed. 3m waves = 3.0x beating.
+    this.marineHeightMod = clamp(p.height, 0.2, 4.0);
+
+    // Live-update active voices
+    for(const cell of cells) {
+      if(cell._voice) {
+        const baseLfo = lerp(0.12, 0.62, u(cell.hue/360*TAU));
+        cell._voice.lfo.frequency.setTargetAtTime(baseLfo * this.marinePeriodMod, this.ctx.currentTime, 1.0);
+      }
+    }
+  },
+
+  setWet(w){ this.wetAmt=w; if(!this.ctx)return;
+    this.dry.gain.value = lerp(1.0,0.70,w);     
+    this.wet.gain.value = w*0.95;               
+  },
+  _plate(dur){ 
+    const ctx=this.ctx,n=Math.floor(ctx.sampleRate*dur),b=ctx.createBuffer(2,n,ctx.sampleRate);
+    for(let c=0;c<2;c++){const d=b.getChannelData(c);let lp=0;
+      for(let i=0;i<n;i++){const t=i/n;
+        const white=(Math.random()*2-1)*Math.pow(1-t,1.9);
+        lp=lp*0.30+white*0.70;                  
+        d[i]=lp;}}
+    return b;
+  },
+
+  bow(cell, vel){
+    const ctx=this.ctx; if(!ctx) return;
+    vel=clamp(vel,0,1);
+
+    let V=cell._voice;
+    if(!V){
+      if(this.voices>=this.MAX) return;           
+      V=this._spawn(cell);
+      cell._voice=V; this.voices++;
+    }
+    const now=ctx.currentTime;
+
+    cell.energy = Math.min(1, cell.energy + 0.32 + vel*0.7);
+    const lvl = lerp(0.05, 0.30, cell.energy);
+    const cut = lerp(360, 3400, cell.energy);
+    const hold = 0.18;
+    const release = V.release;
+
+    const eg=V.env.gain;
+    eg.cancelScheduledValues(now);
+    eg.setTargetAtTime(lvl, now, 0.07);
+    eg.setTargetAtTime(0.0006, now+hold, release*0.32);
+
+    const lf=V.lp.frequency;
+    lf.cancelScheduledValues(now);
+    lf.setTargetAtTime(cut, now, 0.08);
+    lf.setTargetAtTime(520, now+hold, release*0.4);
+
+    V.deadline = now + hold + release + 0.4;
+    if(V.timer) clearTimeout(V.timer);
+    V.timer=setTimeout(()=>this._reap(cell), (hold+release+0.55)*1000);
+  },
+
+  _spawn(cell){
+    const ctx=this.ctx, now=ctx.currentTime;
+    const f0=sizeToF0(cell.r);
+    const geom=cell.geom;                          
+    const env=ctx.createGain(); env.gain.value=0.0001;
+    const lp=ctx.createBiquadFilter(); lp.type='lowpass'; lp.frequency.value=520; lp.Q.value=0.6;
+    const shelf = ctx.createBiquadFilter(); 
+    shelf.type = 'highshelf'; 
+    shelf.frequency.value = 1200; 
+	
+    const trem=ctx.createGain(); trem.gain.value=0.86; 
+
+    const lfo=ctx.createOscillator(); lfo.type='sine';
+    lfo.frequency.value = lerp(0.12, 0.62, u(cell.hue/360*TAU)) * this.marinePeriodMod;
+    const lfoDepth=ctx.createGain(); lfoDepth.gain.value=0.16;
+    lfo.connect(lfoDepth).connect(trem.gain); lfo.start(now);
+
+    trem.connect(env).connect(lp).connect(shelf).connect(this.master);
+
+    const oscs=[], ogs=[];
+    const beatHz = lerp(0.7, 3.6, u(cell.hue/360*TAU+1.3)) * this.marineHeightMod;
+    for(let i=0;i<VOX_RATIO.length;i++){
+      const f=f0*VOX_RATIO[i]; if(f>9000) continue;
+      const tilt = (i>=3) ? lerp(0.7,1.5,geom) : lerp(1.1,0.85,geom);
+      const a = VOX_AMP[i]*tilt*0.16;
+      const o=ctx.createOscillator(); o.type='sine'; o.frequency.value=f;
+      const og=ctx.createGain(); og.gain.value=a;
+      o.connect(og).connect(trem); o.start(now); oscs.push(o);
+      ogs.push({node:og, base:a, pIdx:i});
+
+      if(i>=1 && i<=2){
+        const o2=ctx.createOscillator(); o2.type='sine'; o2.frequency.value=f+beatHz*(i);
+        const og2=ctx.createGain(); og2.gain.value=a*0.6;
+        o2.connect(og2).connect(trem); o2.start(now); oscs.push(o2);
+        ogs.push({node:og2, base:a*0.6, pIdx:i});
+      }
+    }
+    return { env, lp, shelf, trem, lfo, oscs, ogs, release: lerp(2.2, 5.2, cell.sizeN), timer:null, deadline:0 };
+  },
+
+  _reap(cell){
+    const V=cell._voice; if(!V) return;
+    const ctx=this.ctx, now=ctx.currentTime;
+    if(now < V.deadline-0.05){
+      V.timer=setTimeout(()=>this._reap(cell), Math.max(120,(V.deadline-now)*1000));
+      return;
+    }
+    try{ V.lfo.stop(); }catch(e){}
+    for(const o of V.oscs){ try{o.stop()}catch(e){} }
+    try{ V.lp.disconnect(); V.shelf.disconnect(); V.env.disconnect(); V.trem.disconnect(); }catch(e){}
+    cell._voice=null; this.voices=Math.max(0,this.voices-1);
+  }
+};
+
+/* ============================================================
+   FIELD
+   ============================================================ */
+const cv=document.getElementById('stage'); const g=cv.getContext('2d',{alpha: duetOverlay});
+let W=0,H=0,DPR=1;
+function resize(){DPR=Math.min(2,window.devicePixelRatio||1);W=innerWidth;H=innerHeight;cv.width=W*DPR;cv.height=H*DPR;cv.style.width=W+'px';cv.style.height=H+'px';g.setTransform(DPR,0,0,DPR,0,0);}
+addEventListener('resize',resize); resize();
+
+function weightedHue(bands){
+  let total=bands.reduce((s,b)=>s+b[2],0), r=Math.random()*total;
+  for(const [a,b,w] of bands){ if((r-=w)<=0) return rnd(a,b); }
+  const last=bands[bands.length-1]; return rnd(last[0],last[1]);
+}
+function baseHue(){ return weightedHue([
+  [205,255,.58],   
+  [180,202,.18],   
+  [256,288,.14],   
+  [330,358,.10]    
+]); }
+function rimHue(base){
+  if(Math.random()<.45) return weightedHue([[186,210,.5],[300,338,.3],[40,60,.2]]);
+  const off=[28,52,128,168,210,292];
+  return (base+off[Math.random()*off.length|0]+rnd(-8,8)+360)%360;
+}
+
+const cells=[]; const MAX_CELLS=12;
+const SETTINGS_KEY='cytophone.settings.v1';
+const settings={edgeSounds:true,touchSounds:true,stone:false};
+try{Object.assign(settings,JSON.parse(localStorage.getItem(SETTINGS_KEY)||'{}'));}catch(_){}
+const stone={x:0,y:0,r:42,vx:0,vy:0,isDragged:false,positioned:false};
+
+function placeStone(){
+  if(!stone.positioned){stone.x=W*0.7;stone.y=H*0.55;stone.positioned=true;}
+  stone.x=clamp(stone.x,stone.r,W-stone.r);
+  stone.y=clamp(stone.y,stone.r,H-stone.r);
+}
+function constrainCellFromStone(c){
+  if(!settings.stone){c.stoneContact=false;return;}
+  const dx=c.x-stone.x,dy=c.y-stone.y,d=Math.hypot(dx,dy)||0.001,min=c.rr+stone.r;
+  if(d<min){
+    const nx=dx/d,ny=dy/d,vn=(c.vx-stone.vx)*nx+(c.vy-stone.vy)*ny;
+    if(!c.stoneContact&&vn<0)c.excite(Math.max(0.12,clamp(Math.abs(vn)/80,0,1)),0.9);
+    c.stoneContact=true;
+    c.x=stone.x+nx*min;c.y=stone.y+ny*min;
+  }else if(d>min+0.5)c.stoneContact=false;
+}
+
+class Cell{
+  constructor(x,y,r){
+    this.x=x;this.y=y;this.vx=rnd(-9,9);this.vy=rnd(-9,9);
+    this.r=r;                                   
+    this.sizeN=(clamp(r,22,70)-22)/(70-22);
+    this.geom=Math.random();                    
+    this.hue=baseHue(); this.hue2=rimHue(this.hue);
+    this.hueDrift=rnd(-.7,.7);
+    this.breath=rnd(0,TAU);
+    this.lobes=[]; const n=3+(Math.random()*3|0);
+    for(let i=0;i<n;i++) this.lobes.push({k:2+(Math.random()*4|0),amp:rnd(0.04,0.10+this.geom*0.12),ph:rnd(0,TAU),sp:rnd(-0.18,0.18)});
+    this.rot=rnd(0,TAU); this.spin=rnd(-0.22,0.22);
+    this.band=rnd(0,TAU);                        
+    this.energy=0;                              
+    this.glow=0;                                
+    this.cool=0; this.age=0; this.born=0; this.ripples=[];
+    this._voice=null; this._lastShelfGain=0; this._lastBoundary=2;
+    this.isDragged=false;
+    this.stoneContact=false;
+  }
+  get rr(){ return this.r*(1+0.05*Math.sin(this.breath)); }
+  outline(a){ let m=1; for(const l of this.lobes) m+=l.amp*Math.sin(l.k*a+l.ph); return m; }
+
+  excite(vel,contact){
+    if(this.cool>0) return; vel=clamp(vel,0,1); if(vel<0.04) return;
+    this.cool=0.12;
+    this.glow=Math.min(1.4,this.glow+0.4+vel*0.7);
+    this.ripples.push({r:this.rr*0.5,a:0.4+vel*0.4});
+    Sound.bow(this,vel);
+  }
+  
+  step(dt,t){
+    this.age+=dt; this.born=Math.min(1,this.born+dt*1.4); this.cool=Math.max(0,this.cool-dt);
+    this.energy=Math.max(0,this.energy-dt*(this._voice?0.16:0.7));
+    this.glow=lerp(this.glow, this.energy*1.1, 1-Math.pow(0.001,dt));
+    this.breath+=dt*0.45; this.rot+=this.spin*dt; this.band+=dt*0.6;
+    this.hue=(this.hue+this.hueDrift*dt+360)%360; this.hue2=(this.hue2+this.hueDrift*0.7*dt+360)%360;
+    for(const l of this.lobes) l.ph+=l.sp*dt;
+
+    const R=this.rr;
+    if(!this.isDragged){
+      // Ocean current velocity dictates drift speed
+      const flowScale = Math.max(Marine.profile.current * 1.5, 0.1);
+      const fx= (Math.sin(this.y*0.0035+t*0.11)+Math.sin(this.x*0.0028-t*0.08)) * flowScale;
+      const fy= (Math.cos(this.x*0.0035-t*0.10)+Math.sin(this.y*0.0026+t*0.06)-0.18) * flowScale;
+
+      this.vx+=fx*5*dt; this.vy+=fy*5*dt; this.vx*=Math.pow(0.5,dt); this.vy*=Math.pow(0.5,dt);
+      this.x+=this.vx*dt; this.y+=this.vy*dt;
+
+      if(this.x<R){this.x=R;this.vx=Math.abs(this.vx);if(settings.edgeSounds)this.excite(clamp(Math.abs(this.vx)/64,0,1),1);}
+      if(this.x>W-R){this.x=W-R;this.vx=-Math.abs(this.vx);if(settings.edgeSounds)this.excite(clamp(Math.abs(this.vx)/64,0,1),1);}
+      if(this.y<R){this.y=R;this.vy=Math.abs(this.vy);if(settings.edgeSounds)this.excite(clamp(Math.abs(this.vy)/64,0,1),1);}
+      if(this.y>H-R){this.y=H-R;this.vy=-Math.abs(this.vy);if(settings.edgeSounds)this.excite(clamp(Math.abs(this.vy)/64,0,1),1);}
+    }else{
+      this.vx*=Math.pow(0.18,dt); this.vy*=Math.pow(0.18,dt);
+      this.x=clamp(this.x,R,W-R); this.y=clamp(this.y,R,H-R);
+    }
+
+    for(const rp of this.ripples){rp.r+=90*dt;rp.a-=0.6*dt;}
+    this.ripples=this.ripples.filter(rp=>rp.a>0);
+
+    if (this._voice && Sound.ctx) {
+      const relY = (this.y - H * 0.5) / (H * 0.5);
+      const boundary = clamp(relY * 2.0, -1, 1); 
+
+      const targetGain = -boundary * 18; 
+      if (Math.abs(targetGain - this._lastShelfGain) > 0.12) {
+        this._lastShelfGain = targetGain;
+        this._voice.shelf.gain.setTargetAtTime(targetGain, Sound.ctx.currentTime, 0.25);
+      }
+
+      if (Math.abs(boundary - this._lastBoundary) > 0.08) {
+        this._lastBoundary = boundary;
+        const SURF = [0.1, 1.0, 2.5, 4.0, 5.5, 7.0]; 
+        const DEEP = [5.0, 1.0, 0.1, 0.0, 0.0, 0.0]; 
+        
+        const tr = (boundary + 1) * 0.5; 
+        for (const {node, base, pIdx} of this._voice.ogs) {
+          const ratio = tr < 0.5
+            ? lerp(SURF[pIdx], 1.0, tr * 2)       
+            : lerp(1.0, DEEP[pIdx], (tr - 0.5) * 2); 
+          node.gain.setTargetAtTime(base * ratio, Sound.ctx.currentTime, 0.35);
+        }
+      }
+    }
+  }
+  draw(){
+    const R=this.rr*this.born, ex=this.glow;
+    g.save(); g.translate(this.x,this.y);
+
+    const steps=64; const pathPts=[];
+    g.beginPath();
+    for(let i=0;i<=steps;i++){const a=i/steps*TAU;const rad=R*this.outline(a)*(1+ex*0.05);const px=Math.cos(a)*rad,py=Math.sin(a)*rad;pathPts.push([px,py]);i?g.lineTo(px,py):g.moveTo(px,py);}
+    g.closePath();
+
+    g.save(); g.clip();
+    const L=lerp(18,46,this.energy);
+    const core=g.createRadialGradient(-R*0.25,-R*0.5,R*0.1,0,0,R*1.3);
+    core.addColorStop(0,`hsl(${this.hue},66%,${clamp(L+30,6,82)}%)`);
+    core.addColorStop(0.5,`hsl(${this.hue},58%,${clamp(L+6,5,60)}%)`);
+    core.addColorStop(1,`hsl(${(this.hue+18)%360},48%,${clamp(L-12,3,42)}%)`);
+    g.fillStyle=core; g.fillRect(-R*2,-R*2,R*4,R*4);
+
+    const by=Math.sin(this.band)*R*0.42;
+    const bh=R*(0.34+0.12*Math.sin(this.band*0.7));
+    g.globalCompositeOperation='lighter';
+    const band=g.createLinearGradient(0,by-bh,0,by+bh);
+    band.addColorStop(0,`hsla(${this.hue2},80%,60%,0)`);
+    band.addColorStop(0.5,`hsla(${this.hue2},88%,${64+ex*16}%,${0.32+ex*0.4})`);
+    band.addColorStop(1,`hsla(${(this.hue2+30)%360},80%,58%,0)`);
+    g.fillStyle=band; g.fillRect(-R*2,by-bh,R*4,bh*2);
+
+    const con=g.createConicGradient?g.createConicGradient(this.rot,0,0):null;
+    if(con){
+      g.globalAlpha=0.4+ex*0.3;
+      con.addColorStop(0,    `hsla(${(this.hue+40)%360},78%,62%,0)`);
+      con.addColorStop(0.18, `hsla(${(this.hue+40)%360},86%,66%,.6)`);
+      con.addColorStop(0.36, `hsla(${(this.hue+150)%360},70%,56%,0)`);
+      con.addColorStop(0.58, `hsla(${(this.hue+250)%360},80%,62%,.45)`);
+      con.addColorStop(0.8,  `hsla(${(this.hue+90)%360},70%,58%,0)`);
+      con.addColorStop(1,    `hsla(${(this.hue+40)%360},78%,62%,0)`);
+      g.fillStyle=con; g.fillRect(-R*2,-R*2,R*4,R*4);
+      g.globalAlpha=1;
+    }
+
+    if(this.energy>0.02){
+      const pulse=0.5+0.5*Math.sin(this.band*2.0);
+      g.globalAlpha=clamp(this.energy*(0.4+0.35*pulse),0,0.9);
+      const nu=g.createRadialGradient(0,0,0,0,0,R*0.7);
+      nu.addColorStop(0,`hsla(${(this.hue+30)%360},92%,82%,1)`);
+      nu.addColorStop(0.45,`hsla(${this.hue},80%,60%,.55)`);
+      nu.addColorStop(1,`hsla(${this.hue2},78%,54%,0)`);
+      g.fillStyle=nu; g.fillRect(-R,-R,R*2,R*2);
+      g.globalAlpha=1;
+    }
+    g.restore(); 
+
+    g.globalCompositeOperation='lighter'; g.globalAlpha=0.5+ex*0.4; g.lineWidth=1.1;
+    g.strokeStyle=`hsla(${this.hue2},80%,${58+ex*18}%,.62)`;
+    g.beginPath(); pathPts.forEach((p,i)=>i?g.lineTo(p[0],p[1]):g.moveTo(p[0],p[1])); g.closePath(); g.stroke();
+    for(const rp of this.ripples){g.globalAlpha=clamp(rp.a,0,1)*0.5;g.lineWidth=1.3;g.strokeStyle=`hsla(${this.hue2},78%,66%,1)`;g.beginPath();g.arc(0,0,rp.r,0,TAU);g.stroke();}
+    g.restore(); g.globalCompositeOperation='source-over'; g.globalAlpha=1;
+  }
+}
+
+function seed(x,y){ if(cells.length>=MAX_CELLS){const old=cells.shift(); if(old._voice) Sound._reap(old);} cells.push(new Cell(x,y,rnd(22,70))); }
+
+function collide(dt){
+  for(let i=0;i<cells.length;i++)for(let j=i+1;j<cells.length;j++){
+    const a=cells[i],b=cells[j],dx=b.x-a.x,dy=b.y-a.y,d=Math.hypot(dx,dy)||0.001,min=a.rr+b.rr;
+    if(d<min){const nx=dx/d,ny=dy/d,ov=min-d;
+      a.x-=nx*ov*0.5;a.y-=ny*ov*0.5;b.x+=nx*ov*0.5;b.y+=ny*ov*0.5;
+      const vn=(b.vx-a.vx)*nx+(b.vy-a.vy)*ny;
+      if(vn<0){const imp=-vn*0.85;a.vx-=nx*imp;a.vy-=ny*imp;b.vx+=nx*imp;b.vy+=ny*imp;
+        const inten=clamp(Math.abs(vn)/80,0,1); a.excite(inten,0.4); b.excite(inten,0.4);
+      }
+    }
+  }
+}
+
+let lastInteract=performance.now();
+function hit(x,y){for(let i=cells.length-1;i>=0;i--){const c=cells[i];if(Math.hypot(x-c.x,y-c.y)<Math.max(c.rr,26)*1.08)return c;}return null;}
+function eraseCellAt(x,y){
+  const c=hit(x,y);
+  if(!c) return false;
+  const idx=cells.indexOf(c);
+  if(idx===-1) return false;
+  if(c._voice) Sound._reap(c);
+  cells.splice(idx,1);
+  return true;
+}
+const stirs=[];
+const TAP_SLOP=8, DOUBLE_TAP_MS=300, DOUBLE_TAP_SLOP=46;
+let lastTap={time:0,x:0,y:0};
+let gesture=null;
+function isDoubleTap(x,y,now){return now-lastTap.time<DOUBLE_TAP_MS&&Math.hypot(x-lastTap.x,y-lastTap.y)<DOUBLE_TAP_SLOP;}
+function bowCell(c){
+  if(settings.touchSounds){c.cool=0;c.excite(0.9,0.1);}
+  const ang=rnd(0,TAU);c.vx+=Math.cos(ang)*46;c.vy+=Math.sin(ang)*46;
+}
+function dragCellTo(gst,x,y){
+  const c=gst.cell,R=c.rr,px=c.x,py=c.y;
+  gst.x=x;gst.y=y;
+  c.x=clamp(x,R,W-R);c.y=clamp(y,R,H-R);
+  gst.vx=clamp((c.x-px)*22,-340,340);gst.vy=clamp((c.y-py)*22,-340,340);
+  c.vx=gst.vx;c.vy=gst.vy;
+  constrainCellFromStone(c);
+  lastInteract=performance.now();
+}
+function syncDraggedCell(dt){
+  if(!gesture||!gesture.cell||!gesture.cell.isDragged) return;
+  const c=gesture.cell,R=c.rr;
+  c.x=clamp(gesture.x,R,W-R);c.y=clamp(gesture.y,R,H-R);
+  c.vx=gesture.vx||0;c.vy=gesture.vy||0;
+  constrainCellFromStone(c);
+  gesture.vx*=Math.pow(0.08,dt);gesture.vy*=Math.pow(0.08,dt);
+}
+function stir(x,y,strength=1){
+  lastInteract=performance.now();
+  stirs.push({x,y,r:7,a:0.9,strength});
+  if(stirs.length>36) stirs.shift();
+  const reach=240;
+  for(const c of cells){
+    const dx=c.x-x,dy=c.y-y,d=Math.hypot(dx,dy)||1;
+    const pull=clamp(1-d/reach,0,1)*strength;
+    if(pull<=0) continue;
+    const spin=Math.random()<0.5?-1:1;
+    c.vx+=((dx/d)*14+(-dy/d)*42*spin)*pull;
+    c.vy+=((dy/d)*14+( dx/d)*42*spin)*pull;
+    c.glow=Math.max(c.glow,pull*0.32);
+    c.energy=Math.max(c.energy,pull*0.12);
+  }
+}
+
+function collideStone(){
+  if(!settings.stone) return;
+  for(const c of cells){
+    const dx=c.x-stone.x,dy=c.y-stone.y,d=Math.hypot(dx,dy)||0.001,min=c.rr+stone.r;
+    if(d>min+0.5){c.stoneContact=false;continue;}
+    if(d>=min) continue;
+    const nx=dx/d,ny=dy/d,overlap=min-d;
+    c.x+=nx*overlap;c.y+=ny*overlap;
+    const vn=(c.vx-stone.vx)*nx+(c.vy-stone.vy)*ny;
+    if(vn<0){
+      const impulse=-vn*1.85;
+      c.vx+=nx*impulse;c.vy+=ny*impulse;
+      if(!c.stoneContact)c.excite(Math.max(0.12,clamp(Math.abs(vn)/80,0,1)),0.9);
+    }
+    c.stoneContact=true;
+  }
+}
+
+function drawStone(){
+  if(!settings.stone) return;
+  g.save();g.translate(stone.x,stone.y);
+  const fill=g.createRadialGradient(-stone.r*.3,-stone.r*.35,2,0,0,stone.r*1.1);
+  fill.addColorStop(0,'rgba(132,128,118,.96)');fill.addColorStop(.48,'rgba(68,67,63,.98)');fill.addColorStop(1,'rgba(24,24,23,.99)');
+  g.fillStyle=fill;g.beginPath();g.arc(0,0,stone.r,0,TAU);g.fill();
+  g.strokeStyle='rgba(207,227,236,.25)';g.lineWidth=1.2;g.stroke();
+  g.strokeStyle='rgba(8,8,8,.38)';g.lineWidth=1;
+  g.beginPath();g.arc(-8,-5,14,.15,2.7);g.arc(12,10,8,2.7,5.8);g.stroke();
+  g.restore();
+}
+function drawStirs(dt){
+  if(!stirs.length) return;
+  g.save();
+  g.globalCompositeOperation='lighter';
+  for(let i=stirs.length-1;i>=0;i--){
+    const s=stirs[i];s.r+=145*dt*(0.8+s.strength*0.45);s.a-=1.25*dt;
+    if(s.a<=0){stirs.splice(i,1);continue;}
+    const a=clamp(s.a,0,1);
+    g.globalAlpha=a*0.32;
+    g.lineWidth=1.1+s.strength*1.3;
+    g.strokeStyle='rgba(150,222,234,0.75)';
+    g.beginPath();g.arc(s.x,s.y,s.r,0,TAU);g.stroke();
+    g.globalAlpha=a*0.12;
+    g.beginPath();g.arc(s.x,s.y,s.r*0.5,0,TAU);g.stroke();
+  }
+  g.restore();
+  g.globalAlpha=1;g.globalCompositeOperation='source-over';
+}
+function stoneHit(x,y){return settings.stone&&Math.hypot(x-stone.x,y-stone.y)<=stone.r*1.12;}
+function dragStoneTo(gst,x,y){
+  const px=stone.x,py=stone.y;
+  gst.x=x;gst.y=y;
+  stone.x=clamp(x,stone.r,W-stone.r);stone.y=clamp(y,stone.r,H-stone.r);
+  gst.vx=clamp((stone.x-px)*24,-420,420);gst.vy=clamp((stone.y-py)*24,-420,420);
+  stone.vx=gst.vx;stone.vy=gst.vy;lastInteract=performance.now();
+}
+function syncDraggedStone(dt){
+  if(!gesture||!gesture.stone||!stone.isDragged) return;
+  stone.x=clamp(gesture.x,stone.r,W-stone.r);stone.y=clamp(gesture.y,stone.r,H-stone.r);
+  stone.vx=gesture.vx||0;stone.vy=gesture.vy||0;
+  gesture.vx*=Math.pow(0.08,dt);gesture.vy*=Math.pow(0.08,dt);
+}
+cv.addEventListener('pointerdown',e=>{
+  e.preventDefault();
+  const x=e.clientX, y=e.clientY;
+  const now=Date.now();
+  const onStone=stoneHit(x,y);
+  if(e.button===2||e.shiftKey){
+    if(onStone) return;
+    eraseCellAt(x,y);
+    return;
+  }
+  const c=onStone?null:hit(x,y);
+  if(isDoubleTap(x,y,now)){
+    if(!onStone){
+      if(c) eraseCellAt(x,y);
+      else seed(x,y);
+    }
+    lastTap.time=0;
+    gesture=null;
+    return;
+  }
+  gesture={id:e.pointerId,x0:x,y0:y,lastX:x,lastY:y,x,y,vx:0,vy:0,cell:c,stone:onStone,moved:false};
+  try{cv.setPointerCapture(e.pointerId);}catch(_){}
+},{passive:false});
+cv.addEventListener('pointermove',e=>{
+  if(!gesture||gesture.id!==e.pointerId) return;
+  e.preventDefault();
+  const x=e.clientX,y=e.clientY,dx=x-gesture.lastX,dy=y-gesture.lastY;
+  const dist=Math.hypot(x-gesture.x0,y-gesture.y0);
+  if(dist>TAP_SLOP) gesture.moved=true;
+  if(gesture.moved){
+    if(gesture.stone){
+      stone.isDragged=true;
+      dragStoneTo(gesture,x,y);
+    }else if(gesture.cell){
+      gesture.cell.isDragged=true;
+      dragCellTo(gesture,x,y);
+    }
+    else if(Math.hypot(dx,dy)>1) stir(x,y,clamp(Math.hypot(dx,dy)/28,0.35,1.5));
+  }
+  gesture.lastX=x;gesture.lastY=y;
+},{passive:false});
+function finishGesture(e){
+  if(!gesture||gesture.id!==e.pointerId) return;
+  const x=e.clientX,y=e.clientY;
+  if(gesture.stone&&stone.isDragged){
+    stone.isDragged=false;stone.vx=gesture.vx||0;stone.vy=gesture.vy||0;
+  }
+  if(gesture.cell&&gesture.cell.isDragged){
+    gesture.cell.isDragged=false;
+    gesture.cell.vx=gesture.vx||0;gesture.cell.vy=gesture.vy||0;
+  }
+  if(!gesture.moved){
+    if(gesture.stone) lastTap.time=0;
+    else{
+      if(gesture.cell) bowCell(gesture.cell);
+      else stir(x,y,1);
+      lastTap={time:Date.now(),x,y};
+    }
+  }else{
+    lastTap.time=0;
+  }
+  try{cv.releasePointerCapture(e.pointerId);}catch(_){}
+  gesture=null;
+}
+window.addEventListener('pointerup',finishGesture,{passive:false});
+window.addEventListener('pointercancel',finishGesture,{passive:false});
+cv.addEventListener('contextmenu',e=>e.preventDefault());
+
+const wetEl=document.getElementById('wet');
+wetEl.addEventListener('input',()=>Sound.setWet(wetEl.value/100));
+const settingsToggle=document.getElementById('settings-toggle');
+const settingsPanel=document.getElementById('settings-panel');
+const edgeSoundsEl=document.getElementById('edge-sounds');
+const touchSoundsEl=document.getElementById('touch-sounds');
+const stoneEnabledEl=document.getElementById('stone-enabled');
+edgeSoundsEl.checked=settings.edgeSounds;touchSoundsEl.checked=settings.touchSounds;stoneEnabledEl.checked=settings.stone;
+settingsToggle.addEventListener('click',()=>{
+  const open=settingsPanel.hidden;settingsPanel.hidden=!open;settingsToggle.setAttribute('aria-expanded',String(open));
+});
+function saveSettings(){try{localStorage.setItem(SETTINGS_KEY,JSON.stringify(settings));}catch(_){}}
+edgeSoundsEl.addEventListener('change',()=>{settings.edgeSounds=edgeSoundsEl.checked;saveSettings();});
+touchSoundsEl.addEventListener('change',()=>{settings.touchSounds=touchSoundsEl.checked;saveSettings();});
+stoneEnabledEl.addEventListener('change',()=>{
+  settings.stone=stoneEnabledEl.checked;
+  if(settings.stone)placeStone();else{stone.isDragged=false;for(const c of cells)c.stoneContact=false;}
+  saveSettings();
+});
+
+/* gate */
+const gate=document.getElementById('gate'),hint=document.getElementById('hint'),titleEl=document.getElementById('title');
+let started=false;
+function begin(){
+  if(started)return;started=true;Sound.start();gate.classList.add('gone');
+  for(let i=0;i<3;i++) seed(rnd(W*0.25,W*0.75),rnd(H*0.3,H*0.7));
+  
+  // Re-apply fetched marine profile now that audio context is up
+  Sound.applyMarineProfile(Marine.profile);
+
+  setTimeout(()=>hint.classList.add('gone'),7000); setTimeout(()=>titleEl.classList.add('dim'),4000);
+}
+gate.addEventListener('pointerdown',e=>{e.preventDefault();begin();},{passive:false});
+
+/* loop */
+let last=performance.now();
+function frame(now){
+  let dt=Math.min((now-last)/1000,0.05);last=now;const t=now/1000;
+  g.globalCompositeOperation='source-over';
+  if (duetOverlay) {
+    g.clearRect(0,0,W,H);
+  } else {
+    g.fillStyle='rgba(8,10,22,0.28)'; g.fillRect(0,0,W,H);
+    const vg=g.createRadialGradient(W*0.5,H*0.0,Math.min(W,H)*0.05,W*0.5,H*0.55,Math.max(W,H)*0.85);
+    vg.addColorStop(0,'rgba(90,150,200,0.05)'); vg.addColorStop(0.5,'rgba(40,56,120,0.04)'); vg.addColorStop(1,'rgba(6,8,18,0.14)');
+    g.fillStyle=vg; g.fillRect(0,0,W,H);
+  }
+  drawStirs(dt);
+  if(started){
+    if(settings.stone)placeStone();
+    stone.vx*=Math.pow(0.05,dt);stone.vy*=Math.pow(0.05,dt);
+    syncDraggedStone(dt);
+    syncDraggedCell(dt);
+    for(const c of cells)c.step(dt,t);
+    collide(dt);
+    collideStone();
+    syncDraggedStone(dt);
+    syncDraggedCell(dt);
+    for(const c of cells)c.draw();
+    drawStone();
+    if(now-lastInteract>14000) hint.classList.remove('gone');
+  }
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+
+window.addEventListener('keydown', (e) => {
+  if (e.target.tagName === 'INPUT') return;
+  if (e.key.toLowerCase() === 'h') {
+    document.body.classList.toggle('hide-ui');
+  }
+});
+
+</script>
+</body>
+</html>

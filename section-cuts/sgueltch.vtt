@@ -1,0 +1,122 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:04.160
+So, Sgueltch is a software suite,
+which are all based on reimagining what
+
+00:00:04.160 --> 00:00:05.460
+digital glitch could be.
+
+00:00:05.820 --> 00:00:08.260
+This all started from an
+inquiry around glitch art,
+
+00:00:08.680 --> 00:00:10.360
+like, why did it all look the same?
+
+00:00:10.940 --> 00:00:13.420
+Sharp lines and sharp cuts
+and grid-like geometries,
+
+00:00:13.480 --> 00:00:18.660
+I wanted to see what a more organic
+digital rot or glitch could look like,
+
+00:00:18.800 --> 00:00:20.220
+so that's why it's like Sgueltch.
+
+00:00:20.480 --> 00:00:22.900
+It's glitch plus squelch.
+
+00:00:22.900 --> 00:00:26.680
+With Pixel Lesions,
+I reimagined pixel sorting,
+
+00:00:26.780 --> 00:00:30.740
+which usually sort the colors
+along a row or columns, right?
+
+00:00:30.860 --> 00:00:33.300
+And you get these long
+streaks across the image.
+
+00:00:34.440 --> 00:00:37.520
+Here, I can pick a spot on
+the photograph or image,
+
+00:00:37.800 --> 00:00:40.180
+and it infects the pixels around the spot,
+
+00:00:40.360 --> 00:00:43.640
+and the pixel sorts from a
+more randomized algorithm,
+
+00:00:43.780 --> 00:00:47.600
+and it sorts within the lesion
+rather than rows and columns.
+
+00:00:48.240 --> 00:00:53.740
+With goopCodecs, I realized that when
+you do datamoshing of JPEG and PNGs,
+
+00:00:53.740 --> 00:00:58.320
+you can sometimes get unreliable
+results or kind of same sort of glitch
+
+00:00:58.320 --> 00:01:01.880
+artifacts, and this is because of
+the structure of the data itself.
+
+00:01:01.880 --> 00:01:04.860
+JPEG compresses using DCT, for example,
+
+00:01:04.860 --> 00:01:07.260
+so you get blocky glitch or lossiness.
+
+00:01:07.260 --> 00:01:11.900
+I realized that I could just make codecs
+and change the structure of the data,
+
+00:01:11.900 --> 00:01:15.060
+so that when you mosh the data you get
+different shapes and different results,
+
+00:01:15.060 --> 00:01:18.140
+and you can mosh the data in a
+way that doesn't break the file.
+
+00:01:18.140 --> 00:01:19.480
+For example,
+
+00:01:20.200 --> 00:01:24.160
+Ooid's file format starts with the magic
+bytes and then hexes after that that
+
+00:01:24.160 --> 00:01:26.580
+describes stacks of Gaussian splats,
+
+00:01:26.760 --> 00:01:27.280
+which are 2D.
+
+00:01:27.840 --> 00:01:29.860
+And Scute is something
+similar, but for scales,
+
+00:01:29.980 --> 00:01:30.560
+for example.
+
+00:01:31.187 --> 00:01:35.327
+I also have TypeBojangler, which
+allows someone to type something and it
+
+00:01:35.327 --> 00:01:39.867
+varies their rotation, size, which you
+can export as a PNG or CSS code for
+
+00:01:39.867 --> 00:01:43.547
+your web page, or ColorClotter,
+which is a color limiter,
+
+00:01:43.747 --> 00:01:46.967
+but uses a noisy substrate
+instead of a grid pattern.

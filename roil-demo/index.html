@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Roil × Hadean Flare · Eosforos</title>
+<link rel="stylesheet" href="demo.css?v=embedded">
+<main>
+  <header><span>Eosforos</span><h1>Roil</h1></header>
+  <figure><canvas id="glCanvas" aria-label="Hadean Flare audio-reactive field"></canvas><figcaption>Hadean Flare</figcaption></figure>
+  <p>Start Roil and turn up the drift. The oscillator wanders in pitch and brightness as its signal stirs the flare.</p>
+  <section aria-label="Oscillator controls">
+    <button id="play">Start Roil</button>
+    <label>Pitch <output for="pitch" id="hz">110 Hz</output><input id="pitch" type="range" min="45" max="440" value="110"></label>
+    <label>Drift <output for="drift" id="amount">35%</output><input id="drift" type="range" min="0" max="100" value="35"></label>
+  </section>
+  <div role="status" id="status"></div>
+</main>
+  <script id="vertex-shader" type="x-shader/x-vertex">
+    attribute vec4 a_position;
+    void main() { gl_Position = a_position; }
+  </script>
+
+  <script id="fragment-shader" type="x-shader/x-fragment">
+    precision mediump float;
+
+    uniform vec2  u_resolution;
+    uniform vec2  u_scroll_offset;
+    uniform float u_noise_scale;
+    uniform float u_warp_amount;
+    uniform float u_warp_speed;
+    uniform float u_warp_scale_var;/* multi-scale domain warp variation (0=uniform, 1=pockets) */
+    uniform float u_saturation;
+    /* MAX 8 stops. All array indices below are compile-time constants —
+       GLSL ES 1.0 does not allow non-constant uniform array indexing. */
+    uniform vec3  u_stop_col[8];
+    uniform float u_stop_pos[8];
+    uniform float u_stop_count; /* passed as float; used only in step(), never as index */
+
+    vec3 rgb2hsv(vec3 c){vec4 K=vec4(0.,-1./3.,2./3.,-1.);vec4 p=mix(vec4(c.bg,K.wz),vec4(c.gb,K.xy),step(c.b,c.g));vec4 q=mix(vec4(p.xyw,c.r),vec4(c.r,p.yzx),step(p.x,c.r));float d=q.x-min(q.w,q.y);float e=1e-10;return vec3(abs(q.z+(q.w-q.y)/(6.*d+e)),d/(q.x+e),q.x);}
+    vec3 hsv2rgb(vec3 c){vec4 K=vec4(1.,2./3.,1./3.,3.);vec3 p=abs(fract(c.xxx+K.xyz)*6.-K.www);return c.z*mix(K.xxx,clamp(p-K.xxx,0.,1.),c.y);}
+    vec2 hash(vec2 p){p=vec2(dot(p,vec2(127.1,311.7)),dot(p,vec2(269.5,183.3)));return-1.+2.*fract(sin(p)*43758.5453123);}
+    float noise(in vec2 p){const float K1=.366025404,K2=.211324865;vec2 i=floor(p+(p.x+p.y)*K1);vec2 a=p-i+(i.x+i.y)*K2;vec2 o=(a.x>a.y)?vec2(1.,0.):vec2(0.,1.);vec2 b=a-o+K2;vec2 c=a-1.+2.*K2;vec3 h=max(.5-vec3(dot(a,a),dot(b,b),dot(c,c)),0.);vec3 n=h*h*h*h*vec3(dot(a,hash(i+0.)),dot(b,hash(i+o)),dot(c,hash(i+1.)));return dot(n,vec3(70.));}
+
+    /* Blend col toward the interpolated color of segment [I,J] when:
+         active  — this segment index exists given the current stop count
+         inRange — nv falls within [pos[I], pos[J]] (inclusive both ends) */
+    vec3 blendSeg(vec3 col, float nv, float minCount,
+                  vec3 cA, vec3 cB, float pA, float pB) {
+      float active  = step(minCount,  u_stop_count + 0.5);
+      float inRange = step(pA, nv) * step(nv, pB);
+      float t       = clamp((nv - pA) / max(pB - pA, 0.0001), 0.0, 1.0);
+      return mix(col, mix(cA, cB, smoothstep(0.0, 1.0, t)), active * inRange);
+    }
+
+    void main() {
+      vec2 uv  = gl_FragCoord.xy / u_resolution.xy;
+      vec2 sc  = u_scroll_offset;
+      vec2 shift = sc * u_warp_speed;
+      vec2 p0  = uv * u_noise_scale * 0.5 + shift;
+      vec2 wo0 = vec2(noise(p0), noise(p0 + 10.0));
+
+      vec2 wo;
+      if (u_warp_scale_var > 0.001) {
+        vec2 pFine = uv * (u_noise_scale * 1.4) + shift * 1.5;
+        vec2 pMask = uv * (u_noise_scale * 0.2) + shift * 0.4;
+        vec2 woFine = vec2(noise(pFine), noise(pFine + 15.0));
+        float pocketMask = smoothstep(0.25, 0.75, noise(pMask + 25.0) * 0.5 + 0.5);
+        vec2 woMulti = mix(wo0, wo0 * 0.4 + woFine * (0.3 + 0.7 * pocketMask), u_warp_scale_var);
+        wo = woMulti;
+      } else {
+        wo = wo0;
+      }
+      vec2 wuv = uv + (wo * u_warp_amount);
+      float nv = (noise(wuv * u_noise_scale + u_scroll_offset) + 1.0) * 0.5;
+
+      /* Fully unrolled gradient: 7 possible segments (for up to 8 stops).
+         Every array index is a literal constant — no dynamic indexing. */
+      vec3 col = u_stop_col[0];
+      col = blendSeg(col,nv,2., u_stop_col[0],u_stop_col[1],u_stop_pos[0],u_stop_pos[1]);
+      col = blendSeg(col,nv,3., u_stop_col[1],u_stop_col[2],u_stop_pos[1],u_stop_pos[2]);
+      col = blendSeg(col,nv,4., u_stop_col[2],u_stop_col[3],u_stop_pos[2],u_stop_pos[3]);
+      col = blendSeg(col,nv,5., u_stop_col[3],u_stop_col[4],u_stop_pos[3],u_stop_pos[4]);
+      col = blendSeg(col,nv,6., u_stop_col[4],u_stop_col[5],u_stop_pos[4],u_stop_pos[5]);
+      col = blendSeg(col,nv,7., u_stop_col[5],u_stop_col[6],u_stop_pos[5],u_stop_pos[6]);
+      col = blendSeg(col,nv,8., u_stop_col[6],u_stop_col[7],u_stop_pos[6],u_stop_pos[7]);
+
+      vec3 hsv = rgb2hsv(col);
+      hsv.y   *= u_saturation;
+      col      = hsv2rgb(hsv);
+      gl_FragColor = vec4(col, 1.0);
+    }
+  </script>
+<script src="perlin.js"></script><script src="demo.js?v=embedded"></script></html>
+

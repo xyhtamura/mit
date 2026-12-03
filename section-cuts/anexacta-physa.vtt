@@ -1,0 +1,79 @@
+WEBVTT
+
+00:00:00.240 --> 00:00:03.760
+Anexacta is a set of synthesizers
+where you can use a more mathematical
+
+00:00:03.760 --> 00:00:06.480
+description of its timbre
+to manipulate its sound,
+
+00:00:06.660 --> 00:00:07.760
+inspired by Scala.
+
+00:00:08.700 --> 00:00:11.680
+Aliquoto is a pure additive
+synthesizer with sine waves,
+
+00:00:11.840 --> 00:00:15.040
+which is simple, but you have a lot
+of control over the properties of each
+
+00:00:15.040 --> 00:00:18.200
+individual sine wave or
+partial above the fundamental,
+
+00:00:18.800 --> 00:00:21.160
+or below, because this
+also does subharmonics.
+
+00:00:21.940 --> 00:00:25.680
+Cella is similar, it's built off the
+same language and engine as Aliquoto,
+
+00:00:26.000 --> 00:00:32.160
+but it uses Voigt distributions over
+these selected sines or frequencies as
+
+00:00:32.160 --> 00:00:38.120
+poles, where a resonator becomes an
+excitation signal for these curves.
+
+00:00:39.860 --> 00:00:43.380
+Moiré takes this additive grammar
+and lets you do FM synthesis.
+
+00:00:43.400 --> 00:00:46.820
+so Physa came out of a question
+I was working on for my research,
+
+00:00:47.180 --> 00:00:48.700
+Biomemristor as an Instrument.
+
+00:00:49.520 --> 00:00:52.460
+This was based off the attempts
+at biomemristor instruments,
+
+00:00:52.520 --> 00:00:56.900
+and one of the popular things they use
+for that is the Physarum polycephalum.
+
+00:00:57.600 --> 00:01:00.940
+And some of these instruments,
+one of them really,
+
+00:01:01.180 --> 00:01:05.060
+turned out to be an RC circuit
+instead of a biomemristor.
+
+00:01:05.500 --> 00:01:09.340
+So I wanted to simulate how a biomemristor
+would actually influence the sound
+
+00:01:09.340 --> 00:01:12.880
+of a synthesizer here, and you
+can get some strange echoes.
+
+00:01:13.280 --> 00:01:16.080
+You can also pass a voice through
+it and use it like an effect.

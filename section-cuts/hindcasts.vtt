@@ -1,0 +1,178 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:02.507
+So, in Lev Manovich's
+Software Takes Command,
+
+00:00:02.727 --> 00:00:06.227
+he says that the PC has become a place
+where different workflows from images,
+
+00:00:07.127 --> 00:00:10.167
+audio, video, etc., can kind of
+come together and cross-pollinate.
+
+00:00:10.587 --> 00:00:13.947
+But I think we've not taken that
+far enough in certain directions.
+
+00:00:14.807 --> 00:00:18.507
+Hindcasts is a software suite which is
+specialized in exploiting offline and
+
+00:00:18.507 --> 00:00:20.727
+whole-file processing for audio and video.
+
+00:00:21.387 --> 00:00:25.187
+My problem with audio effects and digital
+music is they still hold on to how
+
+00:00:25.187 --> 00:00:28.127
+real-time studio effects
+work when they don't have to.
+
+00:00:28.467 --> 00:00:31.987
+For example majority of compressor
+effects have a knee and threshold and wait
+
+00:00:31.987 --> 00:00:34.547
+for a sound which works for a live input.
+
+00:00:34.707 --> 00:00:37.527
+It requires a trigger
+for it to like respond.
+
+00:00:38.007 --> 00:00:41.987
+But for a recorded input we can do just
+a histogram of the entire recording
+
+00:00:41.987 --> 00:00:43.627
+and adjust the volume accordingly.
+
+00:00:43.927 --> 00:00:44.567
+So why don't we?
+
+00:00:45.527 --> 00:00:47.567
+Curves in image editors already do this.
+
+00:00:47.907 --> 00:00:49.307
+So this is what Sounder is.
+
+00:00:49.587 --> 00:00:52.687
+It's essentially a more
+flexible normalizer for audio.
+
+00:00:52.687 --> 00:00:54.787
+There's also a common effect in pop,
+
+00:00:55.067 --> 00:00:58.087
+where you hear a reversed
+reverb into a vocal line.
+
+00:00:58.587 --> 00:01:01.747
+And the way we do this is to
+reverb the vocal take first,
+
+00:01:02.147 --> 00:01:04.127
+then bounce it and reverse the bounce.
+
+00:01:05.747 --> 00:01:08.527
+It's already impossible live anyway,
+
+00:01:08.787 --> 00:01:10.927
+so why isn't there just an effect for it?
+
+00:01:11.100 --> 00:01:16.620
+So I made Metachamber and Pythia,
+where you can easily reverse delays and
+
+00:01:16.620 --> 00:01:17.140
+reverbs,
+
+00:01:17.660 --> 00:01:21.700
+but this look-ahead also allows you to
+do things more easily that you can't do
+
+00:01:21.700 --> 00:01:25.180
+with these live effects, like sculpting
+the reverbs and delays precisely
+
+00:01:25.180 --> 00:01:27.100
+before the next sound starts,
+
+00:01:27.720 --> 00:01:31.500
+much like automating a piano
+pedal when you release it.
+
+00:01:32.620 --> 00:01:36.680
+ProLepsis does this for video, where
+you can blur backwards or forwards via
+
+00:01:36.680 --> 00:01:40.540
+optical flow, but I think video
+doesn't need it as much as audio does.
+
+00:01:41.140 --> 00:01:44.740
+I also have Horn of Plenty,
+which is an audio stationarizer.
+
+00:01:44.740 --> 00:01:50.320
+It does for audio what stationarizers
+already do for graphic textures and
+
+00:01:50.320 --> 00:01:54.840
+Remanence, which simulates how magnetic
+tapes degrade and imprint on each
+
+00:01:54.840 --> 00:01:55.240
+other.
+
+00:01:56.440 --> 00:02:01.060
+I also thought of representing hue
+transformations in a toroidal space like I
+
+00:02:01.060 --> 00:02:03.920
+do here in DHuenut—or hue—or DHuenut,
+
+00:02:03.920 --> 00:02:08.560
+or hue interactions as force interactions
+to add more color to an image,
+
+00:02:08.940 --> 00:02:10.220
+like in...
+
+00:02:10.433 --> 00:02:11.553
+Oh, this is GaHueMa.
+
+00:02:12.953 --> 00:02:14.833
+These are already available, you know,
+
+00:02:14.913 --> 00:02:16.633
+in things like Premiere and DaVinci,
+
+00:02:16.753 --> 00:02:20.993
+but not in this toroidal way, and not
+in the way where I'm able to repel or
+
+00:02:20.993 --> 00:02:21.633
+attract
+
+00:02:22.373 --> 00:02:24.553
+hues around a certain chosen point.
+
+00:02:25.013 --> 00:02:26.693
+You'd have to use a filter to do that.
+
+00:02:26.793 --> 00:02:27.733
+It's just not the same.
+
+00:02:28.553 --> 00:02:30.993
+There's just a lot of
+stuff we could already do,
+
+00:02:30.993 --> 00:02:33.733
+but haven't done in
+digital media software,
+
+00:02:33.733 --> 00:02:35.553
+and I'm doing them.

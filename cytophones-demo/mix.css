@@ -1,0 +1,38 @@
+:root { color-scheme: dark; background: #101419; color: #e4eded; font: 1rem/1.45 system-ui,sans-serif }
+* { box-sizing: border-box }
+body { margin: 0 }
+main { width: min(100%, 90rem); margin: auto; padding: clamp(1rem,3vw,3rem) }
+header { margin-bottom: 1.6rem }
+h1 { margin: 0; font: normal clamp(2.5rem,5vw,4.4rem)/1.1 Georgia,serif }
+h1 i { color: #b4d6cb; font-weight: normal }
+p { color: #c5ced2; margin: .65rem 0 0 }
+.decks { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: .85rem }
+section { border: 1px solid #546260; background: #242e31; border-radius: .55rem; overflow: hidden }
+.strip { display: flex; align-items: center; flex-wrap: wrap; justify-content: space-between; gap: .6rem; padding: .75rem }
+label { display: flex; align-items: center; gap: .5rem; font-size: .86rem }
+.pick span { font-family: Georgia,serif; font-size: 1.15rem; color: #c4e6d9 }
+select, button { color: inherit; background: #323e41; font: inherit; border: 1px solid #758783; border-radius: .3rem; padding: .45rem .55rem }
+input { width: clamp(4rem,7vw,7rem); accent-color: #b4d6cb }
+footer { margin-top: .85rem }
+button { cursor: pointer }
+button[aria-pressed=true] { background: #c4e6d9; color: #182324 }
+:focus-visible { outline: 2px solid #e6cd92; outline-offset: 2px }
+@media(max-width: 50rem) { .decks { grid-template-columns: 1fr } }
+.field { position: relative; isolation: isolate; margin-top: .65rem; height: clamp(20rem, 55vh, 38rem); overflow: hidden; border: 1px solid #546260; border-radius: .55rem; background: #12141c }
+.field iframe, #duet { position: absolute; inset: 0; width: 100%; height: 100%; border: 0 }
+.field iframe { pointer-events: none; z-index: -1; opacity: 0 }
+#duet { touch-action: none; cursor: crosshair }
+#start { position: absolute; left: 50%; top: 50%; transform: translate(-50%,-50%); font-size: 1rem; padding: .7rem 1.3rem }
+footer { display: flex; justify-content: space-between; align-items: center; gap: .75rem }
+.reading { display: block; padding: 0 .75rem .55rem; color: #c4e6d9 }
+.reading:empty { display: none }
+@media (max-width:50rem) { .decks { gap: .3rem } .strip { padding: .4rem .6rem } }
+
+@media (max-width:25rem) {
+  .embedded .field { height: clamp(18rem, 41vh, 23rem) }
+  .embedded footer { flex-wrap: wrap }
+}
+
+
+#location { display: flex; align-items: center; flex-wrap: wrap; gap: .5rem; margin-bottom: .65rem }
+#city { width: 11rem; max-width: 48vw; font: inherit; color: inherit; background: #242e31; border: 1px solid #758783; border-radius: .3rem; padding: .5rem }

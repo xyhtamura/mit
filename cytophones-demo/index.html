@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Cytophones · Duets</title>
+<link rel="stylesheet" href="mix.css?v=fixed-duet">
+<main>
+<header><h1>Cytophones <i>in duet</i></h1>
+<p>Press and release the three pores to hear Stomata breathe. Pluck the fibers or drag one of the three Cambium nodes to change its tension.</p></header>
+<form id="location"><label>Weather location <input id="city" value="Manila,PH" required placeholder="City or city,country code"></label><button disabled>Apply</button></form>
+<div class="decks"></div>
+<template id="deck"><section>
+<div class="strip"><strong class="pick"></strong>
+<label class="level">Level <input type="range" min="0" max="100" value="50"></label></div>
+<small class="reading" role="status"></small></section></template>
+<div class="field"><canvas id="duet" aria-label="Shared cytophone playing field"></canvas>
+<button id="start" disabled>Loading instruments…</button></div>
+<footer><label>Play <select id="target"><option value="both">Both instruments</option><option value="A">A only</option><option value="B">B only</option></select></label>
+<button id="mute" aria-pressed="false">Mute duet</button></footer>
+<noscript>Enable JavaScript to play the cytophones.</noscript>
+</main>
+<script src="mix.js?v=fixed-duet"></script>
+</html>

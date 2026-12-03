@@ -1,0 +1,340 @@
+WEBVTT
+
+00:00:00.120 --> 00:00:04.980
+Okay, so TaboTa is an event notation language and it started with
+
+00:00:04.980 --> 00:00:08.960
+me really trying microtonal composition and software and it's just
+
+00:00:08.960 --> 00:00:10.560
+not so easy or intuitive.
+
+00:00:10.860 --> 00:00:14.480
+Our modern music software which communicates on MIDI is based on
+
+00:00:14.480 --> 00:00:17.520
+the 12-TET system and it's of course from the 80s and as you can
+
+00:00:17.520 --> 00:00:22.300
+see here most modern DAWs or DAWs are based on this MIDI piano roll.
+
+00:00:22.660 --> 00:00:25.800
+It's like the QWERTY of the music technology world, and I know about
+
+00:00:25.800 --> 00:00:28.500
+Scala, but not all VSTs can run Scala.
+
+00:00:28.820 --> 00:00:32.260
+Music notation just as well is like, it's in Sibelius, and it's
+
+00:00:32.260 --> 00:00:36.220
+not always the most intuitive thing in notating microtonal scales
+
+00:00:36.220 --> 00:00:37.680
+or non-Western scales.
+
+00:00:37.973 --> 00:00:40.993
+So I came up with TaboTa, which you can see here as a piano roll,
+
+00:00:41.113 --> 00:00:44.233
+and it describes events in terms of points and durations.
+
+00:00:45.353 --> 00:00:49.113
+My initial application for it is intuitive notation of microtonal
+
+00:00:49.113 --> 00:00:52.753
+systems, where notes can slide and become quite loose and it's very
+
+00:00:52.753 --> 00:00:56.173
+easy to shift tuning systems on the fly when you're making the score.
+
+00:00:56.480 --> 00:00:59.520
+From here there are many ways to convert this score into something
+
+00:00:59.520 --> 00:01:00.400
+DAW readable.
+
+00:01:01.020 --> 00:01:04.380
+My preferred is exporting this as a MIDI with pitch bend and it
+
+00:01:04.380 --> 00:01:08.280
+basically moves the 12-TET MIDI around to match the note pitches
+
+00:01:08.280 --> 00:01:12.280
+and this means it's back compatible with instruments that can't
+
+00:01:12.280 --> 00:01:12.920
+use Scala.
+
+00:01:13.680 --> 00:01:16.500
+But when you see that your original score's information is stored
+
+00:01:16.500 --> 00:01:20.840
+in its native form, like its exact pitch, instead of a MIDI file
+
+00:01:20.840 --> 00:01:24.400
+with pitch bends, or a MIDI file that requires Scala to interpret,
+
+00:01:25.080 --> 00:01:28.620
+this TaboTa becomes a single source of truth for the composer.
+
+00:01:28.940 --> 00:01:31.880
+Because of the way I made this language, I realized I could also
+
+00:01:31.880 --> 00:01:34.760
+manipulate time in ways that MIDI could not.
+
+00:01:35.280 --> 00:01:39.140
+Though MIDI is based on timecode, so it's time-based, many DAWs
+
+00:01:39.140 --> 00:01:41.940
+force you on a grid, and it can be somewhat difficult to switch
+
+00:01:41.940 --> 00:01:44.360
+into other temporal configurations.
+
+00:01:44.360 --> 00:01:48.640
+But you can see here, MIDI note subdivisions are also on typical
+
+00:01:48.640 --> 00:01:50.820
+symmetrical, duple-triple grids.
+
+00:01:52.200 --> 00:01:55.820
+TaboTa also allows for odd configuration, that's why I also made
+
+00:01:55.820 --> 00:02:00.420
+cycla, the metrical counterpart to Scala, in which you can customize
+
+00:02:00.420 --> 00:02:04.200
+how a given time period is gridified or cut.
+
+00:02:04.520 --> 00:02:08.620
+TaboTa for me allows somebody to notate a note in the exact pitch
+
+00:02:08.620 --> 00:02:12.300
+time in a way that is encodable by the composer on the computer
+
+00:02:12.300 --> 00:02:16.140
+that is native to the tuning and timing systems of the composer's
+
+00:02:16.140 --> 00:02:16.380
+choice.
+
+00:02:17.040 --> 00:02:21.080
+And it can be an SSOT and Rosetta Stone between different working
+
+00:02:21.080 --> 00:02:23.860
+environments and software without losing fidelity.
+
+00:02:24.140 --> 00:02:29.440
+Because it's text and JSON, it's easily readable by humans and AI,
+
+00:02:29.440 --> 00:02:30.000
+of course.
+
+00:02:30.627 --> 00:02:33.987
+So with TaboTa, the hope is I can make a language that can store
+
+00:02:33.987 --> 00:02:38.407
+complex gestures and movements, like shapes as instances in a native
+
+00:02:38.407 --> 00:02:42.047
+computational language, rather than rely on sample-based or time
+
+00:02:42.047 --> 00:02:43.867
+recordings or of gestures.
+
+00:02:44.267 --> 00:02:47.467
+This system isn't meant to be a language that can accommodate live
+
+00:02:47.467 --> 00:02:50.807
+gestural recording, I'm really more concerned with its drafting
+
+00:02:50.807 --> 00:02:52.767
+and encoding after the fact.
+
+00:02:53.340 --> 00:02:56.880
+TaboTa is really the distinction I think between JPEG or PNG as
+
+00:02:56.880 --> 00:02:58.340
+a file type versus SVG.
+
+00:02:59.120 --> 00:03:02.560
+I'm moving towards the question of how do you encode events like
+
+00:03:02.560 --> 00:03:06.380
+you encode SVG in a way that doesn't rely on resolution and it's
+
+00:03:06.380 --> 00:03:07.920
+continuous where you want it to be.
+
+00:03:08.660 --> 00:03:11.780
+My graphic analogies are only
+a part of what TaboTa is,
+
+00:03:12.020 --> 00:03:15.360
+though, because TaboTa really
+is an event-oriented language.
+
+00:03:16.020 --> 00:03:19.080
+Compared to other encoding types, where
+events are placed on a timed grid,
+
+00:03:19.700 --> 00:03:22.560
+events in TaboTa are positioned
+in reference to each other.
+
+00:03:23.240 --> 00:03:25.820
+It treats the song itself
+as an event with a grid,
+
+00:03:26.200 --> 00:03:30.180
+say, event A, and a note, event
+B, can be placed within the song,
+
+00:03:30.320 --> 00:03:30.920
+event A.
+
+00:03:30.920 --> 00:03:34.980
+But another event C's condition is
+that it happens five seconds after
+
+00:03:34.980 --> 00:03:35.700
+event B.
+
+00:03:36.160 --> 00:03:38.960
+That means if B is moved, C is also moved.
+
+00:03:39.540 --> 00:03:42.820
+This helps resolve one issue I
+have in composing on software,
+
+00:03:42.880 --> 00:03:45.600
+because for example, when
+I change tempo digitally,
+
+00:03:46.160 --> 00:03:48.780
+do the events move with the
+meter or do they stay in time?
+
+00:03:48.940 --> 00:03:50.620
+Here, I can make it explicit.
+
+00:03:51.440 --> 00:03:55.440
+This allows TaboTa to layer different
+ways of measuring time in one score
+
+00:03:55.440 --> 00:03:58.480
+at once, instead of being
+chained to the timecode or meter.
+
+00:03:58.480 --> 00:04:02.467
+And this makes it
+polytemporal and polytonal.
+
+00:04:02.560 --> 00:04:06.300
+So TaboTa Roll here is just a way
+to make TaboTa backwards compatible
+
+00:04:06.300 --> 00:04:08.920
+and actually usable in
+a professional setting,
+
+00:04:09.100 --> 00:04:12.340
+but it's just the part of
+TaboTa that can be visualized.
+
+00:04:13.100 --> 00:04:18.580
+TaboTa really is about using and
+extending Allen's interval algebra into
+
+00:04:18.580 --> 00:04:21.840
+like a score, in a whole score language.
+
+00:04:22.227 --> 00:04:25.267
+Well, I eventually realized that this language can go beyond just
+
+00:04:25.267 --> 00:04:29.427
+orchestrating sound, but it could really orchestrate any event,
+
+00:04:29.767 --> 00:04:33.547
+so I also use it on video effects, especially syncing new sonic
+
+00:04:33.547 --> 00:04:37.027
+events to visual events, which can be harder to do because, of course,
+
+00:04:37.567 --> 00:04:39.767
+video software can't read musical notation.
+
+00:04:39.933 --> 00:04:45.933
+[music: Aso nga Tin-aw]
+
+00:04:46.020 --> 00:04:51.280
+I then extended this to Stanzuary, which is for 3D text with properties.
+
+00:04:51.527 --> 00:04:55.367
+This project started when I was making gelatin poems and I needed
+
+00:04:55.367 --> 00:04:59.647
+a way to arrange the text before setting it on the gelatin, so I
+
+00:04:59.647 --> 00:05:03.647
+built Stanzuary, but I also realized the same linguistic structure
+
+00:05:03.647 --> 00:05:08.047
+for that could be used by TaboTa or it could use TaboTa, I mean.
+
+00:05:08.607 --> 00:05:12.067
+After all, if we treat time like a dimension, space could also be
+
+00:05:12.067 --> 00:05:16.947
+one, so Ultimately, TaboTa can stage objects in space and time and
+
+00:05:16.947 --> 00:05:21.187
+can cue events across software and working environments together.
+
+00:05:21.400 --> 00:05:25.580
+TaboTa has had offshoots like Antemelos, which generates a non-metrical,
+
+00:05:25.580 --> 00:05:26.760
+untuned melody.
+
+00:05:27.220 --> 00:05:30.900
+I also have Binlod and Kíkik, both of which are concerned with granular
+
+00:05:30.900 --> 00:05:31.320
+synthesis.
+
+00:05:31.960 --> 00:05:35.520
+Binlod allows you to pick a point in time to be a center for grains
+
+00:05:35.520 --> 00:05:39.480
+whose curve you can edit with TaboTa, or just its native curve editor.
+
+00:05:40.240 --> 00:05:44.100
+And Kíkik reads a signal or recording and writes gestures for a
+
+00:05:44.100 --> 00:05:45.280
+set peak that you have.
+
+00:05:45.820 --> 00:05:49.020
+I used it in a poem of the same name, where I took a recording of
+
+00:05:49.020 --> 00:05:52.580
+cicadas and I wanted to granulate my recitation of my poem to the
+
+00:05:52.580 --> 00:05:53.420
+cicada chirps.
+
+00:05:53.980 --> 00:05:57.660
+This can trigger events from a signal, so almost the inverse of
+
+00:05:57.660 --> 00:05:58.100
+Binlod.
+
+00:05:58.740 --> 00:06:01.980
+I also made a text version which prints letters based off the peak
+
+00:06:01.980 --> 00:06:02.500
+profile.
+
