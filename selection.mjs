@@ -26,6 +26,11 @@ const audio = document.querySelector(".playlist audio");
 const songLink = document.querySelector("#song-link");
 const viewer = document.querySelector("#viewer");
 
+const sequence = document.querySelector(".work-sequence");
+const labSection = document.querySelector("#labs");
+const rail = document.querySelector(".lab-rail");
+const single = document.documentElement.classList.contains("single-work");
+
 const navigation = document.querySelector(".work-navigation");
 const dots = navigation.querySelector(".work-dots");
 const picker = navigation.querySelector("select");
@@ -38,6 +43,7 @@ const works = [...document.querySelectorAll(".work-entry")].map(entry => {
   const label = document.createElement("span");
   label.textContent = name;
   link.append(label);
+  if (entry.closest("#labs")) link.classList.add("lab-dot");
   dots.append(link);
   return { entry, link, name };
 });
@@ -57,12 +63,26 @@ function markCurrentWork() {
   picker.value = current?.entry.id ?? "";
 }
 
+// The side tabs appear once the lab tabs at the top of the section have
+// scrolled away, and leave again after the last lab entry.
+function placeRail() {
+  if (single) return;
+  const shown = labOptions.getBoundingClientRect().bottom < 0
+    && labSection.getBoundingClientRect().bottom > innerHeight * 0.35;
+  rail.toggleAttribute("data-shown", shown);
+  rail.inert = !shown;
+}
+
 function scheduleUpdate() {
-  if (!frame) frame = requestAnimationFrame(markCurrentWork);
+  if (!frame) frame = requestAnimationFrame(() => { markCurrentWork(); placeRail(); });
 }
 
 function selectLab() {
   const lab = labOptions.querySelector(":checked").value;
+  sequence.dataset.lab = lab;
+  for (const button of rail.querySelectorAll("button")) {
+    button.setAttribute("aria-pressed", button.dataset.lab === lab);
+  }
   for (const entry of labEntries) {
     entry.hidden = !entry.dataset.labs.split(" ").includes(lab);
     if (entry.hidden) entry.querySelectorAll("video, audio").forEach(media => media.pause());
@@ -116,6 +136,13 @@ for (const slot of document.querySelectorAll(".slot")) {
 }
 viewer.addEventListener("click", () => viewer.close());
 labOptions.addEventListener("change", selectLab);
+rail.addEventListener("click", event => {
+  const button = event.target.closest("button");
+  if (!button) return;
+  labOptions.querySelector(`[value="${button.dataset.lab}"]`).checked = true;
+  selectLab();
+  labSection.querySelector(".work-entry:not([hidden])")?.scrollIntoView();
+});
 if (songs) {
   songs.addEventListener("change", selectSong);
   document.querySelector("#prev").addEventListener("click", () => stepSong(-1));
@@ -139,4 +166,8 @@ new ResizeObserver(scheduleUpdate).observe(document.querySelector(".work-sequenc
 selectLab();
 revealLinkedWork();
 navigation.hidden = false;
+if (!single) {
+  rail.hidden = false;
+  placeRail();
+}
 if (songs) selectSong();
