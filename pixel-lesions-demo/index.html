@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pixel Lesions · portfolio demo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Averia+Sans+Libre:wght@400;700&display=swap">
+<link rel="stylesheet" href="demo.css?v=2">
+</head>
+<body>
+<main>
+  <div class="stage">
+    <canvas id="canvas" aria-label="Photograph of a bouquet: lilies, ranunculus, and small white flowers. Click to grow a lesion."></canvas>
+  </div>
+  <section class="controls" aria-label="Pixel Lesions controls">
+    <label>Growth <select id="growth"></select></label>
+    <label>Effect <select id="effect"></select></label>
+    <button id="reset" type="button" disabled>Reset</button>
+    <p id="status" role="status">Loading the image.</p>
+  </section>
+</main>
+<canvas id="glOverlay" aria-hidden="true"></canvas>
+<script src="vendor/engine.js"></script>
+<script src="demo.js?v=3"></script>
+</body>
+</html>
