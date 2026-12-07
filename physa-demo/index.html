@@ -3,41 +3,40 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Physa · a voice through a memristor</title>
+<title>Physa · ribbon</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Averia+Sans+Libre:wght@400;700&family=Syne+Mono&display=swap">
-<link rel="stylesheet" href="demo.css?v=2">
+<link rel="stylesheet" href="demo.css?v=3">
 </head>
 <body>
 <main>
   <header>
     <h1>Physa</h1>
-    <p>A sung phrase passes through a simulated memristor: an element whose resistance depends on the charge that has already flowed through it.</p>
+    <p>A tone driven through a simulated memristor, an element whose resistance depends on the charge that has already flowed through it. Hold and drag on the ribbon to play.</p>
   </header>
 
+  <canvas id="ribbon" class="ribbon" tabindex="0" role="slider" aria-label="Ribbon. Left to right is pitch, top to bottom is drive. With the ribbon focused, hold Space to sound and use the arrow keys to move." aria-valuemin="36" aria-valuemax="84" aria-valuenow="60" aria-valuetext="C4, silent"></canvas>
+
   <figure>
-    <canvas id="trail" aria-label="Voltage against current for one band of the voice"></canvas>
-    <figcaption>Voltage against current, 650 Hz band. A plain resistor draws a straight line. Memory opens it into a loop.</figcaption>
+    <canvas id="loop" aria-label="Voltage against current over one cycle of the tone"></canvas>
+    <figcaption>Voltage against current over one cycle. A plain resistor draws a straight line; memory opens it into a loop pinched at the centre.</figcaption>
   </figure>
 
   <section class="controls" aria-label="Physa controls">
-    <button id="play" type="button" aria-pressed="false">Play the voice</button>
     <label class="curve">Resistance curve
       <select id="curve">
         <option value="flat">Plain resistor (no memory)</option>
+        <option value="drift">Linear drift</option>
         <option value="periodic" selected>Periodic in charge</option>
-        <option value="drift">Linear drift (needs high drive)</option>
         <option value="switch">Hard switch</option>
         <option value="well">Narrow well</option>
       </select>
     </label>
-    <label>Drive <output id="gainOut">1.5×</output><input id="gain" type="range" min="0.25" max="16" step="0.05" value="1.5"></label>
-    <label>Mix <output id="mixOut">wet</output><input id="mix" type="range" min="0" max="1" step="0.01" value="1"></label>
+    <p id="status" role="status">Silent.</p>
   </section>
-  <p id="status" role="status">Stopped.</p>
-  <p class="source">Voice: Xyh Tamura, a lead vocal take recorded 2026-09-07. The full instrument, with the keyboard, the mould, the colony, and wear, is at <a href="https://xyhtamura.github.io/physa/" target="_blank" rel="noopener">Physa</a>.</p>
+  <p class="source">The full instrument, with the keyboard, the voice path, the colony, and wear, is at <a href="https://xyhtamura.github.io/physa/" target="_blank" rel="noopener">Physa</a>.</p>
 </main>
-<script src="demo.js?v=4"></script>
+<script src="demo.js?v=5"></script>
 </body>
 </html>

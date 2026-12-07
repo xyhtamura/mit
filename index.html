@@ -8,7 +8,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Averia+Gruesa+Libre&family=Averia+Sans+Libre:ital,wght@0,400;0,700;1,400&family=Averia+Serif+Libre:wght@400;700&family=Syne+Mono&display=swap">
-  <link rel="stylesheet" href="player.css?v=entry-rows-11">
+  <link rel="stylesheet" href="player.css?v=cards4">
+  <link rel="stylesheet" href="songs.css?v=demobox">
 </head>
 <body>
   <main>
@@ -72,7 +73,7 @@
 <article id="work-tabota" tabindex="-1" class="work-entry" data-labs="">
   <header class="work-head">
     <h3 id="tabota-entry">TaboTa <span class="year">2025→</span></h3>
-    <p class="credit">Open score format and notation language · recursive metrical grammar · spatial score and text editor · onset analyzer that reads a recording as a score</p>
+    <p class="credit">An open score format for sound, video, and text</p>
   </header>
   <div class="work-top">
     <div class="collage">
@@ -94,10 +95,11 @@
     </div>
     <div class="work-copy">
       <ul class="work-summary">
-        <li>Write a pitch between piano keys. <strong>TaboTa</strong> keeps its exact pitch and timing and exports pitch bends for MIDI instruments.</li>
-        <li><a href="https://xyhtamura.github.io/tabota/cycla/builder/" rel="noopener noreferrer" target="_blank">Cycla</a> divides a measure into custom parts. <a href="https://xyhtamura.github.io/antemelos/" rel="noopener noreferrer" target="_blank">Antemelos</a> generates melodies without a fixed meter or tuning.</li>
-        <li>The same score cues video effects, stores gestures as curves, and positions text in <a href="https://xyhtamura.github.io/stanzuary/" rel="noopener noreferrer" target="_blank">Stanzuary</a>.</li>
-        <li><a href="https://xyhtamura.github.io/binlod/" rel="noopener noreferrer" target="_blank">Binlod</a> gathers grains around a note. <a href="https://xyhtamura.github.io/kikik/" rel="noopener noreferrer" target="_blank">Kíkik</a> uses cicada chirps to time a recorded poem and space its letters on the page.</li>
+        <li><strong>TaboTa</strong> is an event notation system based in .json, built to be backcompatible with MIDI, music and video software, able to notate microtonal scores and multiple temporal systems. 
+		.</li>
+        <li><a href="https://xyhtamura.github.io/tabota/cycla/builder/" rel="noopener noreferrer" target="_blank">Cycla</a> is a metrical counterpoint to Scala, which allows the user to subdivide a meter however they want. <a href="https://xyhtamura.github.io/antemelos/" rel="noopener noreferrer" target="_blank">Antemelos</a> generates melodies without a fixed meter or tuning.</li>
+        <li>Tabota can cu video effects, store gestures as curves, and position text and objects in space such as in <a href="https://xyhtamura.github.io/stanzuary/" rel="noopener noreferrer" target="_blank">Stanzuary</a>.</li>From the same ideas, 
+        <li><a href="https://xyhtamura.github.io/binlod/" rel="noopener noreferrer" target="_blank">Binlod</a> notates granular synthesis with manipulable curves and parameters <a href="https://xyhtamura.github.io/kikik/" rel="noopener noreferrer" target="_blank">, and Kíkik</a> came from a project of using cicada chirps to trigger grains of a recorded poem and also output the text on a page.</li>
       </ul>
     </div>
   </div>
@@ -106,19 +108,26 @@
         <track kind="captions" srclang="en" label="English" src="tabota-video/tabota-video.vtt" default>
       </video>
   </div>
-    <section class="tabota-demo" id="tabota-demo" aria-labelledby="tabota-title">
-      <header>
-        <h4 id="tabota-title">Play TaboTa Roll</h4>
-        <a href="https://xyhtamura.github.io/tabota/roll/" target="_blank" rel="noopener noreferrer">Open the full TaboTa Roll ↗</a>
-        <p>Play the one-measure loop, then draw a voice of your own. Tuning sets the pitch grid and timing sets the rhythm grid for the whole measure.</p>
-      </header>
-      <iframe title="TaboTa Roll one-measure editor" src="/tabota/roll/?demo=measure" loading="lazy"></iframe>
-    </section>
+  <section class="demo-box" id="tabota-demo" aria-labelledby="tabota-demo-title" data-autoload data-pause-message="tabota:pause">
+    <header class="demo-bar">
+      <h4 id="tabota-demo-title">Play TaboTa Roll</h4>
+      <a href="https://xyhtamura.github.io/tabota/roll/" target="_blank" rel="noopener noreferrer">Open the full TaboTa Roll ↗</a>
+      <span class="demo-controls" hidden>
+        <button type="button" class="demo-full">Full screen</button>
+        <button type="button" class="demo-close" aria-label="Close TaboTa Roll">×</button>
+      </span>
+      <p>Play the one-measure loop, then draw a voice of your own. Tuning sets the pitch grid and timing sets the rhythm grid for the whole measure.</p>
+    </header>
+    <div class="demo-stage">
+      <button type="button" class="demo-load">Load TaboTa Roll</button>
+      <template><iframe title="TaboTa Roll one-measure editor" src="/tabota/roll/?demo=measure" loading="lazy"></iframe></template>
+    </div>
+  </section>
 </article>
 <article id="work-cytophone" tabindex="-1" class="work-entry" data-labs="">
   <header class="work-head">
     <h3 id="cytophone-title">Cytophones <span class="year">2026</span></h3>
-    <p class="credit">Seven browser instruments in which a two-dimensional physics simulation drives the sound</p>
+    <p class="credit">Seven instruments played through touch and environmental data</p>
   </header>
   <div class="work-top">
     <div class="collage">
@@ -136,30 +145,36 @@
     </div>
     <div class="work-copy">
       <ul class="work-summary">
-        <li>In <a href="https://xyhtamura.github.io/cytophone/" rel="noopener noreferrer" target="_blank">Cytophones</a>, the player, the simulation, and environmental readings all shape the sound.</li>
-        <li><a href="https://xyhtamura.github.io/cytophone/cytophone-seismocyte.html" rel="noopener noreferrer" target="_blank">Seismocyte</a> cells scrape when a quake is detected at a location you choose.</li>
-        <li><a href="https://xyhtamura.github.io/cytophone/cytophone-stomata.html" rel="noopener noreferrer" target="_blank">Stomata</a> breathes with humidity and temperature. Wave height shapes <a href="https://xyhtamura.github.io/cytophone/cytophone-halocline.html" rel="noopener noreferrer" target="_blank">Halocline</a>.</li>
+        <li>I built seven <a href="https://xyhtamura.github.io/cytophone/" rel="noopener noreferrer" target="_blank">Cytophones</a>, instruments you can play by moving cells on a screen. Left alone, the cells keep moving and make drum sounds, metallic tones, and scrapes.</li>
+        <li>Some instruments also respond to conditions outside the browser. In <a href="https://xyhtamura.github.io/cytophone/cytophone-seismocyte.html" rel="noopener noreferrer" target="_blank">Seismocyte</a>, you choose a location. When a quake registers there, the cells shift and scrape against one another.</li>
+        <li><a href="https://xyhtamura.github.io/cytophone/cytophone-stomata.html" rel="noopener noreferrer" target="_blank">Stomata</a> takes its breathing rhythm from the weather. Humidity and temperature change how deeply and how often it breathes. <a href="https://xyhtamura.github.io/cytophone/cytophone-halocline.html" rel="noopener noreferrer" target="_blank">Halocline</a> responds to wave height.</li>
       </ul>
     </div>
   </div>
   <div class="talkie">
-      <video aria-labelledby="cytophone-title" controls playsinline preload="none" width="1280" height="720" poster="media/stills/cytophone1.jpg" src="section-cuts/cytophone.mp4">
+      <video aria-labelledby="cytophone-title" controls playsinline preload="none" width="1280" height="720" poster="media/stills/posters/cytophone.jpg" src="section-cuts/cytophone.mp4">
         <track kind="captions" srclang="en" label="English" src="section-cuts/cytophone.vtt" default>
       </video>
   </div>
-  <details class="works-disclosure instrument-demo" id="cytophones-demo" name="instrument-demo">
-        <summary><h4>Play Cytophones in duet</h4></summary>
-        <div class="demo-content">
-          <a href="./cytophones-demo/" target="_blank" rel="noopener">Open Cytophones in a new tab</a>
-          <div class="demo-mount"></div>
-          <template><iframe src="./cytophones-demo/" title="Cytophones in duet"></iframe></template>
-        </div>
-      </details>
+  <section class="demo-box" id="cytophones-demo" aria-labelledby="cytophones-demo-title">
+    <header class="demo-bar">
+      <h4 id="cytophones-demo-title">Play Cytophones in duet</h4>
+      <a href="./cytophones-demo/" target="_blank" rel="noopener">Open Cytophones in a new tab</a>
+      <span class="demo-controls" hidden>
+        <button type="button" class="demo-full">Full screen</button>
+        <button type="button" class="demo-close" aria-label="Close Cytophones in duet">×</button>
+      </span>
+    </header>
+    <div class="demo-stage">
+      <button type="button" class="demo-load">Load Cytophones in duet</button>
+      <template><iframe src="./cytophones-demo/" title="Cytophones in duet"></iframe></template>
+    </div>
+  </section>
 </article>
 <article id="work-eosforos" tabindex="-1" class="work-entry" data-labs="">
   <header class="work-head">
     <h3 id="eosforos-title">Eosforos <span class="year">2025–2026</span></h3>
-    <p class="credit">Three-track release as xyhtochrome · Saronay, Kulintang, and Tambi by Tusa Montes · live audiovisual performance for Diana Aviado’s Kaos Magick · “Theia” selected for The Wrong Eclipse</p>
+    <p class="credit">An electronic EP and the tools I built to perform it live</p>
   </header>
   <div class="work-top">
     <div class="collage">
@@ -177,31 +192,37 @@
     </div>
     <div class="work-copy">
       <ul class="work-summary">
-        <li>I built the <a href="https://xyhtochrome.bandcamp.com/album/eosforos" rel="noopener noreferrer" target="_blank">Eosforos</a> tools for the EP and my live performance at <em>Kaos Magick</em>.</li>
-        <li><a href="https://xyhtamura.github.io/roil/" rel="noopener noreferrer" target="_blank">Roil</a>’s unstable oscillator plays alongside field recordings and Philippine instruments played by Tusa Montes.</li>
-        <li><a href="https://xyhtamura.github.io/hadeanflare/" rel="noopener noreferrer" target="_blank">Hadean Flare</a> turns sound into a flowing sun. I developed its flow model into <a href="https://xyhtamura.github.io/benzaiten/" rel="noopener noreferrer" target="_blank">Benzaiten</a>.</li>
-        <li><a href="https://xyhtamura.github.io/antemelos/" rel="noopener noreferrer" target="_blank">Antemelos</a> generated the vocal lines for “Theia,” with controls for melodic leaps and breaths.</li>
+        <li><a href="https://xyhtochrome.bandcamp.com/album/eosforos" rel="noopener noreferrer" target="_blank">Eosforos</a> is a three-track EP I released as xyhtochrome and performed live for Diana Aviado’s exhibition <em>Kaos Magick</em>. I played a solar deity and built the instruments and visuals for the performance.</li>
+        <li><a href="https://xyhtamura.github.io/roil/" rel="noopener noreferrer" target="_blank">Roil</a> uses noise to make a single oscillator waver in pitch, timbre, and volume. On the EP it plays alongside recordings of boiling landscapes and Tusa Montes on saronay, kulintang, and tambi.</li>
+        <li>For the live visuals, I used <a href="https://xyhtamura.github.io/hadeanflare/" rel="noopener noreferrer" target="_blank">Hadean Flare</a> to make the surface of a sun flow in response to the music. I later used the same fluid model in <a href="https://xyhtamura.github.io/benzaiten/" rel="noopener noreferrer" target="_blank">Benzaiten</a>, a video synthesizer.</li>
+        <li>I wrote the vocal lines for “Theia” with <a href="https://xyhtamura.github.io/antemelos/" rel="noopener noreferrer" target="_blank">Antemelos</a>. It generates melodies without a fixed tuning, but lets me set how far a voice can leap and where the singer can breathe. The Wrong Eclipse selected the piece.</li>
       </ul>
     </div>
   </div>
   <div class="talkie">
-      <video aria-labelledby="eosforos-title" controls playsinline preload="none" width="1280" height="720" poster="media/stills/eosforos.jpg" src="section-cuts/eosforos.mp4">
+      <video aria-labelledby="eosforos-title" controls playsinline preload="none" width="1280" height="720" poster="media/stills/posters/eosforos.jpg" src="section-cuts/eosforos.mp4">
         <track kind="captions" srclang="en" label="English" src="section-cuts/eosforos.vtt" default>
       </video>
   </div>
-  <details class="works-disclosure instrument-demo" id="roil-demo" name="instrument-demo">
-        <summary><h4>Play Roil × Hadean Flare</h4></summary>
-        <div class="demo-content">
-          <a href="./roil-demo/" target="_blank" rel="noopener">Open Roil in a new tab</a>
-          <div class="demo-mount"></div>
-          <template><iframe src="./roil-demo/" title="Roil × Hadean Flare"></iframe></template>
-        </div>
-      </details>
+  <section class="demo-box" id="roil-demo" aria-labelledby="roil-demo-title">
+    <header class="demo-bar">
+      <h4 id="roil-demo-title">Play Roil × Hadean Flare</h4>
+      <a href="./roil-demo/" target="_blank" rel="noopener">Open Roil in a new tab</a>
+      <span class="demo-controls" hidden>
+        <button type="button" class="demo-full">Full screen</button>
+        <button type="button" class="demo-close" aria-label="Close Roil × Hadean Flare">×</button>
+      </span>
+    </header>
+    <div class="demo-stage">
+      <button type="button" class="demo-load">Load Roil × Hadean Flare</button>
+      <template><iframe src="./roil-demo/" title="Roil × Hadean Flare"></iframe></template>
+    </div>
+  </section>
 </article>
 <article id="work-hindcasts" tabindex="-1" class="work-entry" data-labs="">
   <header class="work-head">
     <h3 id="hindcasts-title">Hindcasts and DHuenut <span class="year">2025–2026→</span></h3>
-    <p class="credit">Offline audio and video tools that process a whole file at once · color tools that remap or pull hues</p>
+    <p class="credit">Offline effects for sound, video, and color</p>
   </header>
   <div class="work-top">
     <div class="collage">
@@ -218,77 +239,42 @@
     </div>
     <div class="work-copy">
       <ul class="work-summary">
-        <li><a href="https://xyhtamura.github.io/hindcasts/" rel="noopener noreferrer" target="_blank">Hindcasts</a> works with the whole recording. <a href="https://xyhtamura.github.io/hindcasts/sounder/" rel="noopener noreferrer" target="_blank">Sounder</a> uses its level distribution to adjust the volume.</li>
-        <li><a href="https://xyhtamura.github.io/hindcasts/metachamber/" rel="noopener noreferrer" target="_blank">Metachamber</a> and <a href="https://xyhtamura.github.io/hindcasts/pythia/" rel="noopener noreferrer" target="_blank">Pythia</a> let reverb and delay lead into a sound. <a href="https://xyhtamura.github.io/hindcasts/prolepsis/" rel="noopener noreferrer" target="_blank">ProLepsis</a> blurs video backward or forward.</li>
-        <li><a href="https://xyhtamura.github.io/hindcasts/horn-of-plenty/" rel="noopener noreferrer" target="_blank">Horn of Plenty</a> turns uneven sound into an even texture. <a href="https://xyhtamura.github.io/hindcasts/remanence/" rel="noopener noreferrer" target="_blank">Remanence</a> models tape wear and print-through.</li>
-        <li><a href="https://xyhtamura.github.io/dhuenut/" rel="noopener noreferrer" target="_blank">DHuenut</a> remaps hues on a torus. <a href="https://xyhtamura.github.io/gahuema/" rel="noopener noreferrer" target="_blank">GaHueMa</a> attracts or repels hues around a chosen color.</li>
+        <li><a href="https://xyhtamura.github.io/hindcasts/" rel="noopener noreferrer" target="_blank">Hindcasts</a> is a set of offline audio and video effects. <a href="https://xyhtamura.github.io/hindcasts/sounder/" rel="noopener noreferrer" target="_blank">Sounder</a> measures how often each volume level occurs across a recording, so I can adjust the levels with a curve much as I would adjust tones in a photograph.</li>
+        <li>With <a href="https://xyhtamura.github.io/hindcasts/metachamber/" rel="noopener noreferrer" target="_blank">Metachamber</a> and <a href="https://xyhtamura.github.io/hindcasts/pythia/" rel="noopener noreferrer" target="_blank">Pythia</a>, I can shape a reverb or a delay so you hear it build up before the next note begins. <a href="https://xyhtamura.github.io/hindcasts/prolepsis/" rel="noopener noreferrer" target="_blank">ProLepsis</a> uses movement between video frames to blur an image forward or backward in time.</li>
+        <li><a href="https://xyhtamura.github.io/hindcasts/horn-of-plenty/" rel="noopener noreferrer" target="_blank">Horn of Plenty</a> takes a recording that changes over time and turns it into a steady sound texture. <a href="https://xyhtamura.github.io/hindcasts/remanence/" rel="noopener noreferrer" target="_blank">Remanence</a> simulates magnetic tape wearing down and leaving a faint imprint on the next layer of tape.</li>
+        <li><a href="https://xyhtamura.github.io/dhuenut/" rel="noopener noreferrer" target="_blank">DHuenut</a> arranges hues on the surface of a torus so I can remap them. In <a href="https://xyhtamura.github.io/gahuema/" rel="noopener noreferrer" target="_blank">GaHueMa</a>, I pick a color and pull nearby hues toward it or push them away.</li>
       </ul>
     </div>
   </div>
   <div class="talkie">
-      <video aria-labelledby="hindcasts-title" controls playsinline preload="none" width="1280" height="720" poster="media/stills/hindcasts.jpg" src="section-cuts/hindcasts.mp4">
+      <video aria-labelledby="hindcasts-title" controls playsinline preload="none" width="1280" height="720" poster="media/stills/posters/hindcasts.jpg" src="section-cuts/hindcasts.mp4">
         <track kind="captions" srclang="en" label="English" src="section-cuts/hindcasts.vtt" default>
       </video>
   </div>
-  <details class="works-disclosure instrument-demo" id="metachamber-demo" name="instrument-demo">
-    <summary><h4>Try Metachamber</h4></summary>
-    <div class="demo-content">
+  <section class="demo-box" id="metachamber-demo" aria-labelledby="metachamber-demo-title">
+    <header class="demo-bar">
+      <h4 id="metachamber-demo-title">Try Metachamber</h4>
       <a href="./metachamber-demo/" target="_blank" rel="noopener">Open Metachamber in a new tab</a>
-      <div class="demo-mount"></div>
+      <span class="demo-controls" hidden>
+        <button type="button" class="demo-full">Full screen</button>
+        <button type="button" class="demo-close" aria-label="Close Metachamber">×</button>
+      </span>
+    </header>
+    <div class="demo-stage">
+      <button type="button" class="demo-load">Load Metachamber</button>
       <template><iframe src="./metachamber-demo/" title="Metachamber, with a recorded voice"></iframe></template>
     </div>
-  </details>
+  </section>
 </article>
 </section><section class="selection" id="labs"><h2 id="lab-heading">Works by lab</h2><fieldset class="lab-switch" aria-labelledby="lab-heading">
 <label><input type="radio" name="lab" value="opera" checked> Opera of the Future</label>
 <label><input type="radio" name="lab" value="sketch" > Future Sketches</label>
 <label><input type="radio" name="lab" value="responsive" > Responsive Environments</label>
 </fieldset>
-<article id="work-anexacta-physa" tabindex="-1" class="work-entry" data-labs="opera responsive">
-  <header class="work-head">
-    <h3 id="anexacta-physa-title">Anexacta and Physa <span class="year">2026→</span></h3>
-    <p class="credit">Browser instruments that turn mathematical and physical models into playable sound synthesizers</p>
-  </header>
-  <div class="work-top">
-    <div class="collage">
-      <!-- collage:anexacta-physa -->
-      <div class="collage-row">
-        <a class="slot" href="media/collage/anexacta-aliquoto.jpg" style="--ar:1.4306"><img src="media/collage/anexacta-aliquoto.jpg" width="1010" height="706" loading="lazy" alt="Aliquoto partial editor"></a>
-        <a class="slot" href="media/collage/anexacta-cella.jpg" style="--ar:1.4165"><img src="media/collage/anexacta-cella.jpg" width="1010" height="713" loading="lazy" alt="Cella resonator editor"></a>
-      </div>
-      <div class="collage-row">
-        <a class="slot" href="media/collage/anexacta-moire.jpg" style="--ar:1.3333"><img src="media/collage/anexacta-moire.jpg" width="1200" height="900" loading="lazy" alt="Moiré modulation synthesizer"></a>
-        <a class="slot" href="media/collage/anexacta-physa.jpg" style="--ar:1.3333"><img src="media/collage/anexacta-physa.jpg" width="1200" height="900" loading="lazy" alt="Physa memristive synthesizer"></a>
-        <a class="slot" href="media/collage/anexacta-biomemristor.jpg" style="--ar:0.7069"><img src="media/collage/anexacta-biomemristor.jpg" width="1131" height="1600" loading="lazy" alt="First page of the extended abstract Biomemristor as Instrument"></a>
-      </div>
-      <!-- /collage -->
-    </div>
-    <div class="work-copy">
-      <ul class="work-summary">
-        <li>In <a href="https://xyhtamura.github.io/anexacta/" rel="noopener noreferrer" target="_blank">Anexacta</a>, I write timbre as mathematics. <a href="https://xyhtamura.github.io/anexacta/aliquoto/" rel="noopener noreferrer" target="_blank">Aliquoto</a> gives me control over each sine wave.</li>
-        <li><a href="https://xyhtamura.github.io/anexacta/cella/" rel="noopener noreferrer" target="_blank">Cella</a> lets an input sound excite selected frequencies. <a href="https://xyhtamura.github.io/anexacta/moire/" rel="noopener noreferrer" target="_blank">Moiré</a> uses the same notation for FM synthesis.</li>
-        <li><a href="https://xyhtamura.github.io/physa/" rel="noopener noreferrer" target="_blank">Physa</a> grew out of <a href="https://xyhtamura.github.io/#biomemristor-as-instrument" rel="noopener noreferrer" target="_blank">Biomemristor as Instrument</a>. I can pass a voice through a simulated memristor to make echoes.</li>
-      </ul>
-    </div>
-  </div>
-  <div class="talkie">
-      <video aria-labelledby="anexacta-physa-title" controls playsinline preload="none" width="1280" height="720" poster="media/stills/anexacta.jpg" src="section-cuts/anexacta-physa.mp4">
-        <track kind="captions" srclang="en" label="English" src="section-cuts/anexacta-physa.vtt" default>
-      </video>
-  </div>
-  <details class="works-disclosure instrument-demo" id="physa-demo" name="instrument-demo">
-    <summary><h4>Try Physa</h4></summary>
-    <div class="demo-content">
-      <a href="./physa-demo/" target="_blank" rel="noopener">Open Physa in a new tab</a>
-      <div class="demo-mount"></div>
-      <template><iframe src="./physa-demo/" title="Physa, with a recorded voice"></iframe></template>
-    </div>
-  </details>
-</article>
 <article id="work-singer-songwriter" tabindex="-1" class="work-entry" data-labs="opera">
   <header class="work-head">
     <h3 id="singer-songwriter-title">Singing and songwriting</h3>
-    <p class="credit">Songwriting, vocal performance, synthesizer programming, and musical theater</p>
+    <p class="credit">Songs from a childhood musical and my experimental pop recordings</p>
   </header>
   <div class="work-top">
     <div class="collage">
@@ -306,121 +292,72 @@
     </div>
     <div class="work-copy">
       <ul class="work-summary">
-        <li>I wrote and performed the songs in <a href="https://xyhtamura.github.io/the-magic-staff/" rel="noopener noreferrer" target="_blank">The Magic Staff</a> as a child. The play was staged in 1999.</li>
-        <li>In <strong>experimental pop</strong> I work with odd meter, odd harmony, and the studio as an instrument.</li>
-        <li>In <strong>“Lie”</strong> I stacked and granulated harps. In <strong>“Know Me Do”</strong> the kick drums scoop and dip in pitch.</li>
-        <li><strong>“Aso nga Tin-aw”</strong> pairs humming with a sound between guitar, harp, and jaw harp.</li>
+        <li>I wrote and performed all the songs in <a href="https://xyhtamura.github.io/the-magic-staff/" rel="noopener noreferrer" target="_blank">The Magic Staff</a>, a play staged in 1999 when I was a child.</li>
+        <li>Most of my songwriting is <strong>experimental pop</strong>. I’m interested in how a listener finds the groove of a song in an unfamiliar meter, and how I can change the character of an acoustic instrument in the studio.</li>
+        <li>For <strong>“Lie,”</strong> I layered harp recordings and broke them into grains to get the sound of a thousand harps playing together. In <strong>“Know Me Do,”</strong> I pitched the kick drums so you can hear each hit scoop and dip.</li>
+        <li>I hummed <strong>“Aso nga Tin-aw”</strong> for a Filipino documentary. For the accompaniment I wanted a sound somewhere between a guitar, a harp, and a kubing, a bamboo jaw harp.</li>
       </ul>
     </div>
   </div>
   <div class="talkie">
-      <video aria-labelledby="singer-songwriter-title" controls playsinline preload="none" width="1280" height="720" poster="media/stills/07-the-magic-staff-finale.jpg" src="section-cuts/singer-songwriter.mp4">
+      <video aria-labelledby="singer-songwriter-title" controls playsinline preload="none" width="1280" height="720" poster="media/stills/posters/singer-songwriter.jpg" src="section-cuts/singer-songwriter.mp4">
         <track kind="captions" srclang="en" label="English" src="section-cuts/singer-songwriter.vtt" default>
       </video>
   </div>
-  <div class="playlist"><h4>Playlist</h4><div class="track-strip">
-<button id="prev" aria-label="Previous track">‹</button>
-<select id="tracks" aria-label="Choose a track">
-<option value="lie" data-note="Layered and granulated harps." data-url="https://open.spotify.com/track/1QSHkAgIfYG2NDYEK414pO">Lie</option>
-<option value="know-me-do" data-note="Listen for the pitch scoop in the kick drum." data-url="https://open.spotify.com/track/6CpZBkguOp7756rLKl9a1m">Know Me Do</option>
-<option value="aso-nga-tin-aw" data-note="Humming with a timbre between guitar, harp, and jaw harp.">Aso nga Tin-aw</option>
-<option value="the-map" data-note="From the 1999 stage recording." data-url="https://xyhtamura.github.io/the-magic-staff/">The Map · The Magic Staff</option>
-</select><button id="next" aria-label="Next track">›</button></div>
-<p id="song-note" aria-live="polite"></p><audio controls preload="none" aria-label="Selected song"></audio>
-<a id="song-link">Release or archive ↗</a></div>
-</article>
-<article id="work-sgueltch" tabindex="-1" class="work-entry" data-labs="sketch">
-  <header class="work-head">
-    <h3 id="sgueltch-title">Sgueltch <span class="year">2025–2026</span></h3>
-    <p class="credit">Browser tools for image sorting, type distortion, color, and media corruption</p>
-  </header>
-  <div class="work-top">
-    <div class="collage">
-      <!-- collage:sgueltch -->
-      <div class="collage-row">
-        <a class="slot" href="media/collage/sgueltch-lesions.jpg" style="--ar:1.0000"><img src="media/collage/sgueltch-lesions.jpg" width="400" height="400" loading="lazy" alt="Pixel Lesions spreading over a portrait"></a>
-        <a class="slot" href="media/collage/sgueltch-colorclot.jpg" style="--ar:2.2857"><img src="media/collage/sgueltch-colorclot.jpg" width="960" height="420" loading="lazy" alt="A ColorClotter texture around a pale disc"></a>
+  <div class="playlist" aria-labelledby="playlist-title">
+    <h4 id="playlist-title">Playlist</h4>
+    <div class="deck">
+      <div class="deck-art"></div>
+      <div class="deck-head">
+        <p class="deck-title" id="song-title" aria-live="polite"></p>
+        <p class="deck-album" id="song-album"></p>
+        <p id="song-note"></p>
+        <a id="song-link" target="_blank" rel="noopener noreferrer">Release or archive ↗</a>
       </div>
-      <div class="collage-row">
-        <a class="slot" href="media/collage/sgueltch-ooid.jpg" style="--ar:1.3333"><img src="media/collage/sgueltch-ooid.jpg" width="1200" height="900" loading="lazy" alt="Ooid codec with a picture stored as Gaussian splats"></a>
-        <a class="slot" href="media/collage/sgueltch-scute.jpg" style="--ar:1.3333"><img src="media/collage/sgueltch-scute.jpg" width="1200" height="900" loading="lazy" alt="Scute codec with a picture stored as scales"></a>
-        <a class="slot" href="media/collage/sgueltch-typebojangler.jpg" style="--ar:1.3333"><img src="media/collage/sgueltch-typebojangler.jpg" width="1200" height="900" loading="lazy" alt="TypeBojangler with the words You wouldn’t steal a type"></a>
+      <div class="deck-controls">
+        <button type="button" class="deck-step" id="prev" aria-label="Previous track"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 4.5v11M16 4.8 7.4 10 16 15.2Z"/></svg></button>
+        <button type="button" class="deck-play" id="play" aria-label="Play"><svg viewBox="0 0 20 20" aria-hidden="true"><path class="icon-play" d="M6.2 3.9 16.4 10 6.2 16.1Z"/><path class="icon-pause" d="M5.6 4h3.1v12H5.6ZM11.3 4h3.1v12h-3.1Z"/></svg></button>
+        <button type="button" class="deck-step" id="next" aria-label="Next track"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M15 4.5v11M4 4.8 12.6 10 4 15.2Z"/></svg></button>
+        <p class="deck-time"><span id="song-now">0:00</span> / <span id="song-length">0:00</span></p>
       </div>
-      <!-- /collage -->
+      <div class="wave">
+        <svg class="wave-base" viewBox="0 0 1000 100" preserveAspectRatio="none" aria-hidden="true"><path/></svg>
+        <svg class="wave-played" viewBox="0 0 1000 100" preserveAspectRatio="none" aria-hidden="true"><path/></svg>
+        <input type="range" id="seek" min="0" max="1000" step="1" value="0" aria-label="Position in track">
+      </div>
     </div>
-    <div class="work-copy">
-      <ul class="work-summary">
-        <li><a href="https://xyhtamura.github.io/sgueltch/" rel="noopener noreferrer" target="_blank">Sgueltch</a> began with a question about digital rot. In <a href="https://xyhtamura.github.io/sgueltch/pixel-lesions/" rel="noopener noreferrer" target="_blank">Pixel Lesions</a>, sorting spreads from a spot you pick on a photograph.</li>
-        <li><a href="https://xyhtamura.github.io/sgueltch/goopCodecs/" rel="noopener noreferrer" target="_blank">goopCodecs</a> changes the shapes corruption produces. Ooid stores Gaussian splats. Scute stores scales.</li>
-        <li><a href="https://xyhtamura.github.io/sgueltch/typebojangler/" rel="noopener noreferrer" target="_blank">TypeBojangler</a> varies letter size and rotation. <a href="https://xyhtamura.github.io/sgueltch/colorclotter/" rel="noopener noreferrer" target="_blank">ColorClotter</a> limits colors on a noisy surface.</li>
-      </ul>
-    </div>
+    <audio preload="none"></audio>
   </div>
-  <div class="talkie">
-      <video aria-labelledby="sgueltch-title" controls playsinline preload="none" width="1280" height="720" poster="media/stills/sgueltch.jpg" src="section-cuts/sgueltch.mp4">
-        <track kind="captions" srclang="en" label="English" src="section-cuts/sgueltch.vtt" default>
-      </video>
+  <div class="tracks" aria-label="Tracks">
+<!-- songs -->
+<ol class="track-list">
+<li><a class="track" href="media/music/lie.mp3" data-slug="lie" data-duration="88.85" data-note="Layered and granulated harps." data-url="https://open.spotify.com/track/1QSHkAgIfYG2NDYEK414pO"><span class="track-art"><img src="media/music/covers/lie.jpg" width="500" height="500" loading="lazy" alt=""></span><span class="track-name">Lie</span><span class="track-time">1:29</span></a></li>
+<li><a class="track" href="media/music/know-me-do.mp3" data-slug="know-me-do" data-duration="67.00" data-note="Listen for the pitch scoop in the kick drum." data-url="https://open.spotify.com/track/6CpZBkguOp7756rLKl9a1m"><span class="track-art"><img src="media/music/covers/know-me-do.jpg" width="500" height="500" loading="lazy" alt=""></span><span class="track-name">Know Me Do</span><span class="track-time">1:07</span></a></li>
+<li><a class="track" href="media/music/aso-nga-tin-aw.mp3" data-slug="aso-nga-tin-aw" data-duration="360.36" data-note="Humming with a timbre between guitar, harp, and jaw harp."><span class="track-art"><span class="gradient-art" style="--g1:168;--g2:312;--g3:52"></span></span><span class="track-name">Aso nga Tin-aw</span><span class="track-time">6:00</span></a></li>
+<li><a class="track" href="media/music/i-could-begin-wanting.mp3" data-slug="i-could-begin-wanting" data-duration="218.25"><span class="track-art"><img src="media/music/covers/i-could-begin-wanting.jpg" width="500" height="500" loading="lazy" alt=""></span><span class="track-name">I Could Begin Wanting</span><span class="track-album">Desiderata</span><span class="track-time">3:38</span></a></li>
+<li><a class="track" href="media/music/aloe-vera.mp3" data-slug="aloe-vera" data-duration="217.24"><span class="track-art"><img src="media/music/covers/aloe-vera.jpg" width="500" height="500" loading="lazy" alt=""></span><span class="track-name">Aloe Vera</span><span class="track-album">Aftergreen</span><span class="track-time">3:37</span></a></li>
+<li><a class="track" href="media/music/as-soon-as-i-am-naked.mp3" data-slug="as-soon-as-i-am-naked" data-duration="265.04"><span class="track-art"><img src="media/music/covers/as-soon-as-i-am-naked.jpg" width="500" height="500" loading="lazy" alt=""></span><span class="track-name">As Soon As I Am Naked</span><span class="track-time">4:25</span></a></li>
+<li><a class="track" href="media/music/dawn.mp3" data-slug="dawn" data-duration="304.27"><span class="track-art"><img src="media/music/covers/dawn.jpg" width="500" height="500" loading="lazy" alt=""></span><span class="track-name">Dawn</span><span class="track-time">5:04</span></a></li>
+<li><a class="track" href="media/music/palmistry.mp3" data-slug="palmistry" data-duration="133.53"><span class="track-art"><span class="gradient-art" style="--g1:336;--g2:88;--g3:206"></span></span><span class="track-name">Palmistry</span><span class="track-time">2:14</span></a></li>
+<li><a class="track" href="media/music/sail.mp3" data-slug="sail" data-duration="170.41"><span class="track-art"><span class="gradient-art" style="--g1:196;--g2:24;--g3:272"></span></span><span class="track-name">Sail</span><span class="track-time">2:50</span></a></li>
+<li><a class="track" href="media/music/all-of-this.mp3" data-slug="all-of-this" data-duration="240.05"><span class="track-art"><span class="gradient-art" style="--g1:48;--g2:246;--g3:150"></span></span><span class="track-name">All of This</span><span class="track-time">4:00</span></a></li>
+<li><a class="track" href="media/music/fire-in-the-head.mp3" data-slug="fire-in-the-head" data-duration="269.22"><span class="track-art"><img src="media/music/covers/fire-in-the-head.jpg" width="500" height="500" loading="lazy" alt=""></span><span class="track-name">Fire in the Head</span><span class="track-time">4:29</span></a></li>
+<li><a class="track" href="media/music/hyacinth.mp3" data-slug="hyacinth" data-duration="102.94"><span class="track-art"><img src="media/music/covers/hyacinth.jpg" width="500" height="500" loading="lazy" alt=""></span><span class="track-name">Hyacinth</span><span class="track-time">1:43</span></a></li>
+<li><a class="track" href="media/music/lupad.mp3" data-slug="lupad" data-duration="206.03"><span class="track-art"><img src="media/music/covers/lupad.jpg" width="500" height="500" loading="lazy" alt=""></span><span class="track-name">Lupad</span><span class="track-time">3:26</span></a></li>
+<li><a class="track" href="media/music/perihelion.mp3" data-slug="perihelion" data-duration="295.94"><span class="track-art"><img src="media/music/covers/perihelion.jpg" width="500" height="500" loading="lazy" alt=""></span><span class="track-name">Perihelion</span><span class="track-time">4:56</span></a></li>
+<li><a class="track" href="media/music/pin.mp3" data-slug="pin" data-duration="310.61"><span class="track-art"><img src="media/music/covers/pin.jpg" width="500" height="500" loading="lazy" alt=""></span><span class="track-name">Pin</span><span class="track-time">5:11</span></a></li>
+<li><a class="track" href="media/music/sunstroke.mp3" data-slug="sunstroke" data-duration="330.07"><span class="track-art"><img src="media/music/covers/sunstroke.jpg" width="500" height="500" loading="lazy" alt=""></span><span class="track-name">Sunstroke</span><span class="track-time">5:30</span></a></li>
+<li><a class="track" href="media/music/the-woven.mp3" data-slug="the-woven" data-duration="286.59"><span class="track-art"><img src="media/music/covers/the-woven.jpg" width="500" height="500" loading="lazy" alt=""></span><span class="track-name">The Woven</span><span class="track-time">4:47</span></a></li>
+<li><a class="track" href="media/music/pt-01.mp3" data-slug="pt-01" data-duration="62.29"><span class="track-art"><img src="media/music/covers/pt-01.jpg" width="500" height="500" loading="lazy" alt=""></span><span class="track-name">PT-01</span><span class="track-time">1:02</span></a></li>
+<li><a class="track" href="media/music/the-map.mp3" data-slug="the-map" data-duration="73.51" data-note="From the 1999 stage recording." data-url="https://xyhtamura.github.io/the-magic-staff/"><span class="track-art"><span class="gradient-art" style="--g1:94;--g2:330;--g3:18"></span></span><span class="track-name">The Map</span><span class="track-album">The Magic Staff · 1999</span><span class="track-time">1:14</span></a></li>
+</ol>
+<!-- /songs -->
   </div>
-  <details class="works-disclosure instrument-demo" name="instrument-demo">
-    <summary><h4>Try Pixel Lesions</h4></summary>
-    <div class="demo-content">
-      <a href="/sgueltch/pixel-lesions/" target="_blank" rel="noopener">Open Pixel Lesions in a new tab</a>
-      <div class="demo-mount"></div>
-      <template><iframe src="/sgueltch/pixel-lesions/" title="Pixel Lesions"></iframe></template>
-    </div>
-  </details>
-</article>
-<article id="work-e-lit" tabindex="-1" class="work-entry" data-labs="sketch">
-  <header class="work-head">
-    <h3 id="e-lit-title">Electronic literature and textual computation</h3>
-    <p class="credit">Interactive hypertext, computational poems, and writing with language models</p>
-  </header>
-  <div class="work-top">
-    <div class="collage">
-      <!-- collage:e-lit -->
-      <div class="collage-row">
-        <a class="slot" href="media/collage/elit-shore.jpg" style="--ar:1.4706"><img src="media/collage/elit-shore.jpg" width="625" height="425" loading="lazy" alt="The Of Another Shore panorama with objects on its ground"></a>
-        <a class="slot" href="media/collage/elit-metalloids.jpg" style="--ar:0.6865"><img src="media/collage/elit-metalloids.jpg" width="438" height="638" loading="lazy" alt="Table of Metalloids contents"></a>
-      </div>
-      <div class="collage-row">
-        <a class="slot" href="media/collage/elit-cybernetic.jpg" style="--ar:1.2839"><img src="media/collage/elit-cybernetic.jpg" width="995" height="775" loading="lazy" alt="A page of Cybernetic Inquiry"></a>
-        <a class="slot" href="media/collage/elit-plasticoid.jpg" style="--ar:1.0104"><img src="media/collage/elit-plasticoid.jpg" width="389" height="385" loading="lazy" alt="A Plasticoid collage poem"></a>
-        <a class="slot" href="media/collage/elit-world.jpg" style="--ar:1.0776"><img src="media/collage/elit-world.jpg" width="458" height="425" loading="lazy" alt="the world, letters around a planet"></a>
-      </div>
-      <div class="collage-row">
-        <a class="slot" href="media/collage/elit-videopoem.jpg" style="--ar:1.2981"><img src="media/collage/elit-videopoem.jpg" width="553" height="426" loading="lazy" alt="A videopoem still with the word by over an egg"></a>
-        <a class="slot" href="media/collage/elit-same-time.jpg" style="--ar:1.7778"><img src="media/collage/elit-same-time.jpg" width="1200" height="675" loading="lazy" alt="Same Time Tomorrow with rows of kana"></a>
-      </div>
-      <!-- /collage -->
-    </div>
-    <div class="work-copy">
-      <ul class="work-summary">
-        <li><a href="https://xyhtamura.github.io/of-another-shore/" rel="noopener noreferrer" target="_blank">Of Another Shore</a>, my hypertext thesis, uses movement, sound, and nonlinear reading to explore the self across time.</li>
-        <li><a href="https://xyhtamura.github.io/table-of-metalloids/" rel="noopener noreferrer" target="_blank">Table of Metalloids</a> organizes a collection by chemical element. In <a href="https://xyhtamura.github.io/plasticoid/" rel="noopener noreferrer" target="_blank">Plasticoid</a>, hovering over a word reveals its source.</li>
-        <li><a href="https://xyhtamura.github.io/cybernetic-inquiry/" rel="noopener noreferrer" target="_blank">Cybernetic Inquiry</a> treats early language models as co-authors of a mock academic text.</li>
-        <li>In <a href="https://xyhtamura.github.io/of-another-shore/theworld/index.html" rel="noopener noreferrer" target="_blank">the world</a>, letters drift apart. In <a href="https://xyhtamura.github.io/17/same-time-tomorrow/" rel="noopener noreferrer" target="_blank">Same Time Tomorrow</a>, a clock stacks kana using prime numbers.</li>
-        <li>I also make videopoems, web art, and <a href="https://xyhtamura.github.io/fonts/" rel="noopener noreferrer" target="_blank">fonts</a>.</li>
-      </ul>
-    </div>
-  </div>
-  <div class="talkie">
-      <video aria-labelledby="e-lit-title" controls playsinline preload="none" width="1280" height="720" poster="media/stills/of-another-shore.jpg" src="section-cuts/e-lit.mp4">
-        <track kind="captions" srclang="en" label="English" src="section-cuts/e-lit.vtt" default>
-      </video>
-  </div>
-  <details class="works-disclosure instrument-demo" name="instrument-demo">
-    <summary><h4>Read the world</h4></summary>
-    <div class="demo-content">
-      <a href="/of-another-shore/theworld/index.html" target="_blank" rel="noopener">Open the world in a new tab</a>
-      <div class="demo-mount"></div>
-      <template><iframe src="/of-another-shore/theworld/index.html" title="the world"></iframe></template>
-    </div>
-  </details>
 </article>
 <article id="work-gliese" tabindex="-1" class="work-entry" data-labs="responsive">
   <header class="work-head">
     <h3 id="gliese-title">Gliese and The Unbounded Organ <span class="year">2025–2026</span></h3>
-    <p class="credit">A multi-tap delay and reverb that derives its taps from sound rays traced through a model atmosphere · a physical-modeling organ with no limit on pipe length</p>
+    <p class="credit">An echo simulator and an organ with pipes of any length</p>
   </header>
   <div class="work-top">
     <div class="collage">
@@ -438,25 +375,181 @@
     </div>
     <div class="work-copy">
       <ul class="work-summary">
-        <li><a href="https://xyhtamura.github.io/gliese/" rel="noopener noreferrer" target="_blank">Gliese</a> turns sound paths from my <a href="https://xyhtamura.github.io/gliese/application%20of%20the%20lagrangian%20thesis.pdf" rel="noopener noreferrer" target="_blank">physics thesis</a> into delay and reverb. I wanted to hear the ocean’s long-range sound channel.</li>
-        <li><a href="https://xyhtamura.github.io/unbounded-organ/" rel="noopener noreferrer" target="_blank">The Unbounded Organ</a> simulates pipes from 8.575 mm to 40,075 km long.</li>
-        <li><a href="https://xyhtamura.github.io/blog/radial-poetics-planets-stars.html" rel="noopener noreferrer" target="_blank">Radial Poetics</a> and <a href="https://xyhtamura.github.io/#composition-without-audition" rel="noopener noreferrer" target="_blank">Composition Without Audition</a> ask how far instruments can extend hearing, and where physical and computational limits intervene.</li>
+        <li><a href="https://xyhtamura.github.io/gliese/" rel="noopener noreferrer" target="_blank">Gliese</a> is a delay and reverb based on my undergraduate <a href="https://xyhtamura.github.io/gliese/application%20of%20the%20lagrangian%20thesis.pdf" rel="noopener noreferrer" target="_blank">physics thesis</a>. I traced the paths sound takes through layers of ocean and atmosphere and used their travel times to make echoes. I wanted to hear what it might be like inside the ocean’s long-range sound channel.</li>
+        <li><a href="https://xyhtamura.github.io/unbounded-organ/" rel="noopener noreferrer" target="_blank">The Unbounded Organ</a> lets me model an organ pipe as short as 8.575 mm or as long as 40,075 km, about the circumference of Earth. At those lengths, what the software can represent and what a listener can hear become different questions.</li>
+        <li>In <a href="https://xyhtamura.github.io/blog/radial-poetics-planets-stars.html" rel="noopener noreferrer" target="_blank">Radial Poetics</a> and <a href="https://xyhtamura.github.io/#composition-without-audition" rel="noopener noreferrer" target="_blank">Composition Without Audition</a>, I ask what it means to compose for those scales. A pipe can extend beyond the range of hearing, beyond what a computer can simulate, or beyond the conditions in which sound can travel.</li>
       </ul>
     </div>
   </div>
   <div class="talkie">
-      <video aria-labelledby="gliese-title" controls playsinline preload="none" width="1280" height="720" poster="media/stills/05-gliese-ray-bundle.png" src="section-cuts/gliese.mp4">
+      <video aria-labelledby="gliese-title" controls playsinline preload="none" width="1280" height="720" poster="media/stills/posters/gliese.jpg" src="section-cuts/gliese.mp4">
         <track kind="captions" srclang="en" label="English" src="section-cuts/gliese.vtt" default>
       </video>
   </div>
-  <details class="works-disclosure instrument-demo" name="instrument-demo">
-    <summary><h4>Try Gliese</h4></summary>
-    <div class="demo-content">
+  <section class="demo-box" id="gliese-demo" aria-labelledby="gliese-demo-title">
+    <header class="demo-bar">
+      <h4 id="gliese-demo-title">Try Gliese</h4>
       <a href="/gliese/" target="_blank" rel="noopener">Open Gliese in a new tab</a>
-      <div class="demo-mount"></div>
+      <span class="demo-controls" hidden>
+        <button type="button" class="demo-full">Full screen</button>
+        <button type="button" class="demo-close" aria-label="Close Gliese">×</button>
+      </span>
+    </header>
+    <div class="demo-stage">
+      <button type="button" class="demo-load">Load Gliese</button>
       <template><iframe src="/gliese/" title="Gliese"></iframe></template>
     </div>
-  </details>
+  </section>
+</article>
+<article id="work-anexacta-physa" tabindex="-1" class="work-entry" data-labs="opera responsive">
+  <header class="work-head">
+    <h3 id="anexacta-physa-title">Anexacta and Physa <span class="year">2026→</span></h3>
+    <p class="credit">Browser instruments for shaping timbre with equations and physical models</p>
+  </header>
+  <div class="work-top">
+    <div class="collage">
+      <!-- collage:anexacta-physa -->
+      <div class="collage-row">
+        <a class="slot" href="media/collage/anexacta-aliquoto.jpg" style="--ar:1.4306"><img src="media/collage/anexacta-aliquoto.jpg" width="1010" height="706" loading="lazy" alt="Aliquoto partial editor"></a>
+        <a class="slot" href="media/collage/anexacta-cella.jpg" style="--ar:1.4165"><img src="media/collage/anexacta-cella.jpg" width="1010" height="713" loading="lazy" alt="Cella resonator editor"></a>
+      </div>
+      <div class="collage-row">
+        <a class="slot" href="media/collage/anexacta-moire.jpg" style="--ar:1.3333"><img src="media/collage/anexacta-moire.jpg" width="1200" height="900" loading="lazy" alt="Moiré modulation synthesizer"></a>
+        <a class="slot" href="media/collage/anexacta-physa.jpg" style="--ar:1.3333"><img src="media/collage/anexacta-physa.jpg" width="1200" height="900" loading="lazy" alt="Physa memristive synthesizer"></a>
+        <a class="slot" href="media/collage/anexacta-biomemristor.jpg" style="--ar:0.7069"><img src="media/collage/anexacta-biomemristor.jpg" width="1131" height="1600" loading="lazy" alt="First page of the extended abstract Biomemristor as Instrument"></a>
+      </div>
+      <!-- /collage -->
+    </div>
+    <div class="work-copy">
+      <ul class="work-summary">
+        <li><a href="https://xyhtamura.github.io/anexacta/" rel="noopener noreferrer" target="_blank">Anexacta</a> is a set of synthesizers that use a mathematical notation for timbre. In <a href="https://xyhtamura.github.io/anexacta/aliquoto/" rel="noopener noreferrer" target="_blank">Aliquoto</a>, I can build a sound one sine wave at a time, placing tones above or below the fundamental.</li>
+        <li><a href="https://xyhtamura.github.io/anexacta/cella/" rel="noopener noreferrer" target="_blank">Cella</a> uses those same frequency choices to shape how an incoming sound resonates. <a href="https://xyhtamura.github.io/anexacta/moire/" rel="noopener noreferrer" target="_blank">Moiré</a> uses the notation for FM synthesis, where one oscillator changes the frequency of another.</li>
+        <li>I built <a href="https://xyhtamura.github.io/physa/" rel="noopener noreferrer" target="_blank">Physa</a> while researching <a href="https://xyhtamura.github.io/#biomemristor-as-instrument" rel="noopener noreferrer" target="_blank">Biomemristor as Instrument</a>. I wanted to hear how a synthesizer would sound with a simulated memristor in its circuit. I can also use it as an effect on a voice, where it produces echoes.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="talkie">
+      <video aria-labelledby="anexacta-physa-title" controls playsinline preload="none" width="1280" height="720" poster="media/stills/posters/anexacta-physa.jpg" src="section-cuts/anexacta-physa.mp4">
+        <track kind="captions" srclang="en" label="English" src="section-cuts/anexacta-physa.vtt" default>
+      </video>
+  </div>
+  <section class="demo-box" id="physa-demo" aria-labelledby="physa-demo-title" data-autoload>
+    <header class="demo-bar">
+      <h4 id="physa-demo-title">Try Physa</h4>
+      <a href="./physa-demo/" target="_blank" rel="noopener">Open Physa in a new tab</a>
+      <span class="demo-controls" hidden>
+        <button type="button" class="demo-full">Full screen</button>
+        <button type="button" class="demo-close" aria-label="Close Physa">×</button>
+      </span>
+    </header>
+    <div class="demo-stage">
+      <button type="button" class="demo-load">Load Physa</button>
+      <template><iframe src="./physa-demo/" title="Physa ribbon" loading="lazy"></iframe></template>
+    </div>
+  </section>
+</article>
+<article id="work-sgueltch" tabindex="-1" class="work-entry" data-labs="sketch">
+  <header class="work-head">
+    <h3 id="sgueltch-title">Sgueltch <span class="year">2025–2026</span></h3>
+    <p class="credit">Tools for distorting images and type</p>
+  </header>
+  <div class="work-top">
+    <div class="collage">
+      <!-- collage:sgueltch -->
+      <div class="collage-row">
+        <a class="slot" href="media/collage/sgueltch-lesions.jpg" style="--ar:1.0000"><img src="media/collage/sgueltch-lesions.jpg" width="400" height="400" loading="lazy" alt="Pixel Lesions spreading over a portrait"></a>
+        <a class="slot" href="media/collage/sgueltch-colorclot.jpg" style="--ar:2.2857"><img src="media/collage/sgueltch-colorclot.jpg" width="960" height="420" loading="lazy" alt="A ColorClotter texture around a pale disc"></a>
+      </div>
+      <div class="collage-row">
+        <a class="slot" href="media/collage/sgueltch-ooid.jpg" style="--ar:1.3333"><img src="media/collage/sgueltch-ooid.jpg" width="1200" height="900" loading="lazy" alt="Ooid codec with a picture stored as Gaussian splats"></a>
+        <a class="slot" href="media/collage/sgueltch-scute.jpg" style="--ar:1.3333"><img src="media/collage/sgueltch-scute.jpg" width="1200" height="900" loading="lazy" alt="Scute codec with a picture stored as scales"></a>
+        <a class="slot" href="media/collage/sgueltch-typebojangler.jpg" style="--ar:1.3333"><img src="media/collage/sgueltch-typebojangler.jpg" width="1200" height="900" loading="lazy" alt="TypeBojangler with the words You wouldn’t steal a type"></a>
+      </div>
+      <!-- /collage -->
+    </div>
+    <div class="work-copy">
+      <ul class="work-summary">
+        <li>I built <a href="https://xyhtamura.github.io/sgueltch/" rel="noopener noreferrer" target="_blank">Sgueltch</a> to see what digital rot might look like. In <a href="https://xyhtamura.github.io/sgueltch/pixel-lesions/" rel="noopener noreferrer" target="_blank">Pixel Lesions</a>, you pick a spot on a photograph. A patch spreads from that spot, and the tool sorts the pixels inside it.</li>
+        <li>For <a href="https://xyhtamura.github.io/sgueltch/goopCodecs/" rel="noopener noreferrer" target="_blank">goopCodecs</a>, I wrote image formats that would break up in different ways. Ooid stores an image as overlapping soft spots and Scute stores it as scales, so altering the data changes those shapes.</li>
+        <li><a href="https://xyhtamura.github.io/sgueltch/typebojangler/" rel="noopener noreferrer" target="_blank">TypeBojangler</a> varies the size and angle of individual letters as you type. <a href="https://xyhtamura.github.io/sgueltch/colorclotter/" rel="noopener noreferrer" target="_blank">ColorClotter</a> reduces an image’s palette and distributes the colors in a noise pattern.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="talkie">
+      <video aria-labelledby="sgueltch-title" controls playsinline preload="none" width="1280" height="720" poster="media/stills/posters/sgueltch.jpg" src="section-cuts/sgueltch.mp4">
+        <track kind="captions" srclang="en" label="English" src="section-cuts/sgueltch.vtt" default>
+      </video>
+  </div>
+  <section class="demo-box" id="sgueltch-demo" aria-labelledby="sgueltch-demo-title" data-autoload>
+    <header class="demo-bar">
+      <h4 id="sgueltch-demo-title">Try Pixel Lesions</h4>
+      <a href="/sgueltch/pixel-lesions/" target="_blank" rel="noopener">Open the full Pixel Lesions ↗</a>
+      <span class="demo-controls" hidden>
+        <button type="button" class="demo-full">Full screen</button>
+        <button type="button" class="demo-close" aria-label="Close Pixel Lesions">×</button>
+      </span>
+    </header>
+    <div class="demo-stage">
+      <button type="button" class="demo-load">Load Pixel Lesions</button>
+      <template><iframe src="./pixel-lesions-demo/" title="Pixel Lesions" loading="lazy"></iframe></template>
+    </div>
+  </section>
+</article>
+<article id="work-e-lit" tabindex="-1" class="work-entry" data-labs="sketch">
+  <header class="work-head">
+    <h3 id="e-lit-title">Electronic literature and textual computation</h3>
+    <p class="credit">Poems and hypertexts you read in a browser</p>
+  </header>
+  <ul class="text-works" aria-label="Works with text">
+    <li class="text-work">
+      <h4><a href="https://xyhtamura.github.io/of-another-shore/" target="_blank" rel="noopener noreferrer">Of Another Shore</a></h4>
+      <p class="text-work-kind">Hypertext suite, master’s thesis</p>
+      <p>Hypertexts about my relationship to history, deep time, and the future. Readers choose their own routes through moving text, music, and passages they perform.</p>
+      <img src="media/collage/elit-shore.jpg" width="625" height="425" loading="lazy" alt="The Of Another Shore panorama with objects on its ground">
+    </li>
+    <li class="text-work">
+      <h4><a href="https://xyhtamura.github.io/table-of-metalloids/" target="_blank" rel="noopener noreferrer">Table of Metalloids</a></h4>
+      <p class="text-work-kind">Hypertext collection</p>
+      <p>Readers move through the collection by clicking elements in a periodic table.</p>
+      <img src="media/collage/elit-metalloids.jpg" width="438" height="638" loading="lazy" alt="Table of Metalloids contents">
+    </li>
+    <li class="text-work">
+      <h4><a href="https://xyhtamura.github.io/plasticoid/" target="_blank" rel="noopener noreferrer">Plasticoid</a></h4>
+      <p class="text-work-kind">Collage poems</p>
+      <p>Every word comes from another text. Hover over a word to see where I took it from.</p>
+      <img src="media/collage/elit-plasticoid.jpg" width="389" height="385" loading="lazy" alt="A Plasticoid collage poem">
+    </li>
+    <li class="text-work">
+      <h4><a href="https://xyhtamura.github.io/cybernetic-inquiry/" target="_blank" rel="noopener noreferrer">Cybernetic Inquiry</a></h4>
+      <p class="text-work-kind">Mock academic text</p>
+      <p>Written with early language models as co-authors. Part of the humor came from how poorly they imitated academic writing.</p>
+      <img src="media/collage/elit-cybernetic.jpg" width="995" height="775" loading="lazy" alt="A page of Cybernetic Inquiry">
+    </li>
+    <li class="text-work">
+      <h4><a href="https://xyhtamura.github.io/of-another-shore/theworld/index.html" target="_blank" rel="noopener noreferrer">the world</a></h4>
+      <p class="text-work-kind">Alphabet poem</p>
+      <p>Small differences in the letters’ starting positions quickly send them apart.</p>
+      <img src="media/collage/elit-world.jpg" width="458" height="425" loading="lazy" alt="the world, letters around a planet">
+    </li>
+    <li class="text-work">
+      <h4><a href="https://xyhtamura.github.io/17/same-time-tomorrow/" target="_blank" rel="noopener noreferrer">Same Time Tomorrow</a></h4>
+      <p class="text-work-kind">Kana clock</p>
+      <p>Stacks kana from a poem about impermanence and calculates successively larger prime numbers.</p>
+      <img src="media/collage/elit-same-time.jpg" width="1200" height="675" loading="lazy" alt="Same Time Tomorrow with rows of kana">
+    </li>
+    <li class="text-work">
+      <h4><a href="https://xyhtamura.github.io/fonts/" target="_blank" rel="noopener noreferrer">Fonts</a></h4>
+      <p class="text-work-kind">Type design</p>
+      <p>Typefaces I design.</p>
+      <img src="media/collage/elit-fonts.jpg" width="1200" height="900" loading="lazy" alt="Three typefaces setting the words sharp weather">
+    </li>
+  </ul>
+  <p class="text-works-note">Each work opens in a new tab. My other work with text includes videopoems and web art.</p>
+  <div class="talkie">
+      <video aria-labelledby="e-lit-title" controls playsinline preload="none" width="1280" height="720" poster="media/stills/posters/e-lit.jpg" src="section-cuts/e-lit.mp4">
+        <track kind="captions" srclang="en" label="English" src="section-cuts/e-lit.vtt" default>
+      </video>
+  </div>
 </article>
 </section>
 </div>
@@ -469,7 +562,9 @@
     <p></p>
   </dialog>
 
-  <script type="module" src="player.mjs?v=writing"></script>
-  <script type="module" src="selection.mjs?v=entry-rows"></script>
+  <script type="module" src="player.mjs?v=demobox"></script>
+  <script type="module" src="demos.mjs?v=demobox"></script>
+  <script type="module" src="selection.mjs?v=deck"></script>
+  <script type="module" src="songs.mjs?v=deck"></script>
 </body>
 </html>

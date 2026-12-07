@@ -21,9 +21,6 @@ if (solo?.classList.contains("work-entry")) {
 
 const labOptions = document.querySelector(".lab-switch");
 const labEntries = document.querySelectorAll("#labs article");
-const songs = document.querySelector("#tracks");
-const audio = document.querySelector(".playlist audio");
-const songLink = document.querySelector("#song-link");
 const viewer = document.querySelector("#viewer");
 
 const sequence = document.querySelector(".work-sequence");
@@ -106,21 +103,6 @@ function revealLinkedWork() {
   target.scrollIntoView();
 }
 
-function selectSong() {
-  const track = songs.selectedOptions[0];
-  audio.src = "media/music/" + track.value + ".mp3";
-  audio.setAttribute("aria-label", track.textContent);
-  document.querySelector("#song-note").textContent = track.dataset.note;
-  songLink.hidden = !track.dataset.url;
-  if (track.dataset.url) songLink.href = track.dataset.url;
-  else songLink.removeAttribute("href");
-}
-
-function stepSong(offset) {
-  songs.selectedIndex = (songs.selectedIndex + offset + songs.length) % songs.length;
-  selectSong();
-}
-
 // Without this script, a collage picture opens as its own page.
 for (const slot of document.querySelectorAll(".slot")) {
   slot.addEventListener("click", event => {
@@ -143,18 +125,11 @@ rail.addEventListener("click", event => {
   selectLab();
   labSection.querySelector(".work-entry:not([hidden])")?.scrollIntoView();
 });
-if (songs) {
-  songs.addEventListener("change", selectSong);
-  document.querySelector("#prev").addEventListener("click", () => stepSong(-1));
-  document.querySelector("#next").addEventListener("click", () => stepSong(1));
-}
 document.addEventListener("play", event => {
   if (!(event.target instanceof HTMLMediaElement)) return;
   for (const media of document.querySelectorAll("audio, video")) {
     if (media !== event.target) media.pause();
   }
-  document.querySelectorAll(".instrument-demo[open]").forEach(demo => demo.open = false);
-  document.querySelector("#tabota-demo iframe")?.contentWindow?.postMessage("tabota:pause", location.origin);
 }, true);
 picker.addEventListener("change", () => {
   location.hash = picker.value;
@@ -170,4 +145,3 @@ if (!single) {
   rail.hidden = false;
   placeRail();
 }
-if (songs) selectSong();

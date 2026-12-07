@@ -23,7 +23,7 @@ function applyLevel(channel) {
 
 for (const [index, letter] of ["A", "B"].entries()) {
   const deck = document.querySelector("#deck").content.firstElementChild.cloneNode(true);
-  const name = index === 0 ? "Stomata" : "Cambium";
+  const name = index === 0 ? "Understory" : "Stomata";
   const level = deck.querySelector("input");
   const reading = deck.querySelector(".reading");
   const frame = document.createElement("iframe");

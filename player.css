@@ -75,7 +75,7 @@ h2 {
 
 a { color: var(--violet); text-underline-offset: .19em; }
 a:hover { text-decoration-thickness: .15em; }
-:is(a, summary, video, .intro-text, .demo-section):focus-visible {
+:is(a, summary, video, .intro-text):focus-visible {
   outline: 2px solid var(--violet);
   outline-offset: 4px;
 }
@@ -398,58 +398,112 @@ a:hover { text-decoration-thickness: .15em; }
 
 .link-note { margin: 0; color: var(--ink-soft); font-size: .92rem; }
 
-.demo-section {
-  --demo-gutter: clamp(1.1rem, 4.8vw, 4.25rem);
-  margin-block-start: clamp(2rem, 5vw, 3.5rem);
-  padding-block: clamp(1rem, 2.5vw, 1.7rem) .45rem;
+/* Demo boxes. A box holds the space of its running demo before it loads, so
+   loading it moves nothing on the page. --demo-h is the demo's height. */
+.demo-box {
+  --demo-h: 40rem;
+  --demo-ground: #1c2224;
+  box-sizing: border-box;
+  border-block: 1.5px solid var(--accent);
   scroll-margin-block-start: 1rem;
-  background: #edf0e2;
 }
 
-.demo-section > h2 {
-  padding-inline: var(--demo-gutter);
-  margin-block-end: .85rem;
-}
-
-.instrument-demo { border-block-start: 1px solid var(--rule); }
-
-.instrument-demo summary {
-  padding-inline: var(--demo-gutter);
-  color: var(--teal);
-}
-
-.instrument-demo summary:hover { background: #dce7d8; }
-.instrument-demo h4 { margin: 0; font: 700 1.4rem/1.25 var(--font-serif); }
-
-.demo-content { padding: 0 var(--demo-gutter) 1.1rem; }
-
-.demo-content > a {
-  display: inline-flex;
+.demo-bar {
+  display: flex;
+  flex-wrap: wrap;
   align-items: center;
+  gap: .1rem 1.25rem;
+  padding: .7rem 0;
+}
+.demo-bar h4 { margin: 0 auto 0 0; font: 700 1.4rem/1.25 var(--font-serif); }
+.demo-bar > a { display: inline-flex; align-items: center; min-height: 2.75rem; }
+.demo-bar > p { flex-basis: 100%; max-width: 72ch; margin: 0 0 .2rem; }
+
+.demo-controls { display: flex; gap: .45rem; }
+.demo-controls[hidden] { display: none; }
+.demo-controls button {
+  min-width: 2.75rem;
   min-height: 2.75rem;
+  padding: 0 .95rem;
+  border: 1.5px solid var(--accent);
+  border-radius: 1rem .6rem 1.1rem .75rem;
+  background: hsl(48 60% 97% / .55);
+  color: var(--teal);
+  font: 700 .95rem/1 var(--font-body);
+  cursor: pointer;
 }
+.demo-controls button:hover { background: hsl(48 60% 97% / .95); }
+.demo-controls .demo-close { padding: 0; font-size: 1.7rem; font-weight: 400; }
 
-.demo-mount iframe {
-  display: block;
+.demo-stage {
+  position: relative;
+  height: var(--demo-h);
+  margin-block-end: 1rem;
+  overflow: hidden;
+  border-radius: .9rem .6rem 1rem .7rem;
+  background: var(--demo-ground);
+}
+.demo-stage iframe { display: block; width: 100%; height: 100%; border: 0; }
+
+/* Before loading, the whole box is the button. */
+.demo-load {
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: .9rem;
   width: 100%;
-  height: 40rem;
+  height: 100%;
   border: 0;
-  border-radius: .65rem;
-  background: #1c2224;
+  background:
+    radial-gradient(ellipse 70% 60% at 50% 45%, hsl(165 30% 26% / .55), transparent 70%),
+    var(--demo-ground);
+  color: hsl(48 50% 92%);
+  font: 700 1.15rem/1.2 var(--font-body);
+  cursor: pointer;
 }
+.demo-load[hidden] { display: none; }
+.demo-load::before {
+  content: "";
+  width: 4.2rem;
+  height: 4rem;
+  border-radius: 48% 52% 50% 46% / 52% 47% 53% 48%;
+  background:
+    radial-gradient(ellipse 58% 34% at 44% 22%, hsl(170 70% 94% / .8), transparent 70%),
+    radial-gradient(circle at 50% 50%, hsl(165 45% 42%), hsl(165 50% 18%));
+  box-shadow: 0 .5rem 1rem -.45rem hsl(180 60% 6% / .8);
+  transition: transform .22s cubic-bezier(.22, 1, .36, 1);
+}
+.demo-load:hover::before { transform: scale(1.06) rotate(-3deg); }
+.demo-load:focus-visible { outline: 3px solid hsl(48 80% 70%); outline-offset: -6px; }
 
-#cytophones-demo iframe { height: 46rem; }
-#metachamber-demo iframe { height: 42rem; }
-#physa-demo iframe { height: 40rem; }
+#tabota-demo { --demo-h: 26rem; --demo-ground: #e3ebe6; }
+#tabota-demo .demo-load { color: var(--teal); background: var(--demo-ground); }
+#cytophones-demo { --demo-h: 46rem; }
+#metachamber-demo { --demo-h: 42rem; }
+#physa-demo { --demo-h: 43rem; }
 
 @media (max-width: 36rem) {
-  .demo-content { padding-inline: .35rem; }
-  .demo-content > a { margin-inline: .75rem; }
-  .demo-mount iframe { height: 45rem; }
-  #cytophones-demo iframe { height: 55rem; }
-  #metachamber-demo iframe { height: 68rem; }
-  #physa-demo iframe { height: 66rem; }
+  .demo-box { --demo-h: 45rem; }
+  #tabota-demo { --demo-h: 30rem; }
+  #cytophones-demo { --demo-h: 55rem; }
+  #metachamber-demo { --demo-h: 68rem; }
+  #physa-demo { --demo-h: 55rem; }
+  #sgueltch-demo { --demo-h: 32rem; }
 }
+
+/* Full screen takes the bar with the demo, so × and Exit stay in reach.
+   .is-full is the same thing for browsers without element full screen. */
+.demo-box:fullscreen, .demo-box.is-full {
+  display: flex;
+  flex-direction: column;
+  padding: 0 clamp(.5rem, 1.6vw, 1rem) clamp(.5rem, 1.6vw, 1rem);
+  border: 0;
+  background: var(--sheet, #f0ead8);
+}
+.demo-box.is-full { position: fixed; inset: 0; z-index: 100; }
+.demo-covering, .demo-covering body { overflow: hidden; }
+.demo-box:is(:fullscreen, .is-full) > .demo-bar > p { display: none; }
+.demo-box:is(:fullscreen, .is-full) .demo-stage { flex: 1; height: auto; min-height: 0; margin: 0; }
 
 /* Each entry has its collage beside its text, then its video, then its demo. */
 .work-top {
@@ -490,7 +544,7 @@ a:hover { text-decoration-thickness: .15em; }
 
 
 /* The whole picture stays on screen: 84svh tall at most. */
-.talkie video { max-width: calc(84svh * 16 / 9); margin-inline: auto; }
+.talkie video { max-width: min(62rem, calc(84svh * 16 / 9)); margin-inline: auto; }
 
 .talkie video {
   height: auto;
@@ -511,44 +565,16 @@ a:hover { text-decoration-thickness: .15em; }
 }
 .work-summary li + li { margin-block-start: .48em; }
 
-/* Demos sit on the entry sheet between two rules, not in a box of their own. */
-.tabota-demo, .work-entry > :is(.instrument-demo, .playlist) {
+/* The playlist sits on the entry sheet between two rules. */
+.work-entry > .playlist {
   box-sizing: border-box;
   border-block: 1.5px solid var(--accent);
 }
 
-.tabota-demo { --inset: clamp(.55rem, 1.6vw, 1.15rem); scroll-margin-block-start: 1rem; }
-
-.tabota-demo header {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: .1rem 1.5rem;
-  padding: .8rem 0;
-}
-
-.tabota-demo h4 { margin: 0; font: 700 1.4rem/1.25 var(--font-serif); }
-.tabota-demo p { flex-basis: 100%; max-width: 72ch; margin: 0; }
-.tabota-demo iframe {
-  display: block;
-  width: 100%;
-  height: 26rem;
-  margin-block-end: 1rem;
-  border: 1px solid var(--rule);
-  border-radius: .9rem .6rem 1rem .7rem;
-  background: #e3ebe6;
-}
-
 @media (max-width: 52rem) {
   .work-sequence :is(.work-entry, .work-top) { grid-template-columns: minmax(0, 1fr); }
-  .work-sequence .work-entry > :is(.instrument-demo, .playlist) { grid-column: 1 / -1; }
 }
 
-@media (max-width: 36rem) {
-  .tabota-demo header > a { order: 1; }
-  .tabota-demo iframe { height: 30rem; }
-}
 
 body { container-type: inline-size; }
 .selection {
@@ -566,7 +592,7 @@ main > footer { max-width: 78rem; margin: 3rem auto; }
 }
 
 /* Each entry is its own sheet: a title row, the collage beside the text, then
-   the video beside the demo. Space between sheets marks where one work ends. */
+   the video centred on its own row, then the demo below it. Space between sheets marks where one work ends. */
 .selection { counter-reset: entry; }
 .work-entry {
   --sheet: #f0ead8;
@@ -586,10 +612,71 @@ main > footer { max-width: 78rem; margin: 3rem auto; }
 .work-entry[hidden] { display: none; }
 .work-entry { scroll-margin-top: 1.2rem; }
 .work-entry:nth-child(1 of .work-entry:not([hidden])) { margin-block-start: clamp(1.2rem, 3vw, 2.2rem); }
-.work-entry > :is(.work-head, .work-top, .tabota-demo) { grid-column: 1 / -1; }
-.work-entry > .talkie { grid-column: 1; }
-.work-entry > :is(.instrument-demo, .playlist) { grid-column: 2; align-self: start; }
-.work-entry > .instrument-demo[open] { grid-column: 1 / -1; }
+.work-entry > * { grid-column: 1 / -1; }
+.work-entry > .playlist { justify-self: center; width: min(100%, 62rem); }
+
+/* Works with text: one card per work, the picture above its title. The title link
+   covers the whole card, so the card opens the work. */
+.text-works {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 14.5rem), 1fr));
+  gap: clamp(.9rem, 2vw, 1.4rem);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.text-work {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: .3rem;
+  padding: .7rem .7rem 1rem;
+  border-radius: 1.2rem .8rem 1.3rem .9rem;
+  background: #f8f3e6;
+  box-shadow: 0 0 0 1px #4d7a6a33, 0 .8rem 1.4rem -1.1rem #343c3d66;
+  transition: box-shadow .2s ease, transform .2s ease;
+}
+.text-work:nth-child(2n) { border-radius: .8rem 1.3rem .9rem 1.2rem; }
+.text-work img {
+  order: -1;
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  object-position: 50% 20%;
+  margin-block-end: .35rem;
+  border-radius: .8rem .5rem .9rem .6rem;
+  background: var(--sage-deep);
+}
+.text-work h4 { margin: 0; font: 700 1.2rem/1.2 var(--font-serif); }
+.text-work h4 a { color: var(--ink); text-decoration-color: var(--accent); text-underline-offset: .18em; }
+.text-work h4 a::after { content: ""; position: absolute; inset: 0; border-radius: inherit; }
+.text-work h4 a:focus-visible { outline: none; }
+.text-work:has(a:focus-visible) { outline: 3px solid var(--violet); outline-offset: 3px; }
+.text-work:hover { transform: translateY(-2px); box-shadow: 0 0 0 1px #4d7a6a55, 0 1.1rem 1.6rem -1.1rem #343c3d88; }
+.text-work p { margin: 0; font-size: .95rem; line-height: 1.4; }
+.text-work .text-work-kind { color: var(--ink-soft); font: .82rem/1.3 var(--font-mono); }
+.text-works-note { margin: -.4rem 0 0; color: #3b4542; font-size: .92rem; }
+@media (prefers-reduced-motion: reduce) {
+  .text-work, .text-work:hover { transition: none; transform: none; }
+}
+/* On a phone the cards become rows, picture at the left, so the video is not seven screens down. */
+@media (max-width: 34rem) {
+  .text-works { gap: .65rem; }
+  .text-work {
+    display: grid;
+    grid-template-columns: 5.6rem minmax(0, 1fr);
+    grid-template-rows: auto auto 1fr;
+    align-items: start;
+    gap: .15rem .8rem;
+    padding: .55rem .7rem .7rem .55rem;
+  }
+  .text-work img { grid-column: 1; grid-row: 1 / span 3; aspect-ratio: 1; margin: 0; }
+  .text-work > :not(img) { grid-column: 2; }
+  .text-work h4 { font-size: 1.08rem; }
+  .text-work p { font-size: .9rem; }
+}
 .work-top { grid-template-columns: var(--cols); }
 
 .work-head {
@@ -611,11 +698,10 @@ main > footer { max-width: 78rem; margin: 3rem auto; }
 .single-work .work-head .credit { grid-column: 1; }
 .work-entry:nth-of-type(2n) { --sheet: #cedfd4; --wash: #dce8be; }
 .work-entry:nth-of-type(3n) { --sheet: #e6dcf2; --wash: #f2ddcb; }
-.work-entry > .instrument-demo { --demo-gutter: .2rem; }
 .work-entry h3 { margin: 0; font: 700 clamp(1.9rem, 3.1vw, 2.9rem)/1.08 var(--font-serif); letter-spacing: -.02em; text-wrap: balance; }
 .selection a, main > footer a { color: var(--violet); }
-.selection video, .playlist audio { width: 100%; }
-.selection summary, .lab-switch label, .track-strip button { cursor: pointer; }
+.selection video { width: 100%; }
+.selection summary, .lab-switch label { cursor: pointer; }
 [data-lab="opera"], .lab-switch label:has([value="opera"]) { --lab-h: 38; }
 [data-lab="sketch"], .lab-switch label:has([value="sketch"]) { --lab-h: 326; }
 [data-lab="responsive"], .lab-switch label:has([value="responsive"]) { --lab-h: 168; }
@@ -655,12 +741,7 @@ main > footer { max-width: 78rem; margin: 3rem auto; }
 .lab-switch label:has(:checked) { text-decoration: underline; text-underline-offset: .22em; }
 .lab-switch label:hover { background: hsl(var(--lab-h) 54% 79%); }
 .lab-switch legend { font-family:var(--font-mono); margin-bottom:.35rem; }
-.track-strip button, .track-strip select { padding:.45rem .7rem; border:1px solid var(--teal); border-radius:1rem; background:var(--lilac); font:inherit; color:var(--ink); }
 .lab-switch label:has(:checked) { color: hsl(var(--lab-h) 50% 95%); background: hsl(var(--lab-h) 62% 27%); border-color: transparent; }
-.work-entry > .playlist { padding: .9rem 0 1rem; }
-.playlist h4 { margin: 0 0 .5rem; font: 700 1.4rem/1.25 var(--font-serif); }
-.track-strip { display:flex; gap:.35rem; }
-.track-strip select { min-width:0; flex:1; }
 .work-entry li { text-wrap: pretty; }
 .work-entry:nth-of-type(5n) { --sheet: #d7e4ec; --wash: #c6d8c8; }
 
@@ -864,3 +945,4 @@ main > footer { max-width: 78rem; margin: 3rem auto; }
   }
   .work-entry, #labs, #playable-demos { scroll-margin-top: 3.1rem; }
 }
+

@@ -9,38 +9,7 @@ const shotCompanion = document.querySelector("#shot-companion");
 const shotCompanionTitle = document.querySelector("#shot-companion-title");
 const gallery = document.querySelector(".side-gallery");
 const workList = document.querySelector("#work-list");
-const rollFrame = document.querySelector("#tabota-demo iframe");
-const instrumentDemos = document.querySelectorAll(".instrument-demo");
-
-function closeInstrumentDemos() {
-  for (const demo of instrumentDemos) demo.open = false;
-}
-
-for (const demo of instrumentDemos) {
-  const mount = demo.querySelector(".demo-mount");
-  const template = demo.querySelector("template");
-  demo.addEventListener("toggle", () => {
-    if (!demo.open) {
-      mount.replaceChildren();
-      return;
-    }
-    document.querySelectorAll("audio, video").forEach(media => media.pause());
-    rollFrame?.contentWindow?.postMessage("tabota:pause", location.origin);
-    if (!mount.firstElementChild) mount.append(template.content.cloneNode(true));
-  });
-  demo.querySelector("a").addEventListener("click", closeInstrumentDemos);
-}
-
-window.addEventListener("message", event => {
-  if (event.origin === location.origin && event.source === rollFrame?.contentWindow && event.data === "tabota:playing") {
-    document.querySelectorAll("audio, video").forEach(media => media.pause());
-    closeInstrumentDemos();
-  }
-});
-video.addEventListener("play", () => {
-  closeInstrumentDemos();
-  rollFrame?.contentWindow?.postMessage("tabota:pause", location.origin);
-});
+// Demos load, unload, and pause around video playback in demos.mjs.
 
 // Both cuts share one edit list, so cue times and captions apply to either file.
 const landscape = matchMedia("(min-width: 35rem) and (min-aspect-ratio: 6/5)");

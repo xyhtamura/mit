@@ -10,144 +10,144 @@ experimental and intermedia writing,
 00:00:05.633 --> 00:00:06.473
 and creative coding.
 
-00:00:07.173 --> 00:00:11.353
+00:00:06.940 --> 00:00:11.120
 My master's thesis Of Another Shore is
 a hypertext suite that has interactive
 
-00:00:11.353 --> 00:00:13.613
+00:00:11.120 --> 00:00:13.380
 elements and you traverse it non-linearly,
 
-00:00:13.793 --> 00:00:17.773
+00:00:13.560 --> 00:00:17.540
 but it's intermedia in that it
 incorporates a lot of visuality and kinetic
 
-00:00:17.773 --> 00:00:21.833
+00:00:17.540 --> 00:00:21.600
 poetry techniques, as well as sonic and
 musical elements and things that have
 
-00:00:21.833 --> 00:00:23.873
+00:00:21.600 --> 00:00:23.640
 to be performed, and yeah.
 
-00:00:24.533 --> 00:00:26.493
+00:00:24.000 --> 00:00:25.960
 It's about the relationship of the self,
 
-00:00:26.693 --> 00:00:27.253
+00:00:26.160 --> 00:00:26.720
 well, myself,
 
-00:00:27.813 --> 00:00:30.113
+00:00:27.113 --> 00:00:29.413
 to history, deep time, and future,
 
-00:00:30.513 --> 00:00:31.253
+00:00:29.813 --> 00:00:30.553
 and the present.
 
-00:00:31.993 --> 00:00:35.293
+00:00:30.993 --> 00:00:34.293
 I also have Table of Metalloids,
 which uses metalloids as an organizing
 
-00:00:35.293 --> 00:00:38.493
+00:00:34.293 --> 00:00:37.493
 principle instead of chapters,
 and it's a hypertext.
 
-00:00:39.173 --> 00:00:40.913
+00:00:37.740 --> 00:00:39.480
 You click through the table of elements,
 
-00:00:41.013 --> 00:00:42.253
+00:00:39.580 --> 00:00:40.820
 or the Table of Metalloids.
 
-00:00:44.193 --> 00:00:48.273
+00:00:41.227 --> 00:00:45.307
 There's Cybernetic Inquiry, which I
 did during the early stages of LLM
 
-00:00:48.273 --> 00:00:50.353
+00:00:45.307 --> 00:00:47.387
 development, and it wasn't that good,
 
-00:00:50.373 --> 00:00:52.333
+00:00:47.407 --> 00:00:49.367
 but it was kind of funny
 because it wasn't that good,
 
-00:00:52.513 --> 00:00:56.553
+00:00:49.547 --> 00:00:53.587
 and I tried to treat them as
 co-authors in this fake academic text.
 
-00:00:58.853 --> 00:01:02.453
+00:00:53.920 --> 00:00:57.520
 Plasticoid is a set of collage poems
 where all the words come from another
 
-00:01:02.453 --> 00:01:06.333
+00:00:57.520 --> 00:01:01.400
 text, and you can hover over the
 words to see where the text came from,
 
-00:01:06.373 --> 00:01:09.513
+00:01:01.440 --> 00:01:04.580
 and the idea is that these
 different references,
 
-00:01:09.973 --> 00:01:13.293
+00:01:05.040 --> 00:01:08.360
 even on their own, sort of
 kind of talk to each other.
 
-00:01:13.540 --> 00:01:16.180
+00:01:08.607 --> 00:01:11.247
 I have computational poems like the world,
 
-00:01:16.340 --> 00:01:19.020
+00:01:11.407 --> 00:01:14.087
 which is an abecedarian
 but in a chaotic system,
 
-00:01:19.220 --> 00:01:22.820
+00:01:14.287 --> 00:01:17.887
 so small initial conditions that
 impact the outcome of the letters very
 
-00:01:22.820 --> 00:01:23.220
+00:01:17.887 --> 00:01:18.287
 quickly.
 
-00:01:23.360 --> 00:01:26.700
+00:01:18.427 --> 00:01:21.767
 They just diverge surprisingly
 quickly over time.
 
-00:01:27.200 --> 00:01:30.940
+00:01:22.133 --> 00:01:25.873
 It's my version of The Perfect Lovers
 where the clocks drift from each other
 
-00:01:30.940 --> 00:01:31.600
+00:01:25.873 --> 00:01:26.533
 over time.
 
-00:01:31.600 --> 00:01:36.740
+00:01:26.533 --> 00:01:31.307
 I have Same Time Tomorrow, which is an
 iroha clock from an iroha poem about
 
-00:01:36.740 --> 00:01:40.740
+00:01:31.307 --> 00:01:35.307
 impermanence and over time, it stacks
 the kana on each other and tries to
 
-00:01:40.740 --> 00:01:45.100
+00:01:35.307 --> 00:01:39.667
 calculate the next biggest
 prime to what it stacks to.
 
-00:01:45.580 --> 00:01:47.460
+00:01:39.913 --> 00:01:41.793
 Since it calculates the next prime,
 
-00:01:47.580 --> 00:01:50.840
+00:01:41.913 --> 00:01:45.173
 if you run it long enough, it should
 be computationally taxing for your
 
-00:01:50.840 --> 00:01:52.780
+00:01:45.173 --> 00:01:47.113
 machine after like a year.
 
-00:01:53.620 --> 00:01:56.300
+00:01:47.487 --> 00:01:50.167
 I have a lot of videopoems
 and web art too,
 
-00:01:56.400 --> 00:01:57.920
+00:01:50.267 --> 00:01:51.787
 and I also have my own fonts.
 
-00:01:57.920 --> 00:02:00.420
+00:01:51.787 --> 00:01:53.787
 The internet seems like it's visual,
 
-00:02:00.580 --> 00:02:02.440
+00:01:53.947 --> 00:01:55.807
 but it's really chock full of text,
 
-00:02:02.580 --> 00:02:07.480
+00:01:55.947 --> 00:02:00.847
 and I'm interested in what we can do
 with what we can make literature mean
 
-00:02:07.480 --> 00:02:09.000
+00:02:00.847 --> 00:02:02.367
 with our technology today.

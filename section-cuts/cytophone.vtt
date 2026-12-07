@@ -18,60 +18,82 @@ timbral models that can make drum-like
 sounds, metallic sounds,
 scraping sounds with Web Audio.
 
-00:00:13.967 --> 00:00:15.227
+00:00:13.367 --> 00:00:23.700
+[audio: Understory]
+
+00:00:24.300 --> 00:00:25.560
 And the player can move them around,
 
-00:00:15.227 --> 00:00:17.467
+00:00:25.560 --> 00:00:27.800
 and they can also move
 and sound on their own.
 
-00:00:17.567 --> 00:00:18.907
+00:00:27.900 --> 00:00:29.240
 So you can leave them on their own,
 
-00:00:18.907 --> 00:00:19.627
+00:00:29.240 --> 00:00:29.960
 and they make sounds.
 
-00:00:19.627 --> 00:00:23.487
+00:00:30.333 --> 00:00:36.333
+[audio: Murmuration]
+
+00:00:36.333 --> 00:00:39.820
 About half of them call
 external API for weather,
 
-00:00:23.727 --> 00:00:24.187
+00:00:40.060 --> 00:00:40.520
 earthquakes,
 
-00:00:24.707 --> 00:00:27.047
+00:00:41.040 --> 00:00:43.380
 wave height, which change
 their sound and behavior.
 
-00:00:27.747 --> 00:00:31.787
+00:00:44.080 --> 00:00:48.120
 For example, Seismocyte calls on seismic
 data from a particular point in the
 
-00:00:31.787 --> 00:00:36.647
+00:00:48.120 --> 00:00:52.980
 world which you get to set and cells
 move and scrape when a quake is detected.
 
-00:00:37.467 --> 00:00:39.367
+00:00:53.400 --> 00:00:58.200
+[audio: Seismocyte]
+
+00:00:58.600 --> 00:01:00.500
 Stomata, which is based
 off of leaf stomata,
 
-00:00:39.487 --> 00:00:44.267
+00:01:00.620 --> 00:01:05.400
 calls on weather API and its inhales
 and exhales become deeper or more
 
-00:00:44.267 --> 00:00:46.467
+00:01:05.400 --> 00:01:07.600
 frequent depending on
 humidity and temperature.
 
-00:00:47.227 --> 00:00:49.107
+00:01:07.933 --> 00:01:17.933
+[audio: Stomata]
+
+00:01:18.360 --> 00:01:20.240
 And Halocline calls on marine data.
 
-00:00:50.407 --> 00:00:53.967
+00:01:20.833 --> 00:01:28.833
+[audio: Halocline]
+
+00:01:29.540 --> 00:01:33.100
 What's interesting to me about Cytophones
 is that it creates a triple live
 
-00:00:53.967 --> 00:00:55.947
+00:01:33.100 --> 00:01:35.080
 performance where the player, computer,
 
-00:00:56.167 --> 00:00:59.907
+00:01:35.300 --> 00:01:39.040
 and world data all influence
 how the instrument sounds.
+
+00:01:39.233 --> 00:01:49.133
+[audio: Xenalloy]
+
+00:01:49.133 --> 00:01:58.200
+[audio: Cambium]
+
