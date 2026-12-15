@@ -8,11 +8,11 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Averia+Gruesa+Libre&family=Averia+Sans+Libre:ital,wght@0,400;0,700;1,400&family=Averia+Serif+Libre:wght@400;700&family=Syne+Mono&display=swap">
-  <link rel="stylesheet" href="player.css?v=cards4">
+  <link rel="stylesheet" href="player.css?v=collages">
   <link rel="stylesheet" href="songs.css?v=demobox">
 </head>
 <body>
-  <main>
+  <main id="intro" tabindex="-1">
     <header class="page-header">
       <div class="title-block">
         <h1>Xyh Tamura</h1>
@@ -64,8 +64,11 @@
     </details>
 
 <div class="work-sequence">
-  <nav class="work-navigation" aria-label="Navigate works" hidden>
-    <div class="work-dots"></div>
+  <nav class="work-navigation" aria-label="Portfolio sections" hidden>
+    <div class="work-dots">
+      <a class="intro-dot" href="#intro"><span>Introduction</span></a>
+      <div class="work-rail"></div>
+    </div>
     <label class="work-picker">Jump to work <select aria-label="Jump to work"></select></label>
   </nav>
   <nav class="lab-rail" aria-label="Switch lab" hidden>
@@ -99,11 +102,10 @@
     </div>
     <div class="work-copy">
       <ul class="work-summary">
-        <li><strong>TaboTa</strong> is an event notation system based in .json, built to be backcompatible with MIDI, music and video software, able to notate microtonal scores and multiple temporal systems. 
-		.</li>
-        <li><a href="https://xyhtamura.github.io/tabota/cycla/builder/" rel="noopener noreferrer" target="_blank">Cycla</a> is a metrical counterpoint to Scala, which allows the user to subdivide a meter however they want. <a href="https://xyhtamura.github.io/antemelos/" rel="noopener noreferrer" target="_blank">Antemelos</a> generates melodies without a fixed meter or tuning.</li>
-        <li>Tabota can cu video effects, store gestures as curves, and position text and objects in space such as in <a href="https://xyhtamura.github.io/stanzuary/" rel="noopener noreferrer" target="_blank">Stanzuary</a>.</li>From the same ideas, 
-        <li><a href="https://xyhtamura.github.io/binlod/" rel="noopener noreferrer" target="_blank">Binlod</a> notates granular synthesis with manipulable curves and parameters <a href="https://xyhtamura.github.io/kikik/" rel="noopener noreferrer" target="_blank">, and Kíkik</a> came from a project of using cicada chirps to trigger grains of a recorded poem and also output the text on a page.</li>
+        <li><strong>TaboTa</strong> is an open score format and a set of browser tools I built to compose music, video, and text together. In the score editor, I can draw a glide between pitches, write notes between piano keys, and give different voices their own meters.</li>
+        <li><a href="https://xyhtamura.github.io/tabota/cycla/builder/" rel="noopener noreferrer" target="_blank">Cycla</a> lets me divide a beat into unequal parts, then subdivide any of those parts again. <a href="https://xyhtamura.github.io/antemelos/" rel="noopener noreferrer" target="_blank">Antemelos</a> generates melodies without a fixed meter or tuning.</li>
+        <li>A TaboTa score can also cue video effects and record gestures as curves. I built <a href="https://xyhtamura.github.io/stanzuary/" rel="noopener noreferrer" target="_blank">Stanzuary</a> to arrange text in three dimensions before setting it in gelatin.</li>
+        <li><a href="https://xyhtamura.github.io/binlod/" rel="noopener noreferrer" target="_blank">Binlod</a> lets me draw curves to control tiny fragments of recorded sound. In <a href="https://xyhtamura.github.io/kikik/" rel="noopener noreferrer" target="_blank">Kíkik</a>, cicada chirps trigger fragments of a recorded poem and place its words on a page.</li>
       </ul>
     </div>
   </div>
@@ -149,7 +151,7 @@
     </div>
     <div class="work-copy">
       <ul class="work-summary">
-        <li>I built seven <a href="https://xyhtamura.github.io/cytophone/" rel="noopener noreferrer" target="_blank">Cytophones</a>, instruments you can play by moving cells on a screen. Left alone, the cells keep moving and make drum sounds, metallic tones, and scrapes.</li>
+        <li><a href="https://xyhtamura.github.io/cytophone/" rel="noopener noreferrer" target="_blank">Cytophones</a> are seven musical instruments I built for the browser. You play them by moving cells on the screen. Left alone, the cells keep moving and make drum sounds, metallic tones, and scrapes.</li>
         <li>Some instruments also respond to conditions outside the browser. In <a href="https://xyhtamura.github.io/cytophone/cytophone-seismocyte.html" rel="noopener noreferrer" target="_blank">Seismocyte</a>, you choose a location. When a quake registers there, the cells shift and scrape against one another.</li>
         <li><a href="https://xyhtamura.github.io/cytophone/cytophone-stomata.html" rel="noopener noreferrer" target="_blank">Stomata</a> takes its breathing rhythm from the weather. Humidity and temperature change how deeply and how often it breathes. <a href="https://xyhtamura.github.io/cytophone/cytophone-halocline.html" rel="noopener noreferrer" target="_blank">Halocline</a> responds to wave height.</li>
       </ul>
@@ -196,7 +198,7 @@
     </div>
     <div class="work-copy">
       <ul class="work-summary">
-        <li><a href="https://xyhtochrome.bandcamp.com/album/eosforos" rel="noopener noreferrer" target="_blank">Eosforos</a> is a three-track EP I released as xyhtochrome and performed live for Diana Aviado’s exhibition <em>Kaos Magick</em>. I played a solar deity and built the instruments and visuals for the performance.</li>
+        <li><a href="https://xyhtochrome.bandcamp.com/album/eosforos" rel="noopener noreferrer" target="_blank">Eosforos</a> is a three-track electronic EP I released as xyhtochrome and performed live for Diana Aviado’s exhibition <em>Kaos Magick</em>. I played a solar deity and built the instruments and visuals for the performance.</li>
         <li><a href="https://xyhtamura.github.io/roil/" rel="noopener noreferrer" target="_blank">Roil</a> uses noise to make a single oscillator waver in pitch, timbre, and volume. On the EP it plays alongside recordings of boiling landscapes and Tusa Montes on saronay, kulintang, and tambi.</li>
         <li>For the live visuals, I used <a href="https://xyhtamura.github.io/hadeanflare/" rel="noopener noreferrer" target="_blank">Hadean Flare</a> to make the surface of a sun flow in response to the music. I later used the same fluid model in <a href="https://xyhtamura.github.io/benzaiten/" rel="noopener noreferrer" target="_blank">Benzaiten</a>, a video synthesizer.</li>
         <li>I wrote the vocal lines for “Theia” with <a href="https://xyhtamura.github.io/antemelos/" rel="noopener noreferrer" target="_blank">Antemelos</a>. It generates melodies without a fixed tuning, but lets me set how far a voice can leap and where the singer can breathe. The Wrong Eclipse selected the piece.</li>
@@ -243,10 +245,10 @@
     </div>
     <div class="work-copy">
       <ul class="work-summary">
-        <li><a href="https://xyhtamura.github.io/hindcasts/" rel="noopener noreferrer" target="_blank">Hindcasts</a> is a set of offline audio and video effects. <a href="https://xyhtamura.github.io/hindcasts/sounder/" rel="noopener noreferrer" target="_blank">Sounder</a> measures how often each volume level occurs across a recording, so I can adjust the levels with a curve much as I would adjust tones in a photograph.</li>
+        <li><a href="https://xyhtamura.github.io/hindcasts/" rel="noopener noreferrer" target="_blank">Hindcasts</a> is a suite of audio and video effects I built to work with whole recordings. An effect can use what happens later in a recording to change what you hear or see now. <a href="https://xyhtamura.github.io/hindcasts/sounder/" rel="noopener noreferrer" target="_blank">Sounder</a> measures how often each volume level occurs across a recording, so I can adjust the levels with a curve much as I would adjust tones in a photograph.</li>
         <li>With <a href="https://xyhtamura.github.io/hindcasts/metachamber/" rel="noopener noreferrer" target="_blank">Metachamber</a> and <a href="https://xyhtamura.github.io/hindcasts/pythia/" rel="noopener noreferrer" target="_blank">Pythia</a>, I can shape a reverb or a delay so you hear it build up before the next note begins. <a href="https://xyhtamura.github.io/hindcasts/prolepsis/" rel="noopener noreferrer" target="_blank">ProLepsis</a> uses movement between video frames to blur an image forward or backward in time.</li>
         <li><a href="https://xyhtamura.github.io/hindcasts/horn-of-plenty/" rel="noopener noreferrer" target="_blank">Horn of Plenty</a> takes a recording that changes over time and turns it into a steady sound texture. <a href="https://xyhtamura.github.io/hindcasts/remanence/" rel="noopener noreferrer" target="_blank">Remanence</a> simulates magnetic tape wearing down and leaving a faint imprint on the next layer of tape.</li>
-        <li><a href="https://xyhtamura.github.io/dhuenut/" rel="noopener noreferrer" target="_blank">DHuenut</a> arranges hues on the surface of a torus so I can remap them. In <a href="https://xyhtamura.github.io/gahuema/" rel="noopener noreferrer" target="_blank">GaHueMa</a>, I pick a color and pull nearby hues toward it or push them away.</li>
+        <li><a href="https://xyhtamura.github.io/dhuenut/" rel="noopener noreferrer" target="_blank">DHuenut</a> is a color editor I built to change one range of hues into another. I draw a curve to pair each original hue with its replacement and see the result plotted on a doughnut-shaped surface. In <a href="https://xyhtamura.github.io/gahuema/" rel="noopener noreferrer" target="_blank">GaHueMa</a>, I pick a color and pull nearby hues toward it or push them away.</li>
       </ul>
     </div>
   </div>
@@ -296,7 +298,7 @@
     </div>
     <div class="work-copy">
       <ul class="work-summary">
-        <li>I wrote and performed all the songs in <a href="https://xyhtamura.github.io/the-magic-staff/" rel="noopener noreferrer" target="_blank">The Magic Staff</a>, a play staged in 1999 when I was a child.</li>
+        <li>My work as a singer-songwriter spans musical theater, experimental pop, and film. I wrote and performed all the songs in <a href="https://xyhtamura.github.io/the-magic-staff/" rel="noopener noreferrer" target="_blank">The Magic Staff</a>, a play staged in 1999 when I was a child.</li>
         <li>Most of my songwriting is <strong>experimental pop</strong>. I’m interested in how a listener finds the groove of a song in an unfamiliar meter, and how I can change the character of an acoustic instrument in the studio.</li>
         <li>For <strong>“Lie,”</strong> I layered harp recordings and broke them into grains to get the sound of a thousand harps playing together. In <strong>“Know Me Do,”</strong> I pitched the kick drums so you can hear each hit scoop and dip.</li>
         <li>I hummed <strong>“Aso nga Tin-aw”</strong> for a Filipino documentary. For the accompaniment I wanted a sound somewhere between a guitar, a harp, and a kubing, a bamboo jaw harp.</li>
@@ -379,8 +381,8 @@
     </div>
     <div class="work-copy">
       <ul class="work-summary">
-        <li><a href="https://xyhtamura.github.io/gliese/" rel="noopener noreferrer" target="_blank">Gliese</a> is a delay and reverb based on my undergraduate <a href="https://xyhtamura.github.io/gliese/application%20of%20the%20lagrangian%20thesis.pdf" rel="noopener noreferrer" target="_blank">physics thesis</a>. I traced the paths sound takes through layers of ocean and atmosphere and used their travel times to make echoes. I wanted to hear what it might be like inside the ocean’s long-range sound channel.</li>
-        <li><a href="https://xyhtamura.github.io/unbounded-organ/" rel="noopener noreferrer" target="_blank">The Unbounded Organ</a> lets me model an organ pipe as short as 8.575 mm or as long as 40,075 km, about the circumference of Earth. At those lengths, what the software can represent and what a listener can hear become different questions.</li>
+        <li><a href="https://xyhtamura.github.io/gliese/" rel="noopener noreferrer" target="_blank">Gliese</a> is an audio effect that simulates echoes and reverberation. I built it from my undergraduate <a href="https://xyhtamura.github.io/gliese/application%20of%20the%20lagrangian%20thesis.pdf" rel="noopener noreferrer" target="_blank">physics thesis</a>. I traced the paths sound takes through layers of ocean and atmosphere and used their travel times to make echoes. I wanted to hear what it might be like inside the ocean’s long-range sound channel.</li>
+        <li><a href="https://xyhtamura.github.io/unbounded-organ/" rel="noopener noreferrer" target="_blank">The Unbounded Organ</a> is a virtual pipe organ I built to hear what happens as a pipe grows longer. I can model a pipe as short as 8.575 mm or as long as 40,075 km, about the circumference of Earth. As the pipe grows from meters to kilometers, a musical note gives way to a diffuse echo.</li>
         <li>In <a href="https://xyhtamura.github.io/blog/radial-poetics-planets-stars.html" rel="noopener noreferrer" target="_blank">Radial Poetics</a> and <a href="https://xyhtamura.github.io/#composition-without-audition" rel="noopener noreferrer" target="_blank">Composition Without Audition</a>, I ask what it means to compose for those scales. A pipe can extend beyond the range of hearing, beyond what a computer can simulate, or beyond the conditions in which sound can travel.</li>
       </ul>
     </div>
@@ -426,9 +428,9 @@
     </div>
     <div class="work-copy">
       <ul class="work-summary">
-        <li><a href="https://xyhtamura.github.io/anexacta/" rel="noopener noreferrer" target="_blank">Anexacta</a> is a set of synthesizers that use a mathematical notation for timbre. In <a href="https://xyhtamura.github.io/anexacta/aliquoto/" rel="noopener noreferrer" target="_blank">Aliquoto</a>, I can build a sound one sine wave at a time, placing tones above or below the fundamental.</li>
+        <li><a href="https://xyhtamura.github.io/anexacta/" rel="noopener noreferrer" target="_blank">Anexacta</a> is a family of browser synthesizers I built around a shared notation for timbre, the quality that makes two sounds at the same pitch sound different. In <a href="https://xyhtamura.github.io/anexacta/aliquoto/" rel="noopener noreferrer" target="_blank">Aliquoto</a>, I can build a sound one sine wave at a time, placing tones above or below the fundamental.</li>
         <li><a href="https://xyhtamura.github.io/anexacta/cella/" rel="noopener noreferrer" target="_blank">Cella</a> uses those same frequency choices to shape how an incoming sound resonates. <a href="https://xyhtamura.github.io/anexacta/moire/" rel="noopener noreferrer" target="_blank">Moiré</a> uses the notation for FM synthesis, where one oscillator changes the frequency of another.</li>
-        <li>I built <a href="https://xyhtamura.github.io/physa/" rel="noopener noreferrer" target="_blank">Physa</a> while researching <a href="https://xyhtamura.github.io/#biomemristor-as-instrument" rel="noopener noreferrer" target="_blank">Biomemristor as Instrument</a>. I wanted to hear how a synthesizer would sound with a simulated memristor in its circuit. I can also use it as an effect on a voice, where it produces echoes.</li>
+        <li><a href="https://xyhtamura.github.io/physa/" rel="noopener noreferrer" target="_blank">Physa</a> is a synthesizer and vocal effect I built while researching <a href="https://xyhtamura.github.io/#biomemristor-as-instrument" rel="noopener noreferrer" target="_blank">Biomemristor as Instrument</a>. It simulates a memristor, a circuit component whose resistance depends on the current that has passed through it. When I sing through Physa, I hear echoes of my voice.</li>
       </ul>
     </div>
   </div>
@@ -473,7 +475,8 @@
     </div>
     <div class="work-copy">
       <ul class="work-summary">
-        <li>I built <a href="https://xyhtamura.github.io/sgueltch/" rel="noopener noreferrer" target="_blank">Sgueltch</a> to see what digital rot might look like. In <a href="https://xyhtamura.github.io/sgueltch/pixel-lesions/" rel="noopener noreferrer" target="_blank">Pixel Lesions</a>, you pick a spot on a photograph. A patch spreads from that spot, and the tool sorts the pixels inside it.</li>
+        <li><a href="https://xyhtamura.github.io/sgueltch/" rel="noopener noreferrer" target="_blank">Sgueltch</a> is a suite of tools I built to distort images and type. The name falls somewhere between <em>squelch</em> and <em>glitch</em>. I wanted to see what a digital glitch would look like if it could ooze, spread, or rot.</li>
+        <li>In <a href="https://xyhtamura.github.io/sgueltch/pixel-lesions/" rel="noopener noreferrer" target="_blank">Pixel Lesions</a>, you pick a spot on a photograph. A patch spreads from that spot, and the tool sorts the pixels inside it.</li>
         <li>For <a href="https://xyhtamura.github.io/sgueltch/goopCodecs/" rel="noopener noreferrer" target="_blank">goopCodecs</a>, I wrote image formats that would break up in different ways. Ooid stores an image as overlapping soft spots and Scute stores it as scales, so altering the data changes those shapes.</li>
         <li><a href="https://xyhtamura.github.io/sgueltch/typebojangler/" rel="noopener noreferrer" target="_blank">TypeBojangler</a> varies the size and angle of individual letters as you type. <a href="https://xyhtamura.github.io/sgueltch/colorclotter/" rel="noopener noreferrer" target="_blank">ColorClotter</a> reduces an image’s palette and distributes the colors in a noise pattern.</li>
       </ul>
@@ -504,6 +507,7 @@
     <h3 id="e-lit-title">Electronic literature and textual computation</h3>
     <p class="credit">Poems and hypertexts you read in a browser</p>
   </header>
+  <p>In my electronic literature, I write both the text and the rules for reading it. A reader can trace a borrowed word back to its source, choose a route through a poem, or watch the letters drift apart.</p>
   <ul class="text-works" aria-label="Works with text">
     <li class="text-work">
       <h4><a href="https://xyhtamura.github.io/of-another-shore/" target="_blank" rel="noopener noreferrer">Of Another Shore</a></h4>
@@ -556,6 +560,72 @@
   </div>
 </article>
 </section>
+<section id="other-works" class="selection"><h2 id="other-words">Other works</h2>
+<article id="work-istorya" tabindex="-1" class="work-entry" data-labs="">
+  <header class="work-head">
+    <h3>Istorya sang Bȧlatyagon <span class="year">2025</span></h3>
+    <p class="credit">Affect Atlas · Atipan+ Gender Audit, Iloilo</p>
+  </header>
+  <div class="work-top">
+    <div class="collage">
+      <!-- collage:istorya -->
+      <div class="collage-row">
+        <a class="slot" href="media/collage/istorya-workshop.jpg" style="--ar:1.7778"><img src="media/collage/istorya-workshop.jpg" width="800" height="450" loading="lazy" alt="Introducing the Atipan+ workshop in Iloilo"></a>
+        <a class="slot" href="media/collage/istorya-writing.jpg" style="--ar:1.8045"><img src="media/collage/istorya-writing.jpg" width="960" height="532" loading="lazy" alt="Participants writing on colored notes in the workshop circle"></a>
+      </div>
+      <div class="collage-row">
+        <a class="slot" href="media/collage/istorya-mapping.jpg" style="--ar:1.7778"><img src="media/collage/istorya-mapping.jpg" width="960" height="540" loading="lazy" alt="Participants placing notes on a projected map of Panay and Guimaras"></a>
+        <a class="slot" href="media/collage/istorya-map.jpg" style="--ar:1.6854"><img src="media/collage/istorya-map.jpg" width="1200" height="712" loading="lazy" alt="Locations and stories on the digital Affect Atlas"></a>
+      </div>
+      <div class="collage-row">
+        <a class="slot" href="media/collage/istorya-performance.jpg" style="--ar:1.7778"><img src="media/collage/istorya-performance.jpg" width="960" height="540" loading="lazy" alt="A group performing a scene in front of the workshop notes"></a>
+        <a class="slot" href="media/collage/istorya-discussion.jpg" style="--ar:1.7329"><img src="media/collage/istorya-discussion.jpg" width="960" height="554" loading="lazy" alt="A participant pointing to the group’s handwritten notes"></a>
+      </div>
+      <!-- /collage -->
+    </div>
+    <div class="work-copy">
+      <ul class="work-summary">
+        <li><strong>Istorya sang Bȧlatyagon</strong> was a pilot workshop on menstruation for communities in Panay and Guimaras. I worked as a researcher, translator, and facilitator with the Atipan+ Gender Audit team in Iloilo.</li>
+        <li>I helped design the <strong>Affect Atlas</strong>, a storytelling exercise in Hiligaynon. Participants used words and images to mark places on a shared map with their memories of menstruation. We brought those stories into performance and group discussion.</li>
+        <li>People spoke of the pride of becoming <em>dalaga</em> and how attitudes toward menstrual shame had changed. They compared cloth <em>pasador</em> with disposable pads, and plant remedies with those from the drugstore.</li>
+        <li>In my <a href="https://xyhtamura.github.io/istorya-sang-balatyagon/" target="_blank" rel="noopener noreferrer">critical essay and digital installation</a>, I asked how humor and creative writing could help people speak about intimate experiences, and what we could learn as researchers from the stories they chose to tell.</li>
+      </ul>
+    </div>
+  </div>
+</article>
+<article id="work-tanim-kalye" tabindex="-1" class="work-entry" data-labs="">
+  <header class="work-head">
+    <h3>Tanim-Kalye <span class="year">2025</span></h3>
+    <p class="credit">Poetry installation · Quezon City Biennial</p>
+  </header>
+  <div class="work-top">
+    <div class="collage">
+      <!-- collage:tanim-kalye -->
+      <div class="collage-row">
+        <a class="slot" href="media/collage/tanim-street.jpg" style="--ar:0.5625"><img src="media/collage/tanim-street.jpg" width="540" height="960" loading="lazy" alt="Overhead wires and storefronts on a narrow street in Krus na Ligas"></a>
+        <a class="slot" href="media/collage/tanim-guide.jpg" style="--ar:0.7500"><img src="media/collage/tanim-guide.jpg" width="720" height="960" loading="lazy" alt="The ligas tree in a guide to the trees of UP Diliman"></a>
+        <a class="slot" href="media/collage/tanim-ligas.jpg" style="--ar:0.7058"><img src="media/collage/tanim-ligas.jpg" width="650" height="921" loading="lazy" alt="Pink ligas leaves and branches tracing streets in Krus na Ligas"></a>
+        <a class="slot" href="media/collage/tanim-fern.jpg" style="--ar:0.7052"><img src="media/collage/tanim-fern.jpg" width="677" height="960" loading="lazy" alt="Pale Diliman fern fronds forming a street map on dark blue"></a>
+        <a class="slot" href="media/collage/tanim-rice.jpg" style="--ar:0.7052"><img src="media/collage/tanim-rice.jpg" width="677" height="960" loading="lazy" alt="Street corners drawn with green rice plants"></a>
+      </div>
+      <div class="collage-row">
+        <a class="slot" href="media/collage/tanim-rice-window.jpg" style="--ar:0.7500"><img src="media/collage/tanim-rice-window.jpg" width="720" height="960" loading="lazy" alt="Light through the rice map printed on acetate"></a>
+        <a class="slot" href="media/collage/tanim-window.jpg" style="--ar:1.3333"><img src="media/collage/tanim-window.jpg" width="960" height="720" loading="lazy" alt="The row of acetate maps in the window of Carinderia Sefali"></a>
+        <a class="slot" href="media/collage/tanim-fern-window.jpg" style="--ar:0.7500"><img src="media/collage/tanim-fern-window.jpg" width="720" height="960" loading="lazy" alt="The fern map hanging in front of the window grille"></a>
+      </div>
+      <!-- /collage -->
+    </div>
+    <div class="work-copy">
+      <ul class="work-summary">
+        <li><strong>Tanim-Kalye</strong> is a poetry installation for the Quezon City Biennial. I redrew the street map of Krus na Ligas using images of plants that figure in the neighborhood’s history and in the memories of its residents.</li>
+        <li>To decide which plants belonged on the map, I consulted residents, barangay officials, and botanists at the UP Institute of Biology. Part of the work was asking who gets to describe a place and whose knowledge goes into a map.</li>
+        <li>I inverted the colors of photographs of ligas, rice, Diliman fern, mulberry, pungapong, and pongamia. I pieced the images together into roads until the street patterns began to look like glyphs.</li>
+        <li>I printed the <a href="https://xyhtamura.github.io/tanim-kalye/" target="_blank" rel="noopener noreferrer">botanical maps</a> on acetate and hung them in the window of Carinderia Sefali, a neighborhood eatery. Daylight turned the window into a lightbox and the maps into X-rays of the surrounding blocks.</li>
+      </ul>
+    </div>
+  </div>
+</article>
+</section>
 </div>
 <footer><a href="https://xyhtamura.github.io/">More works by Xyh Tamura ↗</a></footer>
   </main>
@@ -568,7 +638,7 @@
 
   <script type="module" src="player.mjs?v=closing-links"></script>
   <script type="module" src="demos.mjs?v=demobox"></script>
-  <script type="module" src="selection.mjs?v=deck"></script>
+  <script type="module" src="selection.mjs?v=sections"></script>
   <script type="module" src="songs.mjs?v=deck"></script>
 </body>
 </html>

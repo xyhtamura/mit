@@ -647,7 +647,8 @@ body { container-type: inline-size; }
   margin: 3rem calc(50% - 50cqw) 0;
 }
 main > footer { max-width: 78rem; margin: 3rem auto; }
-#labs { margin-top: 0; padding-top: clamp(3rem, 8vw, 6.5rem); }
+#labs, #other-works { margin-top: 0; padding-top: clamp(3rem, 8vw, 6.5rem); }
+#other-words { scroll-margin-top: clamp(3rem, 8vw, 6.5rem); }
 .selection > h2 {
   padding: 0 var(--page-inset) clamp(.2rem, 1vw, .6rem);
   font: 400 clamp(2.4rem, 5.6vw, 4.6rem)/1 var(--font-display);
@@ -674,6 +675,7 @@ main > footer { max-width: 78rem; margin: 3rem auto; }
   counter-increment: entry;
 }
 .work-entry[hidden] { display: none; }
+#other-works .work-entry { --cols: minmax(0, 1fr) minmax(0, 1fr); }
 .work-entry { scroll-margin-top: 1.2rem; }
 .work-entry:nth-child(1 of .work-entry:not([hidden])) { margin-block-start: clamp(1.2rem, 3vw, 2.2rem); }
 .work-entry > * { grid-column: 1 / -1; }
@@ -855,8 +857,6 @@ main > footer { max-width: 78rem; margin: 3rem auto; }
 .work-sequence > .selection { width: auto; margin-inline: 0; margin-block-start: 0; }
 
 .work-navigation {
-  position: sticky;
-  top: max(.4rem, calc(50svh - 6rem));
   height: 0;
   z-index: 3;
 }
@@ -878,21 +878,52 @@ main > footer { max-width: 78rem; margin: 3rem auto; }
 }
 
 .work-dots {
-  position: absolute;
-  inset-inline-end: .3rem;
-  padding-block: .2rem;
+  --dot-color: var(--teal);
+  --step: clamp(1.55rem, 8.5svh, 1.85rem);
+  position: fixed;
+  z-index: 3;
+  top: 50%;
+  transform: translateY(-50%);
+  inset-inline-end: .45rem;
+  display: grid;
+  gap: .65rem;
+}
+.work-rail, .work-dots .intro-dot {
   background: #fff7e8;
   border: 1px solid var(--rule);
   border-radius: 2rem;
+}
+.work-rail {
+  display: grid;
+  gap: .45rem;
+  padding: .25rem .2rem;
+}
+.work-dots .intro-dot {
+  --dot-color: var(--violet);
+  width: auto;
+  height: auto;
+  aspect-ratio: 1;
+  justify-self: stretch;
+  background: var(--lilac);
+  border-color: var(--bezel-color);
+}
+.lab-dots {
+  --dot-color: hsl(var(--lab-h) 62% 27%);
+  border-radius: 2rem;
+  outline: 1px solid hsl(var(--lab-h) 46% 42%);
+  outline-offset: -1px;
+  background: hsl(var(--lab-h) 58% 85%);
 }
 .work-dots a {
   position: relative;
   display: block;
   width: 1.85rem;
-  height: 1.85rem;
+  height: var(--step);
+  border-radius: 50%;
   color: var(--ink);
   font-size: 0;
 }
+.work-dots a:focus-visible { outline-offset: -3px; }
 .work-dots a::before {
   content: "";
   position: absolute;
@@ -901,32 +932,43 @@ main > footer { max-width: 78rem; margin: 3rem auto; }
   box-sizing: border-box;
   width: .56rem;
   height: .56rem;
-  border: 1.5px solid var(--teal);
+  border: 1.5px solid var(--dot-color);
   border-radius: 50%;
 }
+.work-dots a:is(:hover, :focus-visible)::before { border-width: 3px; }
 .work-dots a[aria-current]::before {
   width: .82rem;
   height: .82rem;
-  background: var(--teal);
+  background: var(--dot-color);
 }
-.work-dots a:is(:hover, :focus-visible) span {
+.work-dots a:hover span, .work-dots:not(:has(a:hover)) a:focus-visible span {
   position: absolute;
-  inset-inline-end: calc(100% + .4rem);
+  inset-inline-end: calc(100% + .65rem);
   top: 50%;
   transform: translateY(-50%);
   width: max-content;
+  max-width: calc(100vw - 6rem);
   padding: .3rem .7rem;
   background: var(--ink);
   color: var(--field);
+  border: 1px solid var(--rule);
   border-radius: .5rem;
   font-size: .92rem;
+  line-height: 1.3;
+  pointer-events: none;
+}
+.work-dots small {
+  display: block;
+  color: var(--sequence-ink);
+  font-size: .88em;
 }
 /* Room for the lab tabs on the left and the work dots on the right. */
 @media (min-width: 48rem) {
   .work-sequence .selection { --page-inset: max(3.4rem, calc((100cqw - 78rem) / 2)); }
 }
-.work-dots .lab-dot::before { border-color: hsl(var(--lab-h) 62% 27%); }
-.work-dots .lab-dot[aria-current]::before { background: hsl(var(--lab-h) 62% 27%); }
+@media (min-width: 48rem) and (height > 20rem) {
+  :root:not(.single-work) main { width: min(100% - 6.8rem, 76rem); }
+}
 
 /* Side tabs for the labs, shown while reading the lab entries. */
 .lab-rail {
@@ -969,6 +1011,7 @@ main > footer { max-width: 78rem; margin: 3rem auto; }
 }
 @media (max-width: 47.999rem), (max-height: 20rem) {
   .work-navigation {
+    position: sticky;
     height: auto;
     top: 0;
     background: var(--field);

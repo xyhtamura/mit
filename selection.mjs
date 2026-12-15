@@ -29,20 +29,35 @@ const rail = document.querySelector(".lab-rail");
 const single = document.documentElement.classList.contains("single-work");
 
 const navigation = document.querySelector(".work-navigation");
-const dots = navigation.querySelector(".work-dots");
+const intro = { entry: document.querySelector("#intro"), link: navigation.querySelector(".intro-dot") };
+const dots = navigation.querySelector(".work-rail");
 const picker = navigation.querySelector("select");
-const works = [...document.querySelectorAll(".work-entry")].map(entry => {
-  const heading = entry.querySelector("h3").cloneNode(true);
-  heading.querySelector(".year")?.remove();
-  const name = heading.textContent.trim();
-  const link = document.createElement("a");
-  link.href = "#" + entry.id;
-  const label = document.createElement("span");
-  label.textContent = name;
-  link.append(label);
-  if (entry.closest("#labs")) link.classList.add("lab-dot");
-  dots.append(link);
-  return { entry, link, name };
+picker.add(new Option(intro.link.textContent, intro.entry.id));
+
+// Build both navigators in page order, with one group per section.
+const groups = [...sequence.querySelectorAll(".selection")].map(section => {
+  const group = document.createElement("div");
+  group.setAttribute("role", "group");
+  if (section === labSection) group.className = "lab-dots";
+  dots.append(group);
+  const options = document.createElement("optgroup");
+  picker.append(options);
+  const works = [...section.querySelectorAll(".work-entry")].map(entry => {
+    const heading = entry.querySelector("h3").cloneNode(true);
+    heading.querySelector(".year")?.remove();
+    const name = heading.textContent.trim();
+    const link = document.createElement("a");
+    link.href = "#" + entry.id;
+    const label = document.createElement("span");
+    label.textContent = name;
+    const caption = document.createElement("small");
+    caption.setAttribute("aria-hidden", "true"); // The group already names the section.
+    label.append(caption);
+    link.append(label);
+    group.append(link);
+    return { entry, link, name, caption };
+  });
+  return { section, heading: section.querySelector("h2"), group, options, works };
 });
 
 let visibleWorks = [];
@@ -52,7 +67,9 @@ let frame = 0;
 function markCurrentWork() {
   frame = 0;
   const readingLine = innerHeight * 0.32;
-  const current = visibleWorks.findLast(({entry}) => entry.getBoundingClientRect().top <= readingLine);
+  const atEnd = scrollY + innerHeight >= document.documentElement.scrollHeight - 1;
+  const current = atEnd ? visibleWorks.at(-1)
+    : visibleWorks.findLast(({start}) => start.getBoundingClientRect().top <= readingLine) ?? intro;
   if (current === currentWork) return;
   currentWork?.link.removeAttribute("aria-current");
   currentWork = current;
@@ -75,7 +92,8 @@ function scheduleUpdate() {
 }
 
 function selectLab() {
-  const lab = labOptions.querySelector(":checked").value;
+  const selected = labOptions.querySelector(":checked");
+  const lab = selected.value;
   sequence.dataset.lab = lab;
   for (const button of rail.querySelectorAll("button")) {
     button.setAttribute("aria-pressed", button.dataset.lab === lab);
@@ -84,11 +102,24 @@ function selectLab() {
     entry.hidden = !entry.dataset.labs.split(" ").includes(lab);
     if (entry.hidden) entry.querySelectorAll("video, audio").forEach(media => media.pause());
   }
-  visibleWorks = works.filter(({entry}) => !entry.hidden);
-  for (const {entry, link} of works) link.hidden = entry.hidden;
-  picker.replaceChildren(new Option("Choose a work", ""),
-    ...visibleWorks.map(({entry, name}) => new Option(name, entry.id)));
-  picker.options[0].disabled = true;
+  visibleWorks = [];
+  for (const { section, heading, group, options, works } of groups) {
+    const title = section === labSection ? selected.labels[0].textContent.trim()
+      : heading.textContent.trim();
+    group.setAttribute("aria-label", title);
+    options.label = title;
+    options.replaceChildren();
+    for (const work of works) {
+      const { entry, link, name, caption } = work;
+      link.hidden = entry.hidden;
+      if (entry.hidden) continue;
+      caption.textContent = title;
+      // A jump to a section heading should mark its first visible work.
+      work.start = options.children.length ? entry : heading;
+      visibleWorks.push(work);
+      options.append(new Option(name, entry.id));
+    }
+  }
   picker.value = currentWork?.entry.id ?? "";
   markCurrentWork();
 }
