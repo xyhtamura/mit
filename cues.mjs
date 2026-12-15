@@ -18,7 +18,7 @@ export const works = {
   aliquoto: { label: "Aliquoto", href: "https://xyhtamura.github.io/anexacta/aliquoto/" },
   handcam: { label: "Handcam reel", href: new URL("./media/clips/03-handcam-reel.mp4", import.meta.url).href },
   tanimKalye: { label: "Tanim-Kalye", href: "https://xyhtamura.github.io/tanim-kalye/" },
-  impossibility: { label: "The Impossibility of Form in the Mind", href: "https://xyhtamura.github.io/#the-impossibility-of-form-in-the-mind" },
+  impossibility: { label: "The Impossibility of Form in the Mind", href: "https://www.youtube.com/watch?v=kkkaUMaLbkI" },
   open4: { label: "Open4 at VIDEOAKTION #7", href: "https://www.attaqueerlevisible.com/videoaktion-7/" },
   drawingTheHours: { label: "Drawing the Hours", href: "https://xyhtamura.github.io/drawing-the-hours/" },
   cornice: { label: "Cornice", href: "https://xyhtamura.github.io/cornice/" },
@@ -95,12 +95,32 @@ const frames = cuts.flatMap(([seconds, work, companion]) => {
   return frame === excerptStart ? [[frame, "xyhnthesizer"], resumed] : [resumed];
 });
 
-export const cues = frames.slice(0, -1).flatMap(([start, work, companion], index) => work && start < endFrame ? [{
+const original = frames.slice(0, -1).flatMap(([start, work, companion], index) => work && start < endFrame ? [{
   work,
   companion,
   start: Math.max(0, start - trimStartFrames) / 30,
   end: (Math.min(frames[index + 1][0], endFrame) - trimStartFrames) / 30,
 }] : []);
+
+// Keep fields and formats, then move studies and professional work forward.
+const opening = original.flatMap(cue => {
+  if (cue.start < 27.2) return [{ ...cue, end: Math.min(cue.end, 27.2) }];
+  if (cue.end <= 32.3) return [];
+  return [{ ...cue, start: Math.max(32.3, cue.start) - 5.1, end: cue.end - 5.1 }];
+});
+
+// Closing shots remain clickable without title badges or side galleries.
+works.harvest = { label: "Harvests Happen", href: "https://xyhtamura.github.io/harvests-happen/" };
+works.prolepsis = { label: "Prolepsis", href: "https://xyhtamura.github.io/hindcasts/prolepsis/" };
+export const cues = [
+  ...opening,
+  { start: 49.1, end: 51.5, work: "harvest" },
+  { start: 1613 / 30, end: 56.6, work: "kikik" },
+  { start: 61.2, end: 63.7, work: "impossibility" },
+  { start: 63.7, end: 66.4, work: "loveLetter" },
+  { start: 66.4, end: 69.2, work: "prolepsis" },
+];
+export const badgeEnd = 47.2;
 
 const sidePairs = [
   [
@@ -118,7 +138,7 @@ const sidePairs = [
 ];
 
 // Give the on-camera gaps within the montage their own pairs.
-export const sideCues = cues.flatMap(({ start }, index) => {
-  const previousEnd = cues[index - 1]?.end ?? 0;
+export const sideCues = opening.flatMap(({ start }, index) => {
+  const previousEnd = opening[index - 1]?.end ?? 0;
   return previousEnd < start ? [{ start: previousEnd, end: start }] : [];
 }).map((cue, index) => ({ ...cue, works: sidePairs[index % sidePairs.length] }));

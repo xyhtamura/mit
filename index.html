@@ -28,6 +28,10 @@
     <div class="stage">
       <div class="player">
         <video id="intro-video" aria-label="Portfolio video" controls playsinline preload="metadata" hidden></video>
+        <button class="intro-play" type="button" hidden>
+          <span>Play interactive video
+          <small>The works shown are clickable.</small></span>
+        </button>
         <div class="player-status" id="player-status" role="status">Video unavailable.</div>
         <a class="shot-link" id="shot-link" target="_blank" rel="noopener noreferrer" aria-describedby="link-note" hidden>
           <span id="shot-title"></span>
@@ -562,7 +566,7 @@
     <p></p>
   </dialog>
 
-  <script type="module" src="player.mjs?v=demobox"></script>
+  <script type="module" src="player.mjs?v=closing-links"></script>
   <script type="module" src="demos.mjs?v=demobox"></script>
   <script type="module" src="selection.mjs?v=deck"></script>
   <script type="module" src="songs.mjs?v=deck"></script>

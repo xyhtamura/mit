@@ -1,4 +1,4 @@
-import { cues, sideCues, works } from "./cues.mjs?v=writing";
+import { badgeEnd, cues, sideCues, works } from "./cues.mjs?v=closing-links";
 
 const video = document.querySelector("#intro-video");
 const player = video.parentElement;
@@ -14,8 +14,8 @@ const workList = document.querySelector("#work-list");
 // Both cuts share one edit list, so cue times and captions apply to either file.
 const landscape = matchMedia("(min-width: 35rem) and (min-aspect-ratio: 6/5)");
 const sources = {
-  portrait: "./intro.mp4?v=writing",
-  landscape: "./intro-landscape.mp4?v=writing",
+  portrait: "./intro.mp4?v=full69",
+  landscape: "./intro-landscape.mp4?v=full69",
 };
 let landscapeFailed = false;
 let captionsLoaded = false;
@@ -87,6 +87,8 @@ function updateShotLink() {
   player.toggleAttribute("data-paired-shot", !shotCompanion.hidden);
   if (work) {
     shotLink.href = work.href;
+    shotLink.setAttribute("aria-label", work.label);
+    shotTitle.style.display = track.activeCues[0].startTime >= badgeEnd ? "none" : "";
     shotTitle.textContent = work.label;
   }
   if (companion) {
@@ -108,7 +110,7 @@ async function loadCaptions() {
   if (captionsLoaded) return;
   captionsLoaded = true;
   try {
-    const response = await fetch("./intro.vtt?v=reaper-trim");
+    const response = await fetch("./intro.vtt?v=full69");
     if (!response.ok) return;
 
     // Give the local server's generic MIME type an explicit WebVTT type.
@@ -128,6 +130,20 @@ async function loadCaptions() {
 }
 
 // Swap cuts when the viewport turns, keeping the playhead and play state.
+const introPlay = player.querySelector(".intro-play");
+let started = false;
+introPlay.addEventListener("click", () => {
+  video.focus({ preventScroll: true });
+  video.play().catch(() => { introPlay.hidden = false; });
+});
+video.addEventListener("play", () => {
+  started = true;
+  introPlay.hidden = true;
+});
+video.addEventListener("seeking", () => {
+  if (video.currentTime > 0) introPlay.hidden = true;
+});
+
 function chooseSource() {
   const src = landscape.matches && !landscapeFailed ? sources.landscape : sources.portrait;
   if (video.getAttribute("src") === src) return;
@@ -147,6 +163,7 @@ function chooseSource() {
 video.addEventListener("loadedmetadata", () => {
   status.hidden = true;
   video.hidden = false;
+  introPlay.hidden = started || video.currentTime > 0;
   player.style.setProperty("--video-ratio", video.videoWidth / video.videoHeight);
   player.dataset.cut = video.videoWidth > video.videoHeight ? "landscape" : "portrait";
   loadSideWorks();
@@ -163,6 +180,7 @@ video.addEventListener("error", () => {
   status.textContent = "The video could not load.";
   status.hidden = false;
   video.hidden = true;
+  introPlay.hidden = true;
   shotLink.hidden = true;
   shotCompanion.hidden = true;
   gallery.hidden = true;

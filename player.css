@@ -446,6 +446,69 @@ a:hover { text-decoration-thickness: .15em; }
 .demo-stage iframe { display: block; width: 100%; height: 100%; border: 0; }
 
 /* Before loading, the whole box is the button. */
+.intro-play {
+  position: absolute;
+  inset: 0;
+  height: 100%;
+  padding: 0;
+  isolation: isolate;
+  container-type: size;
+  overflow: hidden;
+  z-index: 5;
+  width: 100%;
+  border: 0;
+  color: white;
+  background:
+    linear-gradient(#02080655, #02080655),
+    url("media/collage/cytophones-windows.jpg") left top / 52% 56% no-repeat,
+    url("media/collage/gliese-rays.jpg") right top / 50% 58% no-repeat,
+    url("media/collage/sgueltch-lesions.jpg") left bottom / 52% 52% no-repeat,
+    url("media/collage/eosforos-roil.jpg") right bottom / 50% 53% no-repeat,
+    #050707;
+  text-shadow: 0 1px 4px #120820;
+  font: 700 clamp(1.1rem, 3vw, 1.65rem)/1.2 var(--font-body);
+  cursor: pointer;
+}
+.intro-play::before, .intro-play::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+}
+.intro-play::before {
+  background: url("media/collage/gliese-tool.jpg") center / cover;
+  mix-blend-mode: screen;
+  opacity: .75;
+}
+.intro-play::after {
+  margin: auto;
+  width: 100cqmin;
+  height: 100cqmin;
+  background: url("media/stills/pollinator.png") center / contain no-repeat;
+  mask-image: linear-gradient(to right, transparent, black 10% 90%, transparent);
+}
+.player[data-cut="portrait"] .intro-play::after {
+  mask-image: linear-gradient(transparent, black 10% 90%, transparent);
+}
+.intro-play span {
+  position: absolute;
+  inset: auto 0 0;
+  padding: 12cqh .25rem 6cqh;
+  background: linear-gradient(transparent, #020605e6 62%);
+}
+.player:has(.intro-play:not([hidden])) :is(.shot-link, .side-gallery) { visibility: hidden; }
+.intro-play small { display: block; margin-top: .4rem; font-size: .9rem; font-weight: 400; }
+.intro-play:hover { color: #fff2bc; }
+.intro-play:focus-visible { outline: 3px solid white; outline-offset: -5px; }
+
+#cytophones-demo { --preview: url("media/stills/cytophones-demo.jpg"); }
+#gliese-demo { --preview: url("media/stills/gliese-demo.jpg"); }
+#metachamber-demo { --preview: url("media/stills/metachamber-demo.jpg"); }
+#physa-demo { --preview: url("media/stills/physa-demo.jpg"); }
+#roil-demo { --preview: url("media/stills/roil-demo.jpg"); }
+#sgueltch-demo { --preview: url("media/stills/sgueltch-demo.jpg"); }
+#tabota-demo { --preview: url("media/stills/tabota-demo.jpg"); }
+
 .demo-load {
   display: grid;
   place-content: center;
@@ -455,8 +518,9 @@ a:hover { text-decoration-thickness: .15em; }
   height: 100%;
   border: 0;
   background:
-    radial-gradient(ellipse 70% 60% at 50% 45%, hsl(165 30% 26% / .55), transparent 70%),
-    var(--demo-ground);
+    radial-gradient(ellipse at center, #0d101bd9, #10142166 80%),
+    var(--preview) center / cover no-repeat, var(--demo-ground);
+  text-shadow: 0 1px 4px #090810;
   color: hsl(48 50% 92%);
   font: 700 1.15rem/1.2 var(--font-body);
   cursor: pointer;
@@ -477,7 +541,7 @@ a:hover { text-decoration-thickness: .15em; }
 .demo-load:focus-visible { outline: 3px solid hsl(48 80% 70%); outline-offset: -6px; }
 
 #tabota-demo { --demo-h: 26rem; --demo-ground: #e3ebe6; }
-#tabota-demo .demo-load { color: var(--teal); background: var(--demo-ground); }
+
 #cytophones-demo { --demo-h: 46rem; }
 #metachamber-demo { --demo-h: 42rem; }
 #physa-demo { --demo-h: 43rem; }
@@ -775,11 +839,19 @@ main > footer { max-width: 78rem; margin: 3rem auto; }
 }
 
 
+/* The sequence sits on a dark field so each light entry sheet reads as its own
+   piece; only the section headings sit on the dark directly. */
 .work-sequence {
+  --sequence-field: #1f1d33;
+  --sequence-ink: hsl(165 38% 78%);
   width: 100cqw;
   margin-inline: calc(50% - 50cqw);
   margin-block-start: 3rem;
+  padding-block: clamp(1.6rem, 4vw, 3rem) clamp(3rem, 7vw, 5.5rem);
+  background: var(--sequence-field);
 }
+.work-sequence .selection > h2 { color: var(--sequence-ink); }
+.work-sequence .work-entry { box-shadow: 0 0 0 1px #ffffff1f, 0 1.4rem 2.8rem -1.6rem #0009; }
 .work-sequence > .selection { width: auto; margin-inline: 0; margin-block-start: 0; }
 
 .work-navigation {
