@@ -110,7 +110,7 @@ async function loadCaptions() {
   if (captionsLoaded) return;
   captionsLoaded = true;
   try {
-    const response = await fetch("./intro.vtt?v=full69");
+    const response = await fetch("./intro.vtt?v=sts");
     if (!response.ok) return;
 
     // Give the local server's generic MIME type an explicit WebVTT type.

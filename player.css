@@ -60,12 +60,6 @@ h1 {
   letter-spacing: -.028em;
 }
 
-.subtitle {
-  margin: .35rem 0 0;
-  color: var(--teal);
-  font-size: .93rem;
-}
-
 h2 {
   font-family: var(--font-serif);
   font-size: clamp(1.3rem, 2.2vw, 1.6rem);
@@ -80,28 +74,48 @@ a:hover { text-decoration-thickness: .15em; }
   outline-offset: 4px;
 }
 
+/* Page index: plain links, not buttons, so nothing reads as a menu that opens. */
 .page-jumps {
   display: flex;
   flex-wrap: wrap;
-  justify-content: center;
-  gap: .5rem;
+  align-items: center;
+  justify-content: flex-end;
+  gap: .35rem 1.5rem;
+  font-weight: 700;
+  line-height: 1.25;
 }
 
 .intro-jump {
   display: inline-flex;
   align-items: center;
-  gap: .65rem;
   min-height: 2.75rem;
-  padding-inline: .9rem 1.05rem;
-  border: 1px solid #b5a4d1;
-  border-radius: .7rem;
-  background: linear-gradient(#f0e8fc, var(--lilac));
   color: var(--violet);
-  font-weight: 700;
-  text-decoration: none;
+  text-decoration: underline 1px transparent;
+  text-underline-offset: .22em;
+  transition: text-decoration-color .15s;
 }
+.intro-jump:hover { text-decoration-color: currentColor; }
 
-.intro-jump::after, .works-disclosure summary::after {
+.jump-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  column-gap: .85rem;
+  padding: .3rem .85rem .2rem;
+  border: 1px solid #c9bde0;
+  border-radius: .95rem .45rem 1.05rem .6rem;
+  background: var(--lilac);
+}
+.jump-label {
+  flex-basis: 100%;
+  color: var(--teal);
+  font: .82rem/1.2 var(--font-mono);
+}
+.jump-group .intro-jump { min-height: 2.2rem; }
+
+.site-jump { gap: .3rem; color: var(--teal); font-weight: 400; }
+
+.works-disclosure summary::after {
   content: "";
   inline-size: .44rem;
   block-size: .44rem;
@@ -111,7 +125,7 @@ a:hover { text-decoration-thickness: .15em; }
   transform: rotate(45deg) translateY(-.12rem);
 }
 
-.intro-jump:hover, .works-disclosure summary:hover { background: #ded3f3; }
+.works-disclosure summary:hover { background: #ded3f3; }
 
 @media (max-width: 39.99rem) and (orientation: portrait) {
   .page-header {
@@ -120,6 +134,9 @@ a:hover { text-decoration-thickness: .15em; }
   }
 
   .title-block { flex-basis: 100%; }
+  .page-jumps { justify-content: center; gap: 0 1.1rem; }
+  .jump-group { justify-content: center; text-align: center; }
+  .jump-group + .intro-jump { flex-basis: 100%; justify-content: center; }
 }
 
 .player {
@@ -283,8 +300,6 @@ a:hover { text-decoration-thickness: .15em; }
 }
 
 @media (min-width: 35rem) and (min-aspect-ratio: 6/5) and (max-height: 34rem) {
-  .subtitle { display: none; }
-
   .player { --video-height: 74svh; }
 
   .side-work { width: 27%; inset-block-start: 7%; }
@@ -862,7 +877,7 @@ main > footer { max-width: 78rem; margin: 3rem auto; }
 
 .work-navigation {
   height: 0;
-  z-index: 3;
+  z-index: 6;
 }
 .work-navigation[hidden], .work-dots a[hidden], .work-picker { display: none; }
 
@@ -885,7 +900,8 @@ main > footer { max-width: 78rem; margin: 3rem auto; }
   --dot-color: var(--teal);
   --step: clamp(1.55rem, 8.5svh, 1.85rem);
   position: fixed;
-  z-index: 3;
+  /* Above the intro's play poster (z-index 5), so the labels are not covered. */
+  z-index: 6;
   top: 50%;
   transform: translateY(-50%);
   inset-inline-end: .45rem;
@@ -978,7 +994,7 @@ main > footer { max-width: 78rem; margin: 3rem auto; }
 .lab-rail {
   position: fixed;
   inset: 50% auto auto 0;
-  z-index: 4;
+  z-index: 6;
   display: grid;
   justify-items: start;
   gap: .4rem;

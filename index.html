@@ -4,11 +4,20 @@
   <meta charset="utf-8">
   <meta name="robots" content="noindex">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Xyh Tamura · Portfolio video</title>
+  <title>Xyh Tamura · Portfolio of intermedia work and research</title>
+  <meta name="description" content="Xyh Tamura, artist-researcher, singer-songwriter, and creative technologist. Instruments, score tools, audio and video effects, electronic literature, and participatory research, with playable demos.">
+  <meta name="author" content="Xyh Tamura">
+  <meta name="theme-color" content="#e2e7d7">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Xyh Tamura · Portfolio of intermedia work and research">
+  <meta property="og:description" content="Instruments, score tools, audio and video effects, electronic literature, and participatory research, with playable demos.">
+  <link rel="icon" type="image/png" sizes="32x32" href="media/icons/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="media/icons/favicon-192.png">
+  <link rel="apple-touch-icon" href="media/icons/apple-touch-icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Averia+Gruesa+Libre&family=Averia+Sans+Libre:ital,wght@0,400;0,700;1,400&family=Averia+Serif+Libre:wght@400;700&family=Syne+Mono&display=swap">
-  <link rel="stylesheet" href="player.css?v=gliese-planet">
+  <link rel="stylesheet" href="player.css?v=page-index">
   <link rel="stylesheet" href="songs.css?v=demobox">
 </head>
 <body>
@@ -16,12 +25,16 @@
     <header class="page-header">
       <div class="title-block">
         <h1>Xyh Tamura</h1>
-        <p class="subtitle">Portfolio video · November 2026</p>
       </div>
       <nav class="page-jumps" aria-label="On this page">
         <a class="intro-jump" href="#intro-text">About Me</a>
-        <a class="intro-jump" href="#playable-demos">Selected works</a>
-        <a class="intro-jump" href="#labs">Works by lab</a>
+        <div class="jump-group" role="group" aria-labelledby="jump-intermedia">
+          <span class="jump-label" id="jump-intermedia">Selected Intermedia Work</span>
+          <a class="intro-jump" href="#playable-demos">Featured</a>
+          <a class="intro-jump" href="#labs">By lab</a>
+        </div>
+        <a class="intro-jump" href="#other-works">Participatory and Arts-Based Research</a>
+        <a class="intro-jump site-jump" href="https://xyhtamura.github.io/" target="_blank" rel="noopener noreferrer">xyhtamura.github.io <span aria-hidden="true">↗</span></a>
       </nav>
     </header>
 
@@ -50,7 +63,7 @@
       </header>
       <ul class="intro-summary">
         <li><strong>My tools, art, and research shape one another.</strong> My practice spans experimental pop, electronic literature, instruments, games, and performance.</li>
-        <li><strong>BS in physics, MA in creative writing in progress.</strong> Interests include social research, philosophy, STS, and AI.</li>
+        <li><strong>BS in physics, MA in creative writing in progress.</strong> Interests include social research, philosophy, Science and Technology Studies (STS), and AI.</li>
         <li><strong>Over a decade as a composer and audio engineer.</strong> Classical training in keyboards, voice, and some guitar.</li>
       </ul>
     </section>
@@ -646,7 +659,7 @@
     <p></p>
   </dialog>
 
-  <script type="module" src="player.mjs?v=font-editor"></script>
+  <script type="module" src="player.mjs?v=sts"></script>
   <script type="module" src="demos.mjs?v=demobox"></script>
   <script type="module" src="selection.mjs?v=sections"></script>
   <script type="module" src="songs.mjs?v=deck"></script>
