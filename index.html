@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Averia+Gruesa+Libre&family=Averia+Sans+Libre:ital,wght@0,400;0,700;1,400&family=Averia+Serif+Libre:wght@400;700&family=Syne+Mono&display=swap">
-  <link rel="stylesheet" href="player.css?v=collages">
+  <link rel="stylesheet" href="player.css?v=gliese-planet">
   <link rel="stylesheet" href="songs.css?v=demobox">
 </head>
 <body>
@@ -395,7 +395,7 @@
   <section class="demo-box" id="gliese-demo" aria-labelledby="gliese-demo-title">
     <header class="demo-bar">
       <h4 id="gliese-demo-title">Try Gliese</h4>
-      <a href="/gliese/" target="_blank" rel="noopener">Open Gliese in a new tab</a>
+      <a href="./gliese-demo/" target="_blank" rel="noopener">Open Gliese in a new tab</a>
       <span class="demo-controls" hidden>
         <button type="button" class="demo-full">Full screen</button>
         <button type="button" class="demo-close" aria-label="Close Gliese">×</button>
@@ -403,7 +403,7 @@
     </header>
     <div class="demo-stage">
       <button type="button" class="demo-load">Load Gliese</button>
-      <template><iframe src="/gliese/" title="Gliese"></iframe></template>
+      <template><iframe src="./gliese-demo/" title="Gliese, four planets and three sounds"></iframe></template>
     </div>
   </section>
 </article>
@@ -464,7 +464,7 @@
       <!-- collage:sgueltch -->
       <div class="collage-row">
         <a class="slot" href="media/collage/sgueltch-lesions.jpg" style="--ar:1.0000"><img src="media/collage/sgueltch-lesions.jpg" width="400" height="400" loading="lazy" alt="Pixel Lesions spreading over a portrait"></a>
-        <a class="slot" href="media/collage/sgueltch-colorclot.jpg" style="--ar:2.2857"><img src="media/collage/sgueltch-colorclot.jpg" width="960" height="420" loading="lazy" alt="A ColorClotter texture around a pale disc"></a>
+        <a class="slot" href="media/collage/sgueltch-colorclot.jpg" style="--ar:0.9902"><img src="media/collage/sgueltch-colorclot.jpg" width="707" height="714" loading="lazy" alt="The cloud hallway with its colours reduced by Colorclot"></a>
       </div>
       <div class="collage-row">
         <a class="slot" href="media/collage/sgueltch-ooid.jpg" style="--ar:1.3333"><img src="media/collage/sgueltch-ooid.jpg" width="1200" height="900" loading="lazy" alt="Ooid codec with a picture stored as Gaussian splats"></a>
@@ -478,7 +478,7 @@
         <li><a href="https://xyhtamura.github.io/sgueltch/" rel="noopener noreferrer" target="_blank">Sgueltch</a> is a suite of tools I built to distort images and type. The name falls somewhere between <em>squelch</em> and <em>glitch</em>. I wanted to see what a digital glitch would look like if it could ooze, spread, or rot.</li>
         <li>In <a href="https://xyhtamura.github.io/sgueltch/pixel-lesions/" rel="noopener noreferrer" target="_blank">Pixel Lesions</a>, you pick a spot on a photograph. A patch spreads from that spot, and the tool sorts the pixels inside it.</li>
         <li>For <a href="https://xyhtamura.github.io/sgueltch/goopCodecs/" rel="noopener noreferrer" target="_blank">goopCodecs</a>, I wrote image formats that would break up in different ways. Ooid stores an image as overlapping soft spots and Scute stores it as scales, so altering the data changes those shapes.</li>
-        <li><a href="https://xyhtamura.github.io/sgueltch/typebojangler/" rel="noopener noreferrer" target="_blank">TypeBojangler</a> varies the size and angle of individual letters as you type. <a href="https://xyhtamura.github.io/sgueltch/colorclotter/" rel="noopener noreferrer" target="_blank">ColorClotter</a> reduces an image’s palette and distributes the colors in a noise pattern.</li>
+        <li><a href="https://xyhtamura.github.io/sgueltch/typebojangler/" rel="noopener noreferrer" target="_blank">TypeBojangler</a> varies the size and angle of individual letters as you type. <a href="https://xyhtamura.github.io/sgueltch/colorclot/" rel="noopener noreferrer" target="_blank">Colorclot</a> reduces an image’s palette and distributes the colors in a noise pattern.</li>
       </ul>
     </div>
   </div>
@@ -646,7 +646,7 @@
     <p></p>
   </dialog>
 
-  <script type="module" src="player.mjs?v=closing-links"></script>
+  <script type="module" src="player.mjs?v=font-editor"></script>
   <script type="module" src="demos.mjs?v=demobox"></script>
   <script type="module" src="selection.mjs?v=sections"></script>
   <script type="module" src="songs.mjs?v=deck"></script>

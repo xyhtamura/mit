@@ -24,10 +24,6 @@
   <section class="controls" aria-label="Metachamber controls">
     <div class="transport">
       <button id="play" type="button" aria-pressed="false" disabled>Play</button>
-      <div class="pair" role="group" aria-label="Listen to">
-        <button id="wet" type="button" aria-pressed="true">With reverb</button>
-        <button id="dry" type="button" aria-pressed="false">Voice only</button>
-      </div>
     </div>
     <div class="choice" role="group" aria-labelledby="arrow-label">
       <span id="arrow-label">Reverb runs</span>
@@ -40,11 +36,12 @@
       <button type="button" data-stance="fit" aria-pressed="true">Fitted to each silence</button>
       <button type="button" data-stance="off" aria-pressed="false">One fixed room</button>
     </div>
+    <label>Dry / wet <output id="mixOut">50% wet</output><input id="mix" type="range" min="0" max="100" step="1" value="50"></label>
     <label>Longest room <output id="rtOut">2.5 s</output><input id="rt" type="range" min="0.5" max="6" step="0.1" value="2.5"></label>
   </section>
   <p id="status" role="status">Loading the voice.</p>
-  <p class="source">Voice: Xyh Tamura, a lead vocal take recorded 2026-09-07. The full tool, with your own files, spill, masking, and damping, is at <a href="https://xyhtamura.github.io/hindcasts/metachamber/" target="_blank" rel="noopener">Metachamber</a>.</p>
+  <p class="source">Voice: Xyh Tamura, a take from the Confession project, recorded 2026-08-27. The full tool, with your own files, spill, masking, and damping, is at <a href="https://xyhtamura.github.io/hindcasts/metachamber/" target="_blank" rel="noopener">Metachamber</a>.</p>
 </main>
-<script src="demo.js?v=4"></script>
+<script src="demo.js?v=5"></script>
 </body>
 </html>

@@ -2,19 +2,24 @@
 // A reduced Metachamber: one recorded voice, three choices, and the real engine
 // (a stamped copy in vendor/) rendering in a worker.
 
-const SAMPLE = "../media/samples/returntooffice-vocal.mp3";
+const SAMPLE = "../media/samples/confession-vocal.flac";
 const $ = id => document.getElementById(id);
 const canvas = $("map");
 
-const state = { temporal: "symmetric", stance: "fit", monitor: "wet" };
+const state = { temporal: "symmetric", stance: "fit" };
 let ctx = null, worker = null, job = 0, sourceSent = false, mono = null, rate = 0;
 let wetBuffer = null, dryBuffer = null, head = 0, gaps = [];
 let wetPeaks = null, dryPeaks = null;
-let node = null, playing = false, startedAt = 0, offset = 0, renderTimer = 0;
+// The engine renders the reverb alone (mix 1); the dry/wet slider crossfades it
+// against the voice live, with the engine's own equal-power law, so moving it
+// never waits for a render. wetTrim undoes the engine's peak ceiling on the reverb
+// alone, and trim keeps the loudest point of the whole slider range under it.
+let wetTrim = 1, trim = 1;
+let nodes = null, playing = false, startedAt = 0, offset = 0, renderTimer = 0;
 
 function params() {
   return { stance: state.stance, temporal: state.temporal, temporalBalance: 0.5,
-    rtMax: +$("rt").value, rtMin: 0.35, mix: 0.5, spill: -36, maskingCredit: 0.35,
+    rtMax: +$("rt").value, rtMin: 0.35, mix: 1, spill: -36, maskingCredit: 0.35,
     preDelay: 0.018, damping: 0.55 };
 }
 
@@ -78,6 +83,7 @@ function received(e) {
   dry.set(mono.subarray(0, Math.min(mono.length, length - head)), head);
   wetBuffer = ctx.createBuffer(1, length, rate); wetBuffer.copyToChannel(wet, 0);
   dryBuffer = ctx.createBuffer(1, length, rate); dryBuffer.copyToChannel(dry, 0);
+  levelTrim(m.meta.scale);
   // Only silences long enough to see; most sung events run straight into the next.
   gaps = state.stance === "fit" ? m.gaps.filter(([a, b]) => b - a > 0.04 * rate) : [];
   wetPeaks = peaks(wet);
@@ -93,28 +99,57 @@ function received(e) {
   if (wasPlaying) play(); else draw();
 }
 
-function currentBuffer() { return state.monitor === "dry" ? dryBuffer : wetBuffer; }
+// The slider's position as the engine's own equal-power pair of gains.
+function mixGains() {
+  const a = +$("mix").value / 100 * Math.PI / 2;
+  return { dry: Math.cos(a) * trim, wet: Math.sin(a) * trim * wetTrim };
+}
+
+// The engine scaled the reverb it returned if it passed its peak ceiling; undo
+// that, then find the loudest sample of the voice and reverb together at any
+// slider position and hold it to the same ceiling the engine uses.
+function levelTrim(engineScale) {
+  wetTrim = 1 / (engineScale || 1);
+  const d = dryBuffer.getChannelData(0), w = wetBuffer.getChannelData(0);
+  let worst = 1e-9;
+  for (let k = 0; k <= 20; k++) {
+    const a = k / 20 * Math.PI / 2, gd = Math.cos(a), gw = Math.sin(a) * wetTrim;
+    for (let n = 0; n < d.length; n++) worst = Math.max(worst, Math.abs(d[n] * gd + w[n] * gw));
+  }
+  trim = Math.min(1, 0.977 / worst);
+}
+
 function currentTime() {
   if (!wetBuffer) return 0;
   return playing ? offset + (ctx.currentTime - startedAt) : offset;
 }
 
 function stopNode() {
-  if (node) { node.onended = null; try { node.stop(); } catch {} node.disconnect(); node = null; }
+  if (nodes) {
+    nodes.wet.onended = null;
+    for (const key of ["dry", "wet"]) { try { nodes[key].stop(); } catch {} nodes[key].disconnect(); nodes.gain[key].disconnect(); }
+    nodes = null;
+  }
   if (playing) offset = currentTime();
   playing = false;
 }
 
 async function play() {
-  const buffer = currentBuffer();
-  if (!buffer) return;
+  if (!wetBuffer) return;
   await ctx.resume();
-  if (offset >= buffer.duration - 0.01) offset = 0;
-  node = ctx.createBufferSource();
-  node.buffer = buffer;
-  node.connect(ctx.destination);
-  node.onended = () => { playing = false; offset = 0; node = null; button(); draw(); };
-  node.start(0, offset);
+  if (offset >= wetBuffer.duration - 0.01) offset = 0;
+  // The voice and the reverb play together from the same offset, each through its own gain.
+  const g = mixGains(), gain = { dry: ctx.createGain(), wet: ctx.createGain() };
+  gain.dry.gain.value = g.dry; gain.wet.gain.value = g.wet;
+  nodes = { gain };
+  for (const [key, buffer] of [["dry", dryBuffer], ["wet", wetBuffer]]) {
+    nodes[key] = ctx.createBufferSource();
+    nodes[key].buffer = buffer;
+    nodes[key].connect(gain[key]).connect(ctx.destination);
+  }
+  nodes.wet.onended = () => { playing = false; offset = 0; nodes = null; button(); draw(); };
+  nodes.dry.start(0, offset);
+  nodes.wet.start(0, offset);
   startedAt = ctx.currentTime;
   playing = true;
   button();
@@ -152,8 +187,13 @@ function draw() {
       g.fillRect(i * bw, mid - y, Math.max(1, bw), 2 * y);
     }
   };
+  // Each trace is drawn as strongly as it is heard.
+  const mixed = mixGains();
+  g.globalAlpha = 0.25 + 0.75 * Math.min(1, mixed.wet / (trim * wetTrim || 1));
   band(wetPeaks, css("--halo"));
+  g.globalAlpha = 0.25 + 0.75 * Math.min(1, mixed.dry / (trim || 1));
   band(dryPeaks, css("--lamp"));
+  g.globalAlpha = 1;
   const t = currentTime() * rate;
   g.fillStyle = css("--cyan");
   g.fillRect(x(t), 0, Math.max(2, w / 600), h);
@@ -168,16 +208,16 @@ function choose(group, key, value) {
 $("play").addEventListener("click", () => (playing ? pause() : play()));
 for (const b of document.querySelectorAll("[data-temporal]")) b.addEventListener("click", () => choose("temporal", "temporal", b.dataset.temporal));
 for (const b of document.querySelectorAll("[data-stance]")) b.addEventListener("click", () => choose("stance", "stance", b.dataset.stance));
-for (const mode of ["wet", "dry"]) {
-  $(mode).addEventListener("click", () => {
-    const was = playing;
-    stopNode();
-    state.monitor = mode;
-    $("wet").setAttribute("aria-pressed", String(mode === "wet"));
-    $("dry").setAttribute("aria-pressed", String(mode === "dry"));
-    if (was) play(); else draw();
-  });
-}
+$("mix").addEventListener("input", () => {
+  const v = +$("mix").value;
+  $("mixOut").textContent = v === 0 ? "dry" : v === 100 ? "reverb only" : v + "% wet";
+  if (nodes) {
+    const g = mixGains(), t = ctx.currentTime;
+    nodes.gain.dry.gain.setTargetAtTime(g.dry, t, 0.015);
+    nodes.gain.wet.gain.setTargetAtTime(g.wet, t, 0.015);
+  }
+  draw();
+});
 $("rt").addEventListener("input", () => {
   $("rtOut").textContent = (+$("rt").value).toFixed(1) + " s";
   clearTimeout(renderTimer);

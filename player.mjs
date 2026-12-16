@@ -14,8 +14,8 @@ const workList = document.querySelector("#work-list");
 // Both cuts share one edit list, so cue times and captions apply to either file.
 const landscape = matchMedia("(min-width: 35rem) and (min-aspect-ratio: 6/5)");
 const sources = {
-  portrait: "./intro.mp4?v=full69",
-  landscape: "./intro-landscape.mp4?v=full69",
+  portrait: "./intro.mp4?v=full70",
+  landscape: "./intro-landscape.mp4?v=full70",
 };
 let landscapeFailed = false;
 let captionsLoaded = false;

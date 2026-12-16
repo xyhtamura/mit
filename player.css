@@ -543,15 +543,19 @@ a:hover { text-decoration-thickness: .15em; }
 #tabota-demo { --demo-h: 26rem; --demo-ground: #e3ebe6; }
 
 #cytophones-demo { --demo-h: 46rem; }
-#metachamber-demo { --demo-h: 42rem; }
+#metachamber-demo { --demo-h: 46rem; }
 #physa-demo { --demo-h: 43rem; }
+#gliese-demo { --demo-h: 41rem; }
+/* Below about 640 px of frame the Gliese controls wrap to an extra row. */
+@media (max-width: 48rem) { #gliese-demo { --demo-h: 47rem; } }
 
 @media (max-width: 36rem) {
   .demo-box { --demo-h: 45rem; }
   #tabota-demo { --demo-h: 30rem; }
   #cytophones-demo { --demo-h: 55rem; }
-  #metachamber-demo { --demo-h: 68rem; }
+  #metachamber-demo { --demo-h: 72rem; }
   #physa-demo { --demo-h: 55rem; }
+  #gliese-demo { --demo-h: 83rem; }
   #sgueltch-demo { --demo-h: 32rem; }
 }
 

@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gliese · delay taps from sound rays</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Averia+Sans+Libre:wght@400;700&family=Syne+Mono&display=swap">
+<link rel="stylesheet" href="demo.css?v=2">
+</head>
+<body>
+<main>
+  <header>
+    <h1>Gliese</h1>
+    <p>A multitap delay whose taps are traced, not dialed. Rays of sound are followed through a planet's atmosphere, and each ray that reaches the listener becomes one echo. Pick a planet and a sound.</p>
+  </header>
+
+  <figure class="views">
+    <canvas id="planet" aria-label="The selected planet in 3D: its core, sound channel, and outer boundary as wireframe spheres, and 40 of its traced rays. Drag to turn it."></canvas>
+    <canvas id="taps" aria-label="The echoes of the selected planet: delay along the bottom, loudness upward"></canvas>
+    <figcaption><span class="key source"></span>Source <span class="key listener"></span>Listener <span class="key axis"></span>Sound channel <span class="key plus"></span>Echo in phase <span class="key minus"></span>Echo with flipped polarity, from an odd number of bounces</figcaption>
+  </figure>
+
+  <section class="controls" aria-label="Gliese controls">
+    <div class="choice" id="planets" role="group" aria-labelledby="planet-label">
+      <span id="planet-label">Planet</span>
+      <button type="button" data-planet="earth" aria-pressed="false">Earth SOFAR</button>
+      <button type="button" data-planet="gliese" aria-pressed="true">Gliese 581g</button>
+      <button type="button" data-planet="kepler" aria-pressed="false">Kepler 186f</button>
+      <button type="button" data-planet="chaotic" aria-pressed="false">HD 189733b</button>
+    </div>
+    <div class="choice" id="sounds" role="group" aria-labelledby="sound-label">
+      <span id="sound-label">Sound</span>
+      <button type="button" data-sound="click" aria-pressed="false">Click</button>
+      <button type="button" data-sound="pluck" aria-pressed="true">Plucked notes</button>
+      <button type="button" data-sound="voice" aria-pressed="false">Voice</button>
+    </div>
+    <div class="transport">
+      <button id="play" type="button" aria-pressed="false" disabled>Play</button>
+      <div class="pair" role="group" aria-label="Listen to">
+        <button id="wet" type="button" aria-pressed="true">With planet</button>
+        <button id="dry" type="button" aria-pressed="false">Sound only</button>
+      </div>
+    </div>
+  </section>
+  <p id="status" role="status">Choose a planet to trace it.</p>
+  <p class="source">Voice: Xyh Tamura, a phrase from a lead vocal take for Collapse, recorded 2018-05-16. The full console, with the planet controls, the wavefront animation, tempo-synced delay, and your own audio files, is at <a href="https://xyhtamura.github.io/gliese/" target="_blank" rel="noopener">Gliese</a>.</p>
+</main>
+<script src="vendor/gliese-engine.js?v=1"></script>
+<script src="demo.js?v=3"></script>
+</body>
+</html>
