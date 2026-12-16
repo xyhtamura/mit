@@ -103,89 +103,86 @@ the reverbs and delays precisely
 00:01:33.980 --> 00:01:35.900
 before the next sound starts,
 
-00:01:36.520 --> 00:01:40.300
+00:01:36.520 --> 00:01:40.200
 much like automating a piano
 pedal when you release it.
 
-00:01:40.667 --> 00:01:49.667
+00:01:40.200 --> 00:01:49.200
 [audio: Metachamber]
 
-00:01:49.667 --> 00:01:55.867
+00:01:49.200 --> 00:01:55.400
 [audio: Pythia]
 
-00:01:56.620 --> 00:02:00.680
+00:01:55.440 --> 00:01:59.580
 ProLepsis does this for video, where
 you can blur backwards or forwards via
 
-00:02:00.680 --> 00:02:04.540
+00:01:59.580 --> 00:02:03.440
 optical flow, but I think video
 doesn't need it as much as audio does.
 
-00:02:05.140 --> 00:02:08.740
+00:02:04.040 --> 00:02:07.640
 I also have Horn of Plenty,
 which is an audio stationarizer.
 
-00:02:08.867 --> 00:02:15.367
+00:02:07.767 --> 00:02:14.267
 [audio: Horn of Plenty]
 
-00:02:15.367 --> 00:02:20.820
+00:02:14.267 --> 00:02:19.720
 It does for audio what stationarizers
 already do for graphic textures and
 
-00:02:20.820 --> 00:02:25.340
+00:02:19.720 --> 00:02:24.240
 Remanence, which simulates how magnetic
 tapes degrade and imprint on each
 
-00:02:25.340 --> 00:02:25.740
+00:02:24.240 --> 00:02:24.640
 other.
 
-00:02:26.940 --> 00:02:31.560
+00:02:25.840 --> 00:02:30.460
 I also thought of representing hue
 transformations in a toroidal space like I
 
-00:02:31.560 --> 00:02:34.420
+00:02:30.460 --> 00:02:33.320
 do here in DHuenut—or hue—or DHuenut,
 
-00:02:34.420 --> 00:02:39.060
+00:02:33.320 --> 00:02:37.960
 or hue interactions as force interactions
 to add more color to an image,
 
-00:02:39.440 --> 00:02:40.720
+00:02:38.340 --> 00:02:39.620
 like in...
 
-00:02:40.933 --> 00:02:42.053
+00:02:39.833 --> 00:02:40.953
 Oh, this is GaHueMa.
 
-00:02:43.453 --> 00:02:45.333
+00:02:42.353 --> 00:02:44.233
 These are already available, you know,
 
-00:02:45.413 --> 00:02:47.133
+00:02:44.313 --> 00:02:46.033
 in things like Premiere and DaVinci,
 
-00:02:47.253 --> 00:02:51.493
+00:02:46.153 --> 00:02:50.393
 but not in this toroidal way, and not
 in the way where I'm able to repel or
 
-00:02:51.493 --> 00:02:52.133
+00:02:50.393 --> 00:02:51.033
 attract
 
-00:02:52.873 --> 00:02:55.053
+00:02:51.773 --> 00:02:53.953
 hues around a certain chosen point.
 
-00:02:55.513 --> 00:02:57.193
+00:02:54.413 --> 00:02:56.093
 You'd have to use a filter to do that.
 
-00:02:57.293 --> 00:02:58.233
+00:02:56.193 --> 00:02:57.133
 It's just not the same.
 
-00:02:59.053 --> 00:03:01.493
+00:02:57.953 --> 00:03:00.393
 There's just a lot of
 stuff we could already do,
 
-00:03:01.493 --> 00:03:04.233
+00:03:00.393 --> 00:03:03.366
 but haven't done in
-digital media software,
-
-00:03:04.233 --> 00:03:06.053
-and I'm doing them.
+digital media software.
 
