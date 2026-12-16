@@ -17,7 +17,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Averia+Gruesa+Libre&family=Averia+Sans+Libre:ital,wght@0,400;0,700;1,400&family=Averia+Serif+Libre:wght@400;700&family=Syne+Mono&display=swap">
-  <link rel="stylesheet" href="player.css?v=page-index">
+  <link rel="stylesheet" href="player.css?v=lab-notice">
   <link rel="stylesheet" href="songs.css?v=demobox">
 </head>
 <body>
@@ -28,11 +28,8 @@
       </div>
       <nav class="page-jumps" aria-label="On this page">
         <a class="intro-jump" href="#intro-text">About Me</a>
-        <div class="jump-group" role="group" aria-labelledby="jump-intermedia">
-          <span class="jump-label" id="jump-intermedia">Selected Intermedia Work</span>
-          <a class="intro-jump" href="#playable-demos">Featured</a>
-          <a class="intro-jump" href="#labs">By lab</a>
-        </div>
+        <a class="intro-jump" href="#playable-demos">Selected Intermedia Work</a>
+        <a class="intro-jump" href="#labs">By lab</a>
         <a class="intro-jump" href="#other-works">Participatory and Arts-Based Research</a>
         <a class="intro-jump site-jump" href="https://xyhtamura.github.io/" target="_blank" rel="noopener noreferrer">xyhtamura.github.io <span aria-hidden="true">↗</span></a>
       </nav>
@@ -89,7 +86,8 @@
     <button type="button" data-lab="sketch">Future Sketches</button>
     <button type="button" data-lab="responsive">Responsive Environments</button>
   </nav>
-<section id="playable-demos" class="selection"><h2>Selected works</h2>
+  <p class="lab-notice" role="status" hidden></p>
+<section id="playable-demos" class="selection"><h2>Selected Intermedia Work</h2>
 <article id="work-tabota" tabindex="-1" class="work-entry" data-labs="">
   <header class="work-head">
     <h3 id="tabota-entry">TaboTa <span class="year">2025→</span></h3>
@@ -661,7 +659,7 @@
 
   <script type="module" src="player.mjs?v=sts"></script>
   <script type="module" src="demos.mjs?v=demobox"></script>
-  <script type="module" src="selection.mjs?v=sections"></script>
+  <script type="module" src="selection.mjs?v=lab-notice"></script>
   <script type="module" src="songs.mjs?v=deck"></script>
 </body>
 </html>

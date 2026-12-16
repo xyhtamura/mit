@@ -96,23 +96,6 @@ a:hover { text-decoration-thickness: .15em; }
 }
 .intro-jump:hover { text-decoration-color: currentColor; }
 
-.jump-group {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  column-gap: .85rem;
-  padding: .3rem .85rem .2rem;
-  border: 1px solid #c9bde0;
-  border-radius: .95rem .45rem 1.05rem .6rem;
-  background: var(--lilac);
-}
-.jump-label {
-  flex-basis: 100%;
-  color: var(--teal);
-  font: .82rem/1.2 var(--font-mono);
-}
-.jump-group .intro-jump { min-height: 2.2rem; }
-
 .site-jump { gap: .3rem; color: var(--teal); font-weight: 400; }
 
 .works-disclosure summary::after {
@@ -135,8 +118,6 @@ a:hover { text-decoration-thickness: .15em; }
 
   .title-block { flex-basis: 100%; }
   .page-jumps { justify-content: center; gap: 0 1.1rem; }
-  .jump-group { justify-content: center; text-align: center; }
-  .jump-group + .intro-jump { flex-basis: 100%; justify-content: center; }
 }
 
 .player {
@@ -1029,6 +1010,35 @@ main > footer { max-width: 78rem; margin: 3rem auto; }
 @media (prefers-reduced-motion: reduce) {
   .lab-rail, .lab-rail button { transition: none; }
 }
+
+/* Shown for a few seconds when the reader reaches the lab entries or
+   switches lab from the side tabs, so the filter is not missed. */
+.lab-notice {
+  position: fixed;
+  inset: 50% auto auto 3.9rem;
+  z-index: 6;
+  box-sizing: border-box;
+  max-width: min(24rem, 100vw - 9rem);
+  margin: 0;
+  padding: .8rem 1.1rem .85rem;
+  border: 1px solid hsl(var(--lab-h) 50% 70%);
+  border-radius: 1rem .7rem 1.1rem .6rem;
+  background: hsl(var(--lab-h) 62% 24%);
+  color: hsl(var(--lab-h) 50% 95%);
+  box-shadow: 0 1rem 2.2rem -1rem #000a;
+  font: 1rem/1.4 var(--font-body);
+  text-wrap: pretty;
+  pointer-events: none;
+  opacity: 0;
+  transform: translate(-.6rem, -50%);
+  transition: opacity .3s ease, transform .35s cubic-bezier(.3, .7, .3, 1);
+}
+.lab-notice[hidden] { display: none; }
+.lab-notice[data-shown] { opacity: 1; transform: translate(0, -50%); }
+.lab-notice strong { display: block; font: 700 1.3rem/1.2 var(--font-serif); }
+@media (prefers-reduced-motion: reduce) {
+  .lab-notice { transition: none; }
+}
 @media (max-width: 47.999rem), (max-height: 20rem) {
   .work-navigation {
     position: sticky;
@@ -1046,6 +1056,12 @@ main > footer { max-width: 78rem; margin: 3rem auto; }
     transform: translateY(110%);
   }
   .lab-rail[data-shown] { transform: none; }
+  .lab-notice {
+    inset: auto .75rem 4.4rem;
+    max-width: none;
+    transform: translateY(.6rem);
+  }
+  .lab-notice[data-shown] { transform: none; }
   .lab-rail button {
     width: 100%;
     min-height: 2.9rem;

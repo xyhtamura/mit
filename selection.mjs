@@ -26,6 +26,8 @@ const viewer = document.querySelector("#viewer");
 const sequence = document.querySelector(".work-sequence");
 const labSection = document.querySelector("#labs");
 const rail = document.querySelector(".lab-rail");
+const notice = document.querySelector(".lab-notice");
+const tabsBelow = matchMedia("(max-width: 47.999rem), (max-height: 20rem)");
 const single = document.documentElement.classList.contains("single-work");
 
 const navigation = document.querySelector(".work-navigation");
@@ -77,12 +79,39 @@ function markCurrentWork() {
   picker.value = current?.entry.id ?? "";
 }
 
+let noticeTimer = 0;
+let lastNotice = -Infinity;
+
+// "You are viewing works for: <lab>", for a few seconds.
+function announceLab() {
+  const selected = labOptions.querySelector(":checked");
+  const name = document.createElement("strong");
+  name.textContent = selected.labels[0].textContent.trim();
+  notice.dataset.lab = selected.value;
+  notice.replaceChildren("You are viewing works for:", name,
+    `Use the tabs ${tabsBelow.matches ? "below" : "on the left"} to switch.`);
+  clearTimeout(noticeTimer);
+  notice.hidden = false;
+  notice.offsetWidth; // Lay it out hidden first, so the fade-in runs.
+  notice.toggleAttribute("data-shown", true);
+  lastNotice = performance.now();
+  noticeTimer = setTimeout(() => {
+    notice.removeAttribute("data-shown");
+    noticeTimer = setTimeout(() => { notice.hidden = true; }, 400);
+  }, 4200);
+}
+
 // The side tabs appear once the lab tabs at the top of the section have
-// scrolled away, and leave again after the last lab entry.
+// scrolled away, and leave again after the last lab entry. Arriving there
+// shows the notice, at most once every 15 seconds so scrolling back and
+// forth across the edge does not keep repeating it.
 function placeRail() {
   if (single) return;
   const shown = labOptions.getBoundingClientRect().bottom < 0
     && labSection.getBoundingClientRect().bottom > innerHeight * 0.35;
+  if (shown && !rail.hasAttribute("data-shown") && performance.now() - lastNotice > 15000) {
+    announceLab();
+  }
   rail.toggleAttribute("data-shown", shown);
   rail.inert = !shown;
 }
@@ -155,6 +184,7 @@ rail.addEventListener("click", event => {
   labOptions.querySelector(`[value="${button.dataset.lab}"]`).checked = true;
   selectLab();
   labSection.querySelector(".work-entry:not([hidden])")?.scrollIntoView();
+  announceLab();
 });
 document.addEventListener("play", event => {
   if (!(event.target instanceof HTMLMediaElement)) return;
