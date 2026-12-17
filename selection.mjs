@@ -80,7 +80,11 @@ function markCurrentWork() {
 }
 
 let noticeTimer = 0;
-let lastNotice = -Infinity;
+// When the reader last left the lab entries. Coming back after at least
+// AWAY_MS shows the notice again, even if the lab has not changed; a
+// shorter trip across the edge does not, so it does not keep flashing.
+const AWAY_MS = 8000;
+let leftLabsAt = -Infinity;
 
 // "You are viewing works for: <lab>", for a few seconds.
 function announceLab() {
@@ -94,23 +98,27 @@ function announceLab() {
   notice.hidden = false;
   notice.offsetWidth; // Lay it out hidden first, so the fade-in runs.
   notice.toggleAttribute("data-shown", true);
-  lastNotice = performance.now();
-  noticeTimer = setTimeout(() => {
-    notice.removeAttribute("data-shown");
-    noticeTimer = setTimeout(() => { notice.hidden = true; }, 400);
-  }, 4200);
+  noticeTimer = setTimeout(dismissNotice, 4200);
+}
+
+function dismissNotice() {
+  clearTimeout(noticeTimer);
+  notice.removeAttribute("data-shown");
+  noticeTimer = setTimeout(() => { notice.hidden = true; }, 400);
 }
 
 // The side tabs appear once the lab tabs at the top of the section have
 // scrolled away, and leave again after the last lab entry. Arriving there
-// shows the notice, at most once every 15 seconds so scrolling back and
-// forth across the edge does not keep repeating it.
+// shows the notice; leaving takes it down early.
 function placeRail() {
   if (single) return;
   const shown = labOptions.getBoundingClientRect().bottom < 0
     && labSection.getBoundingClientRect().bottom > innerHeight * 0.35;
-  if (shown && !rail.hasAttribute("data-shown") && performance.now() - lastNotice > 15000) {
-    announceLab();
+  const wasShown = rail.hasAttribute("data-shown");
+  if (shown && !wasShown && performance.now() - leftLabsAt >= AWAY_MS) announceLab();
+  if (!shown && wasShown) {
+    leftLabsAt = performance.now();
+    if (notice.hasAttribute("data-shown")) dismissNotice();
   }
   rail.toggleAttribute("data-shown", shown);
   rail.inert = !shown;
