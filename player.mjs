@@ -1,4 +1,4 @@
-import { badgeEnd, cues, sideCues, works } from "./cues.mjs?v=closing-links";
+import { badgeEnd, cues, sideCues, works } from "./cues.mjs?v=first-word";
 
 const video = document.querySelector("#intro-video");
 const player = video.parentElement;
@@ -14,8 +14,8 @@ const workList = document.querySelector("#work-list");
 // Both cuts share one edit list, so cue times and captions apply to either file.
 const landscape = matchMedia("(min-width: 35rem) and (min-aspect-ratio: 6/5)");
 const sources = {
-  portrait: "./intro.mp4?v=full70",
-  landscape: "./intro-landscape.mp4?v=full70",
+  portrait: "./intro.mp4?v=first-word",
+  landscape: "./intro-landscape.mp4?v=first-word",
 };
 let landscapeFailed = false;
 let captionsLoaded = false;
@@ -110,7 +110,7 @@ async function loadCaptions() {
   if (captionsLoaded) return;
   captionsLoaded = true;
   try {
-    const response = await fetch("./intro.vtt?v=sts");
+    const response = await fetch("./intro.vtt?v=first-word");
     if (!response.ok) return;
 
     // Give the local server's generic MIME type an explicit WebVTT type.

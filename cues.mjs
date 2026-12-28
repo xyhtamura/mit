@@ -112,6 +112,11 @@ const opening = original.flatMap(cue => {
 // Closing shots remain clickable without title badges or side galleries.
 works.harvest = { label: "Harvests Happen", href: "https://xyhtamura.github.io/harvests-happen/" };
 works.prolepsis = { label: "Prolepsis", href: "https://xyhtamura.github.io/hindcasts/prolepsis/" };
+// The finished intro starts this many seconds later, on the first word.
+// Matches OPENING_TRIM in scripts/recut_intro.py.
+const openingTrim = 3 / 30;
+const trimmed = cue => ({ ...cue, start: Math.max(0, cue.start - openingTrim), end: cue.end - openingTrim });
+
 export const cues = [
   ...opening,
   { start: 49.1, end: 51.5, work: "harvest" },
@@ -119,8 +124,8 @@ export const cues = [
   { start: 61.2, end: 63.7, work: "impossibility" },
   { start: 63.7, end: 66.4, work: "loveLetter" },
   { start: 66.4, end: 69.2, work: "prolepsis" },
-];
-export const badgeEnd = 47.2;
+].map(trimmed);
+export const badgeEnd = 47.2 - openingTrim;
 
 const sidePairs = [
   [
@@ -141,4 +146,4 @@ const sidePairs = [
 export const sideCues = opening.flatMap(({ start }, index) => {
   const previousEnd = opening[index - 1]?.end ?? 0;
   return previousEnd < start ? [{ start: previousEnd, end: start }] : [];
-}).map((cue, index) => ({ ...cue, works: sidePairs[index % sidePairs.length] }));
+}).map((cue, index) => ({ ...trimmed(cue), works: sidePairs[index % sidePairs.length] }));
