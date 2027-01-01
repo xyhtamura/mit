@@ -120,8 +120,8 @@ a:hover { text-decoration-thickness: .15em; }
   .page-jumps { justify-content: center; gap: 0 1.1rem; }
 }
 
-/* The player is a pearled shell: a plum screen, and the controls on its chin. */
-.player {
+/* A video player is a pearled shell: a plum screen, and the controls on its chin. */
+.shell {
   --video-height: 70vh;
   --bezel: .55rem;
   --shell-ink: hsl(var(--h-purple) 46% 15%);
@@ -153,13 +153,13 @@ a:hover { text-decoration-thickness: .15em; }
   width: min(100%, calc(var(--video-height) * var(--video-ratio, .5625) + 2 * var(--bezel)));
 }
 
-.player video {
+.shell video {
   width: 100%;
   max-height: var(--video-height);
   background: var(--screen);
   cursor: pointer;
 }
-.player video:focus-visible { outline: 3px solid var(--amber); outline-offset: -4px; }
+.shell video:focus-visible { outline: 3px solid var(--amber); outline-offset: -4px; }
 
 .player-bar {
   display: flex;
@@ -170,7 +170,7 @@ a:hover { text-decoration-thickness: .15em; }
   color: var(--shell-ink);
   font: 700 .9rem/1 var(--font-body);
 }
-.player-bar[hidden], .player:has(video[hidden]) .player-bar { display: none; }
+.player-bar[hidden], .shell:has(video[hidden]) .player-bar { display: none; }
 .player-bar button, .bar-speed {
   box-sizing: border-box;
   display: inline-flex;
@@ -283,7 +283,7 @@ a:hover { text-decoration-thickness: .15em; }
 
 /* Narrow players, such as the portrait cut on a phone: the seek bar takes its
    own row and the volume slider gives way to the mute button. */
-.player { container-type: inline-size; }
+.shell { container-type: inline-size; }
 @container (max-width: 40rem) {
   .bar-seek { order: -1; flex-basis: 100%; }
   .bar-volume { display: none; }
@@ -294,30 +294,6 @@ a:hover { text-decoration-thickness: .15em; }
   .bar-speed > span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
   .bar-speed { padding: 0 .25rem; }
   .bar-time { flex-basis: 100%; order: -1; text-align: center; }
-}
-
-.player:fullscreen {
-  --video-height: calc(100dvh - 7rem);
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  width: 100%;
-  max-width: none;
-  border-radius: 0;
-  background: var(--screen);
-  box-shadow: none;
-  --shell-ink: hsl(285 40% 92%);
-}
-.player:fullscreen .screen { width: min(100%, calc(var(--video-height) * var(--video-ratio, 1.7778))); margin-inline: auto; }
-.player:fullscreen .player-bar :is(button, .bar-speed):not(.bar-play) { background: hsl(270 30% 24%); }
-.player:fullscreen .bar-play { color: hsl(285 46% 15%); }
-.player:fullscreen .bar-speed select { background: hsl(270 34% 14%); }
-
-:is(.player, .talkie) video::cue {
-  color: hsl(42 94% 91%);
-  background-color: hsl(273 36% 11% / .94);
-  font-family: "Averia Sans Libre", system-ui, sans-serif;
-  font-weight: 700;
 }
 
 .player-status {
@@ -788,6 +764,8 @@ a:hover { text-decoration-thickness: .15em; }
 
 
 /* The whole picture stays on screen: 84svh tall at most. */
+/* Section videos: before controls.mjs runs they are plain videos, and after
+   it they sit in the same shell as the intro. */
 .talkie video { max-width: min(62rem, calc(84svh * 16 / 9)); margin-inline: auto; }
 
 .talkie video {
@@ -799,6 +777,49 @@ a:hover { text-decoration-thickness: .15em; }
   border: .375rem solid var(--bezel-color);
   border-radius: 1rem .7rem 1.1rem .8rem;
   background: hsl(268 30% 11%);
+}
+
+.talkie .shell {
+  --video-height: 84svh;
+  width: 100%;
+  max-width: max(20rem, min(62rem, calc((100svh - 7rem) * 16 / 9)));
+}
+.talkie .shell video { max-width: none; border: 0; border-radius: 0; }
+
+/* A section video on a small phone is narrow: smaller buttons in one row, and
+   the phone's own volume keys stand in for mute. */
+@container (max-width: 18rem) {
+  .player-bar { justify-content: center; gap: .25rem; padding-inline: 0; }
+  .player-bar .bar-speed { min-width: 0; padding: 0; background: none; }
+  .bar-speed select { padding-inline: .2rem; }
+  .player-bar button { min-width: 2.5rem; padding: 0 .3rem; }
+  .player-bar .bar-play { width: 3rem; height: 2.8rem; }
+  .player-bar .bar-mute { display: none; }
+}
+
+.shell:fullscreen {
+  --video-height: calc(100dvh - 7rem);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  border-radius: 0;
+  background: var(--screen);
+  box-shadow: none;
+  --shell-ink: hsl(285 40% 92%);
+}
+.shell:fullscreen .screen { width: min(100%, calc(var(--video-height) * var(--video-ratio, 1.7778))); margin-inline: auto; }
+.shell:fullscreen .player-bar :is(button, .bar-speed):not(.bar-play) { background: hsl(270 30% 24%); }
+.shell:fullscreen .bar-play { color: hsl(285 46% 15%); }
+.shell:fullscreen .bar-speed select { background: hsl(270 34% 14%); }
+
+:is(.player, .talkie) video::cue {
+  color: hsl(42 94% 91%);
+  background-color: hsl(273 36% 11% / .94);
+  font-family: "Averia Sans Libre", system-ui, sans-serif;
+  font-weight: 700;
 }
 
 .work-summary {
