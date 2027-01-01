@@ -109,9 +109,10 @@ const opening = original.flatMap(cue => {
   return [{ ...cue, start: Math.max(32.3, cue.start) - 5.1, end: cue.end - 5.1 }];
 });
 
-// Closing shots remain clickable without title badges or side galleries.
-works.harvest = { label: "Harvests Happen", href: "https://xyhtamura.github.io/harvests-happen/" };
-works.prolepsis = { label: "Prolepsis", href: "https://xyhtamura.github.io/hindcasts/prolepsis/" };
+// Only the last two closing links show titles, at the top right.
+works.harvest = { label: "Harvests Happen", href: "https://xyhtamura.github.io/harvests-happen/", firstPanelOnly: true };
+works.drawingTheDay = { label: "Drawing the Day", href: "https://taperzine.org/17/drawing_the_day.html", badge: "right" };
+works.prolepsis = { label: "ProLepsis", href: "https://xyhtamura.github.io/hindcasts/prolepsis/", badge: "right" };
 // The finished intro starts this many seconds later, on the first word.
 // Matches OPENING_TRIM in scripts/recut_intro.py.
 const openingTrim = 3 / 30;
@@ -121,9 +122,8 @@ export const cues = [
   ...opening,
   { start: 49.1, end: 51.5, work: "harvest" },
   { start: 1613 / 30, end: 56.6, work: "kikik" },
-  { start: 61.2, end: 63.7, work: "impossibility" },
-  { start: 63.7, end: 66.4, work: "loveLetter" },
-  { start: 66.4, end: 69.2, work: "prolepsis" },
+  { start: 65, end: 66.9, work: "drawingTheDay" },
+  { start: 66.9, end: 69.2, work: "prolepsis" },
 ].map(trimmed);
 export const badgeEnd = 47.2 - openingTrim;
 

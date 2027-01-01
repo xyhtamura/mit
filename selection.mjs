@@ -196,6 +196,8 @@ rail.addEventListener("click", event => {
 });
 document.addEventListener("play", event => {
   if (!(event.target instanceof HTMLMediaElement)) return;
+  // A song's silent picture plays along with its audio; see songs.mjs.
+  if (event.target.hasAttribute("data-follows-audio")) return;
   for (const media of document.querySelectorAll("audio, video")) {
     if (media !== event.target) media.pause();
   }

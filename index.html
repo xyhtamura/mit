@@ -18,7 +18,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Averia+Gruesa+Libre&family=Averia+Sans+Libre:ital,wght@0,400;0,700;1,400&family=Averia+Serif+Libre:wght@400;700&family=Syne+Mono&display=swap">
   <link rel="stylesheet" href="player.css?v=lab-notice">
-  <link rel="stylesheet" href="songs.css?v=demobox">
+  <link rel="stylesheet" href="songs.css?v=video">
 </head>
 <body>
   <main id="intro" tabindex="-1">
@@ -39,8 +39,8 @@
       <div class="player">
         <video id="intro-video" aria-label="Portfolio video" controls playsinline preload="metadata" hidden></video>
         <button class="intro-play" type="button" hidden>
-          <span>Play interactive video
-          <small>The works shown are clickable.</small></span>
+          <span>Play hypertext video
+          <small>Some shots link to works in a new tab.</small></span>
         </button>
         <div class="player-status" id="player-status" role="status">Video unavailable.</div>
         <a class="shot-link" id="shot-link" target="_blank" rel="noopener noreferrer" aria-describedby="link-note" hidden>
@@ -114,6 +114,7 @@
     <div class="work-copy">
       <ul class="work-summary">
         <li><strong>TaboTa</strong> is an open score format and a set of browser tools I built to compose music, video, and text together. In the score editor, I can draw a glide between pitches, write notes between piano keys, and give different voices their own meters.</li>
+        <li>One of my goals with TaboTa is to create a shared language for humans, AI, and media production environments to encode, interpret, and collaboratively edit compositions.</li>
         <li><a href="https://xyhtamura.github.io/tabota/cycla/builder/" rel="noopener noreferrer" target="_blank">Cycla</a> lets me divide a beat into unequal parts, then subdivide any of those parts again. <a href="https://xyhtamura.github.io/antemelos/" rel="noopener noreferrer" target="_blank">Antemelos</a> generates melodies without a fixed meter or tuning.</li>
         <li>A TaboTa score can also cue video effects and record gestures as curves. I built <a href="https://xyhtamura.github.io/stanzuary/" rel="noopener noreferrer" target="_blank">Stanzuary</a> to arrange text in three dimensions before setting it in gelatin.</li>
         <li><a href="https://xyhtamura.github.io/binlod/" rel="noopener noreferrer" target="_blank">Binlod</a> lets me draw curves to control tiny fragments of recorded sound. In <a href="https://xyhtamura.github.io/kikik/" rel="noopener noreferrer" target="_blank">Kíkik</a>, cicada chirps trigger fragments of a recorded poem and place its words on a page.</li>
@@ -349,7 +350,8 @@
 <!-- songs -->
 <ol class="track-list">
 <li><a class="track" href="media/music/lie.mp3" data-slug="lie" data-duration="88.85" data-note="Layered and granulated harps." data-url="https://open.spotify.com/track/1QSHkAgIfYG2NDYEK414pO"><span class="track-art"><img src="media/music/covers/lie.jpg" width="500" height="500" loading="lazy" alt=""></span><span class="track-name">Lie</span><span class="track-time">1:29</span></a></li>
-<li><a class="track" href="media/music/know-me-do.mp3" data-slug="know-me-do" data-duration="67.00" data-note="Listen for the pitch scoop in the kick drum." data-url="https://open.spotify.com/track/6CpZBkguOp7756rLKl9a1m"><span class="track-art"><img src="media/music/covers/know-me-do.jpg" width="500" height="500" loading="lazy" alt=""></span><span class="track-name">Know Me Do</span><span class="track-time">1:07</span></a></li>
+<li><a class="track" href="media/music/know-me-do.mp3" data-slug="know-me-do" data-duration="67.00" data-note="Listen for the pitch scoop in the kick drum." data-url="https://open.spotify.com/track/6CpZBkguOp7756rLKl9a1m" data-video="media/music/video/know-me-do.mp4"><span class="track-art"><img src="media/music/covers/know-me-do.jpg" width="500" height="500" loading="lazy" alt=""></span><span class="track-name">Know Me Do</span><span class="track-time">1:07</span></a></li>
+<li><a class="track" href="media/music/2004.mp3" data-slug="2004" data-duration="139.73" data-video="media/music/video/2004.mp4"><span class="track-art"><img src="media/music/covers/2004.jpg" width="500" height="500" loading="lazy" alt=""></span><span class="track-name">2004</span><span class="track-time">2:20</span></a></li>
 <li><a class="track" href="media/music/aso-nga-tin-aw.mp3" data-slug="aso-nga-tin-aw" data-duration="360.36" data-note="Humming with a timbre between guitar, harp, and jaw harp."><span class="track-art"><span class="gradient-art" style="--g1:168;--g2:312;--g3:52"></span></span><span class="track-name">Aso nga Tin-aw</span><span class="track-time">6:00</span></a></li>
 <li><a class="track" href="media/music/i-could-begin-wanting.mp3" data-slug="i-could-begin-wanting" data-duration="218.25"><span class="track-art"><img src="media/music/covers/i-could-begin-wanting.jpg" width="500" height="500" loading="lazy" alt=""></span><span class="track-name">I Could Begin Wanting</span><span class="track-album">Desiderata</span><span class="track-time">3:38</span></a></li>
 <li><a class="track" href="media/music/aloe-vera.mp3" data-slug="aloe-vera" data-duration="217.24"><span class="track-art"><img src="media/music/covers/aloe-vera.jpg" width="500" height="500" loading="lazy" alt=""></span><span class="track-name">Aloe Vera</span><span class="track-album">Aftergreen</span><span class="track-time">3:37</span></a></li>
@@ -675,9 +677,9 @@
     <p></p>
   </dialog>
 
-  <script type="module" src="player.mjs?v=first-word"></script>
+  <script type="module" src="player.mjs?v=glass-garden"></script>
   <script type="module" src="demos.mjs?v=demobox"></script>
-  <script type="module" src="selection.mjs?v=lab-return"></script>
-  <script type="module" src="songs.mjs?v=deck"></script>
+  <script type="module" src="selection.mjs?v=video"></script>
+  <script type="module" src="songs.mjs?v=video-sync"></script>
 </body>
 </html>

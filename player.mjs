@@ -1,4 +1,4 @@
-import { badgeEnd, cues, sideCues, works } from "./cues.mjs?v=first-word";
+import { badgeEnd, cues, sideCues, works } from "./cues.mjs?v=glass-garden";
 
 const video = document.querySelector("#intro-video");
 const player = video.parentElement;
@@ -14,8 +14,8 @@ const workList = document.querySelector("#work-list");
 // Both cuts share one edit list, so cue times and captions apply to either file.
 const landscape = matchMedia("(min-width: 35rem) and (min-aspect-ratio: 6/5)");
 const sources = {
-  portrait: "./intro.mp4?v=first-word",
-  landscape: "./intro-landscape.mp4?v=first-word",
+  portrait: "./intro.mp4?v=glass-garden",
+  landscape: "./intro-landscape.mp4?v=glass-garden",
 };
 let landscapeFailed = false;
 let captionsLoaded = false;
@@ -84,11 +84,13 @@ function updateShotLink() {
   const companion = works[secondary];
   shotLink.hidden = video.hidden || !work;
   shotCompanion.hidden = video.hidden || !companion;
-  player.toggleAttribute("data-paired-shot", !shotCompanion.hidden);
+  player.toggleAttribute("data-paired-shot", !shotCompanion.hidden || !!work?.firstPanelOnly);
   if (work) {
     shotLink.href = work.href;
     shotLink.setAttribute("aria-label", work.label);
-    shotTitle.style.display = track.activeCues[0].startTime >= badgeEnd ? "none" : "";
+    const right = work.badge === "right";
+    shotTitle.style.marginInlineStart = right ? "auto" : "";
+    shotTitle.style.display = right || track.activeCues[0].startTime < badgeEnd ? "" : "none";
     shotTitle.textContent = work.label;
   }
   if (companion) {

@@ -19,7 +19,24 @@
   border-radius: 1.15rem .55rem 1.3rem .8rem;
   box-shadow: 0 0 0 1px hsl(var(--lab-h, 38) 40% 30% / .25), 0 .9rem 1.6rem -1rem hsl(268 40% 18% / .55);
 }
+.deck-art { position: relative; }
 .deck-art > * { display: block; width: 100%; height: 100%; object-fit: cover; }
+/* A music video plays over the cover, and the deck gives it more room. */
+.deck-art video { position: absolute; inset: 0; opacity: 0; transition: opacity .3s ease-out; }
+.deck-art video.is-showing { opacity: 1; }
+.has-video .deck {
+  grid-template-columns: clamp(14rem, 44%, 26rem) minmax(0, 1fr);
+  grid-template-rows: 1fr auto auto;
+  grid-template-areas: "art head" "art controls" "art wave";
+  column-gap: clamp(1rem, 2.6vw, 1.8rem);
+}
+@container (max-width: 40rem) {
+  .has-video .deck {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: none;
+    grid-template-areas: "art" "head" "controls" "wave";
+  }
+}
 .deck-head { grid-area: head; align-self: end; min-width: 0; }
 .deck-head p { margin: 0; }
 .deck-title {
@@ -132,6 +149,8 @@
 .track:not(:has(.track-album)) .track-name { grid-row: 1 / 3; }
 .track-album { grid-area: album; font: .78rem/1.25 var(--font-mono); color: var(--ink-soft); }
 .track-time { grid-area: time; grid-row: 1 / 3; font: .85rem var(--font-mono); color: var(--ink-soft); font-variant-numeric: tabular-nums; }
+.track[data-video] .track-time { text-align: end; }
+.track[data-video] .track-time::after { content: "video"; display: block; font-size: .78rem; line-height: 1.2; }
 .track.is-playing .track-time::before { content: "▶ "; color: hsl(318 70% 42%); }
 
 /* Tracks with no cover get a gradient: three hues from make_songs.py, lit
@@ -144,5 +163,5 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .deck-play { transition: none; }
+  .deck-play, .deck-art video { transition: none; }
 }
