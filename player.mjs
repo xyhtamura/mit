@@ -1,4 +1,4 @@
-import { badgeEnd, cues, sideCues, works } from "./cues.mjs?v=glass-garden";
+import { badgeEnd, cues, sideCues, works } from "./cues.mjs?v=driftham-plica";
 
 const video = document.querySelector("#intro-video");
 const player = video.parentElement;
@@ -57,6 +57,7 @@ function loadSideWorks() {
       image.decoding = "async";
       image.src = new URL(work.image, siteRoot).href;
       link.className = "side-work";
+      if (work.portrait) link.classList.add("portrait");
       link.replaceChildren(image, title);
       link.addEventListener("focus", () => video.pause());
       group.append(link);

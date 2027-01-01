@@ -129,8 +129,8 @@ export const badgeEnd = 47.2 - openingTrim;
 
 const sidePairs = [
   [
-    { label: "KuboCities", image: "img/works/kubocities.jpg", href: "https://xyhtamura.github.io/kubocities/" },
-    { label: "Benzaiten", image: "img/works/benzaiten.jpg", href: "https://xyhtamura.github.io/benzaiten/" },
+    { label: "DriftHam", image: new URL("./media/stills/driftham.png", import.meta.url).href, portrait: true, href: "https://xyhtamura.github.io/driftham/" },
+    { label: "Plica", image: new URL("./media/stills/plica.png", import.meta.url).href, href: "https://xyhtamura.github.io/plica/" },
   ],
   [
     { label: "Timbre 2026 programme", image: new URL("./media/stills/05-timbre-programme.jpg", import.meta.url).href, href: "https://timbreconference.org/timbre2026/schedule/" },
