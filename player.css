@@ -120,18 +120,33 @@ a:hover { text-decoration-thickness: .15em; }
   .page-jumps { justify-content: center; gap: 0 1.1rem; }
 }
 
+/* The player is a pearled shell: a plum screen, and the controls on its chin. */
 .player {
   --video-height: 70vh;
-  --bezel: .375rem;
-  position: relative;
+  --bezel: .55rem;
+  --shell-ink: hsl(var(--h-purple) 46% 15%);
+  --screen: hsl(268 30% 11%);
   box-sizing: border-box;
-  overflow: hidden;
   margin-inline: auto;
-  border: var(--bezel) solid var(--bezel-color);
-  border-radius: 1rem;
-  background: hsl(268 30% 11%);
+  scroll-margin-block: .6rem;
+  padding: var(--bezel);
+  border-radius: 2rem 1.35rem 2.4rem 1.6rem;
+  background:
+    radial-gradient(ellipse 60% 42% at 12% 100%, hsl(46 90% 80% / .75), transparent 70%),
+    linear-gradient(163deg, hsl(285 52% 84%), hsl(165 44% 75%) 55%, hsl(283 38% 72%));
   color: var(--player-ink);
-  box-shadow: 0 .85rem 2.2rem #343c3d26;
+  box-shadow:
+    inset 0 .12rem .1rem hsl(48 100% 94% / .9),
+    inset 0 -.24rem .45rem hsl(var(--h-purple) 40% 32% / .4),
+    0 1rem 2.2rem -.5rem hsl(var(--h-purple) 30% 24% / .34);
+}
+
+.screen {
+  position: relative;
+  overflow: hidden;
+  border-radius: 1.5rem .9rem 1.1rem .85rem;
+  background: var(--screen);
+  box-shadow: 0 0 0 1px hsl(var(--h-purple) 40% 24% / .5);
 }
 
 .player:has(video:not([hidden])) {
@@ -141,9 +156,162 @@ a:hover { text-decoration-thickness: .15em; }
 .player video {
   width: 100%;
   max-height: var(--video-height);
-  border-radius: .65rem;
-  background: hsl(268 30% 11%);
+  background: var(--screen);
+  cursor: pointer;
 }
+.player video:focus-visible { outline: 3px solid var(--amber); outline-offset: -4px; }
+
+.player-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .4rem .55rem;
+  padding: .55rem .45rem .15rem;
+  color: var(--shell-ink);
+  font: 700 .9rem/1 var(--font-body);
+}
+.player-bar[hidden], .player:has(video[hidden]) .player-bar { display: none; }
+.player-bar button, .bar-speed {
+  box-sizing: border-box;
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  min-width: 2.75rem;
+  height: 2.75rem;
+  margin: 0;
+  padding: 0 .6rem;
+  border: 0;
+  border-radius: 1.1rem .75rem 1.2rem .85rem;
+  background: hsl(48 70% 95% / .5);
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+.player-bar button:hover, .bar-speed:hover { background: hsl(48 80% 96% / .85); }
+.player-bar :is(button, input, select):focus-visible { outline: 3px solid var(--shell-ink); outline-offset: 2px; }
+.player-bar svg { width: 1.4rem; height: 1.4rem; fill: currentColor; }
+.bar-full svg, .bar-mute :is(.icon-waves, .icon-muted) {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.1;
+  stroke-linecap: round;
+}
+
+/* The one raised, glossy control: an amber gel drop. */
+.player-bar .bar-play {
+  width: 3.4rem;
+  height: 3.15rem;
+  border-radius: 54% 46% 50% 52% / 52% 50% 48% 50%;
+  background:
+    radial-gradient(ellipse 62% 30% at 44% 20%, hsl(48 100% 95% / .92), transparent 72%),
+    linear-gradient(170deg, hsl(var(--h-amber) 94% 70%), hsl(34 84% 50%));
+  box-shadow:
+    inset 0 -.24rem .4rem hsl(28 72% 30% / .55),
+    0 .3rem .6rem -.15rem hsl(var(--h-purple) 46% 20% / .55);
+  transition: transform .22s cubic-bezier(.22, 1, .36, 1);
+}
+.player-bar .bar-play:hover {
+  background:
+    radial-gradient(ellipse 62% 30% at 44% 20%, hsl(48 100% 97%), transparent 72%),
+    linear-gradient(170deg, hsl(var(--h-amber) 98% 75%), hsl(34 90% 55%));
+  transform: rotate(-4deg) scale(1.04);
+}
+.player-bar .bar-play:active { transform: scale(.95); }
+.bar-play svg { width: 1.6rem; height: 1.6rem; }
+.bar-play .icon-pause, .bar-play[data-playing="true"] .icon-play { display: none; }
+.bar-play[data-playing="true"] .icon-pause { display: inline; }
+.bar-mute .icon-muted, .bar-mute[data-muted="true"] .icon-waves { display: none; }
+.bar-mute[data-muted="true"] .icon-muted { display: inline; }
+
+.player-bar input[type="range"] {
+  --played: 0;
+  appearance: none;
+  height: 2.75rem;
+  margin: 0;
+  background: transparent;
+  cursor: pointer;
+}
+.bar-seek { flex: 1 1 10rem; min-width: 0; }
+.bar-volume { flex: 0 0 4.5rem; width: 4.5rem; }
+.player-bar input::-webkit-slider-runnable-track {
+  height: .7rem;
+  border-radius: 1rem .6rem 1rem .7rem;
+  background:
+    linear-gradient(90deg, hsl(var(--h-amber) 90% 58%), hsl(32 84% 54%)) 0 0 / calc(var(--played) * 100%) 100% no-repeat,
+    hsl(var(--h-purple) 34% 24%);
+  box-shadow: inset 0 .12rem .22rem hsl(268 40% 6% / .6), 0 1px 0 hsl(48 100% 94% / .7);
+}
+.player-bar input::-webkit-slider-thumb {
+  appearance: none;
+  width: 1.15rem;
+  height: 1.25rem;
+  margin-top: -.28rem;
+  border: 2px solid var(--shell-ink);
+  border-radius: 55% 45% 50% 48%;
+  background: radial-gradient(circle at 38% 30%, hsl(48 100% 97%), hsl(165 45% 72%) 55%, hsl(285 42% 70%));
+}
+.player-bar input::-moz-range-track {
+  height: .7rem;
+  border-radius: 1rem .6rem 1rem .7rem;
+  background: hsl(var(--h-purple) 34% 24%);
+}
+.player-bar input::-moz-range-progress { height: .7rem; border-radius: 1rem; background: hsl(var(--h-amber) 90% 58%); }
+.player-bar input::-moz-range-thumb {
+  width: .9rem;
+  height: 1rem;
+  border: 2px solid var(--shell-ink);
+  border-radius: 55% 45% 50% 48%;
+  background: hsl(165 45% 82%);
+}
+
+.bar-time { flex: none; min-width: 10ch; font: .9rem/1 var(--font-mono); white-space: nowrap; }
+.bar-speed { gap: .4rem; padding-inline-end: .25rem; }
+.bar-speed select {
+  height: 2.1rem;
+  padding: 0 .35rem;
+  border: 0;
+  border-radius: .85rem .6rem .95rem .65rem;
+  background: var(--shell-ink);
+  color: hsl(var(--h-amber) 90% 76%);
+  font: .92rem/1 var(--font-mono);
+  cursor: pointer;
+}
+.bar-speed option { background: var(--shell-ink); }
+.player-bar .bar-captions[aria-pressed="true"] { background: var(--shell-ink); color: hsl(165 50% 84%); }
+.player-bar .bar-captions:disabled { opacity: .5; cursor: default; }
+
+/* Narrow players, such as the portrait cut on a phone: the seek bar takes its
+   own row and the volume slider gives way to the mute button. */
+.player { container-type: inline-size; }
+@container (max-width: 40rem) {
+  .bar-seek { order: -1; flex-basis: 100%; }
+  .bar-volume { display: none; }
+  .bar-time { margin-inline-end: auto; }
+}
+@container (max-width: 25rem) {
+  .player-bar { gap: .35rem; padding-inline: .1rem; }
+  .bar-speed > span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .bar-speed { padding: 0 .25rem; }
+  .bar-time { flex-basis: 100%; order: -1; text-align: center; }
+}
+
+.player:fullscreen {
+  --video-height: calc(100dvh - 7rem);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  width: 100%;
+  max-width: none;
+  border-radius: 0;
+  background: var(--screen);
+  box-shadow: none;
+  --shell-ink: hsl(285 40% 92%);
+}
+.player:fullscreen .screen { width: min(100%, calc(var(--video-height) * var(--video-ratio, 1.7778))); margin-inline: auto; }
+.player:fullscreen .player-bar :is(button, .bar-speed):not(.bar-play) { background: hsl(270 30% 24%); }
+.player:fullscreen .bar-play { color: hsl(285 46% 15%); }
+.player:fullscreen .bar-speed select { background: hsl(270 34% 14%); }
 
 :is(.player, .talkie) video::cue {
   color: hsl(42 94% 91%);
@@ -275,7 +443,7 @@ a:hover { text-decoration-thickness: .15em; }
 
 @media (min-aspect-ratio: 6/5) {
   .player {
-    --video-height: 69svh;
+    --video-height: max(16rem, min(69svh, 100svh - 9rem));
     width: min(100%, 64rem);
   }
 }
@@ -292,7 +460,7 @@ a:hover { text-decoration-thickness: .15em; }
 }
 
 @media (min-width: 35rem) and (min-aspect-ratio: 6/5) and (max-height: 34rem) {
-  .player { --video-height: 74svh; }
+  .player { --video-height: 62svh; }
 
   .side-work { width: 27%; inset-block-start: 7%; }
   .side-work + .side-work { inset-block-end: 38%; }
@@ -352,6 +520,7 @@ a:hover { text-decoration-thickness: .15em; }
   font-size: 1rem;
   line-height: 1.4;
 }
+.intro-summary li { max-width: 75ch; text-wrap: pretty; }
 .intro-summary li + li { margin-top: .35rem; }
 .intro-summary li::marker, .work-summary li::marker { color: var(--teal); }
 

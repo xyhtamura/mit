@@ -1,7 +1,7 @@
 import { badgeEnd, cues, sideCues, works } from "./cues.mjs?v=gallery-subtitles";
 
 const video = document.querySelector("#intro-video");
-const player = video.parentElement;
+const player = video.closest(".player");
 const status = document.querySelector("#player-status");
 const shotLink = document.querySelector("#shot-link");
 const shotTitle = document.querySelector("#shot-title");

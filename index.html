@@ -17,7 +17,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Averia+Gruesa+Libre&family=Averia+Sans+Libre:ital,wght@0,400;0,700;1,400&family=Averia+Serif+Libre:wght@400;700&family=Syne+Mono&display=swap">
-  <link rel="stylesheet" href="player.css?v=gallery-subtitles">
+  <link rel="stylesheet" href="player.css?v=shell-bar">
   <link rel="stylesheet" href="songs.css?v=video">
 </head>
 <body>
@@ -37,6 +37,7 @@
 
     <div class="stage">
       <div class="player">
+        <div class="screen">
         <video id="intro-video" aria-label="Portfolio video" controls playsinline preload="metadata" hidden></video>
         <button class="intro-play" type="button" hidden>
           <span>Play hypertext video
@@ -50,6 +51,34 @@
           <span id="shot-companion-title"></span>
         </a>
         <div class="side-gallery" data-site-root="https://xyhtamura.github.io/" hidden></div>
+        </div>
+        <div class="player-bar" role="group" aria-label="Video controls" hidden>
+          <button class="bar-play" type="button" aria-label="Play">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path class="icon-play" d="M8 5.6c0-1.1 1.1-1.7 2-1.2l9.2 5.8c.9.6.9 2 0 2.6L10 18.9c-.9.6-2-.1-2-1.2z"/><path class="icon-pause" d="M6.8 5.6c0-1.6 3.6-1.7 3.7 0l.1 12.6c0 1.7-3.8 1.8-3.8.1zm6.7.1c.1-1.7 3.7-1.6 3.7 0v12.7c0 1.7-3.8 1.6-3.8-.1z"/></svg>
+          </button>
+          <input class="bar-seek" type="range" min="0" max="1" step="any" value="0" aria-label="Position in video">
+          <span class="bar-time">0:00 / 0:00</span>
+          <label class="bar-speed">
+            <span>Speed</span>
+            <select>
+              <option value="0.5">0.5×</option>
+              <option value="0.75">0.75×</option>
+              <option value="1" selected>1×</option>
+              <option value="1.25">1.25×</option>
+              <option value="1.5">1.5×</option>
+              <option value="1.75">1.75×</option>
+              <option value="2">2×</option>
+            </select>
+          </label>
+          <button class="bar-captions" type="button" aria-label="Captions" aria-pressed="true">CC</button>
+          <button class="bar-mute" type="button" aria-label="Mute">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.6 9.4c0-.7.5-1.1 1.2-1.1h2.6l4-3.6c.8-.7 1.8-.2 1.8.8v13c0 1-1 1.5-1.8.8l-4-3.6H4.8c-.7 0-1.2-.5-1.2-1.2z"/><path class="icon-waves" d="M15.8 8.6c1.8 1.9 1.8 4.9 0 6.8m2.6-9.5c3.3 3.4 3.4 8.8.1 12.2"/><path class="icon-muted" d="m15.9 9.4 5 5.3m0-5.2-5.1 5.1"/></svg>
+          </button>
+          <input class="bar-volume" type="range" min="0" max="1" step="any" value="1" aria-label="Volume">
+          <button class="bar-full" type="button" aria-label="Full screen">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 9V6.4c0-1.2.8-2 2-1.9H9m6 0h2.6c1.2 0 2 .8 1.9 2V9m0 6v2.6c0 1.2-.8 2-2 1.9H15m-6 0H6.4c-1.2 0-2-.8-1.9-2V15"/></svg>
+          </button>
+        </div>
       </div>
     </div>
 
@@ -59,7 +88,7 @@
         <p>Transdisciplinary artist-researcher (anti-disciplinary), singer-songwriter, and creative technologist.</p>
       </header>
       <ul class="intro-summary">
-        <li><strong>My tools, art, and research shape one another.</strong> My practice spans experimental pop, electronic literature, instruments, games, and performance.</li>
+        <li><strong>My work is usually about how selves, nature, and culture mutate each other.</strong> My tools, art, and research shape one another. My practice spans experimental pop, electronic literature, instruments, games, and performance.</li>
         <li><strong>BS in physics, MA in creative writing in progress.</strong> Interests include social research, philosophy, Science and Technology Studies (STS), and AI.</li>
         <li><strong>Over a decade as a composer and audio engineer.</strong> Classical training in keyboards, voice, and some guitar.</li>
       </ul>
@@ -677,7 +706,8 @@
     <p></p>
   </dialog>
 
-  <script type="module" src="player.mjs?v=gallery-subtitles"></script>
+  <script type="module" src="player.mjs?v=shell-bar"></script>
+  <script type="module" src="controls.mjs?v=shell-bar"></script>
   <script type="module" src="demos.mjs?v=demobox"></script>
   <script type="module" src="selection.mjs?v=video"></script>
   <script type="module" src="songs.mjs?v=video-sync"></script>
