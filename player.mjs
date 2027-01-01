@@ -1,4 +1,4 @@
-import { badgeEnd, cues, sideCues, works } from "./cues.mjs?v=driftham-plica";
+import { badgeEnd, cues, sideCues, works } from "./cues.mjs?v=gallery-subtitles";
 
 const video = document.querySelector("#intro-video");
 const player = video.parentElement;
@@ -52,6 +52,11 @@ function loadSideWorks() {
       const link = projectLink(work);
       const title = document.createElement("span");
       title.textContent = work.label;
+      if (work.subtitle) {
+        const subtitle = document.createElement("small");
+        subtitle.textContent = work.subtitle;
+        title.append(subtitle);
+      }
       const image = document.createElement("img");
       image.alt = "";
       image.decoding = "async";

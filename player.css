@@ -264,6 +264,13 @@ a:hover { text-decoration-thickness: .15em; }
   text-wrap: pretty;
 }
 
+.side-work small {
+  display: block;
+  margin-top: .1em;
+  font-size: max(.8rem, .9em);
+  font-weight: 400;
+}
+
 .side-work:hover span, .side-work:focus-visible span { text-decoration: underline; }
 
 @media (min-aspect-ratio: 6/5) {
